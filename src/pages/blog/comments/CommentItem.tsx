@@ -1,4 +1,4 @@
-import { uiText } from "../../../utils/uiText";
+import { useUiText } from "../../../hooks/useUiText";
 import { useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { deleteBlogComment, CommentRequestError, type BlogComment } from "@/utils/blogComments";
@@ -10,6 +10,7 @@ type Mode = "view" | "edit" | "delete";
 
 /** 스레드의 댓글 하나 — 수정은 제자리 편집, 삭제는 인라인 확인 줄 */
 export function CommentItem({ slug, comment }: { slug: string; comment: BlogComment }) {
+    const uiText = useUiText();
     const { i18n } = useTranslation();
     const id = useId();
     const [mode, setMode] = useState<Mode>("view");
@@ -76,6 +77,7 @@ export function CommentItem({ slug, comment }: { slug: string; comment: BlogComm
 }
 
 function DeleteConfirm({ id, slug, comment, onCancel }: { id: string; slug: string; comment: BlogComment; onCancel: () => void }) {
+    const uiText = useUiText();
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
     const [deleting, setDeleting] = useState(false);

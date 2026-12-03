@@ -1,4 +1,4 @@
-import { uiText } from "../../../../utils/uiText";
+import { useUiText } from "../../../../hooks/useUiText";
 import { useThemeStyle } from "../../../../hooks/useThemeStyle";
 import { FcOpenedFolder } from "react-icons/fc";
 import { FiFileText } from "react-icons/fi";
@@ -14,6 +14,7 @@ const LISTBOX_ID = "search-results-listbox";
 const SEARCH_FOCUS_EVENT = "portfolio-search-focus";
 
 export const Search = () => {
+    const uiText = useUiText();
     const { backgroundStyle, backgroundClass } = useThemeStyle();
     const { t } = useTranslation();
     const {

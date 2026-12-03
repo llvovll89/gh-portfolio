@@ -1,8 +1,8 @@
-import { updateGeneralSettings } from "@/utils/generalSettings";
+import { useChangeLanguage } from "@/hooks/useChangeLanguage";
 import { getShortcut } from "@/utils/shortcutConfig";
 import { Portal } from "../Portal";
 import { useModalBackground } from "../../hooks/useModalBackground";
-import { uiText } from "../../utils/uiText";
+import { useUiText } from "../../hooks/useUiText";
 import { useContext, useEffect, useRef, useState } from "react";
 import { KeyboardContext } from "@/context/KeyboardState";
 import { LayoutContext } from "@/context/LayoutContext";
@@ -56,7 +56,9 @@ import { Highlight } from "./Highlight";
  * @description Ctrl+Shift+P로 호출되는 VS Code 스타일 명령 팔레트
  */
 export const CommandPalette = () => {
+    const uiText = useUiText();
     const { i18n, t } = useTranslation();
+    const changeLanguage = useChangeLanguage();
     const shortcutDescriptions = i18n.language.startsWith("en") ? SHORTCUT_DESCRIPTIONS_EN : i18n.language.startsWith("ja") ? SHORTCUT_DESCRIPTIONS_JA : SHORTCUT_DESCRIPTIONS_KO;
     const {
         isVisibleCommandPalette,
@@ -90,8 +92,7 @@ export const CommandPalette = () => {
     useModalBackground(isVisibleCommandPalette);
 
     const setLanguage = (next: "ko" | "en" | "ja") => {
-        void i18n.changeLanguage(next);
-        updateGeneralSettings({ language: next });
+        changeLanguage(next);
     };
 
     // 사용 가능한 명령 목록

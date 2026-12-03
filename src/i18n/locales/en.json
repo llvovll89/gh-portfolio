@@ -50,10 +50,6 @@
         "general": "General",
         "keyboardShortcuts": "Available keyboard shortcuts",
         "language": "Language",
-        "animationSpeed": "Animation Speed",
-        "slow": "Slow",
-        "normal": "Normal",
-        "fast": "Fast",
         "storedInLocalStorage": "Settings are stored in local storage",
         "resetAll": "Reset All",
         "shortcutsList": {
@@ -441,6 +437,8 @@
     "feedback": {
         "loading": "Loading page.",
         "imageUnavailable": "Image unavailable.",
+        "overlayLoadError": "Could not load this panel. Check your internet connection and try again.",
+        "languageLoadError": "Could not load the language file. Check your internet connection and try again.",
         "retry": "Try again",
         "backToList": "Back to list",
         "home": "Home",

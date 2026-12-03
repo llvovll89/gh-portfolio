@@ -1,4 +1,4 @@
-import { updateGeneralSettings } from "@/utils/generalSettings";
+import { useChangeLanguage } from "@/hooks/useChangeLanguage";
 import {useTranslation} from "react-i18next";
 
 const LANG_CYCLE: Record<string, string> = {ko: "en", en: "ja", ja: "ko"};
@@ -6,17 +6,14 @@ const LANG_LABEL: Record<string, string> = {ko: "KO", en: "EN", ja: "JA"};
 
 /**
  * 헤더 언어 전환 버튼 — KO → EN → JA → KO 순환
- * i18n.changeLanguage() 호출 + localStorage 'portfolio-settings' 에 저장
+ * 리소스 로드 성공 시에만 전환·저장 (useChangeLanguage)
  */
 export const LanguageSwitcher = () => {
     const {i18n, t} = useTranslation();
+    const changeLanguage = useChangeLanguage();
     const current = i18n.language.slice(0, 2);
 
-    const toggle = () => {
-        const next = LANG_CYCLE[current] ?? "en";
-        void i18n.changeLanguage(next);
-        updateGeneralSettings({language: next});
-    };
+    const toggle = () => changeLanguage(LANG_CYCLE[current] ?? "en");
 
     const nextLabel = LANG_LABEL[LANG_CYCLE[current] ?? "en"];
 

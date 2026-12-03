@@ -1,4 +1,4 @@
-import { uiText } from "../../../utils/uiText";
+import { useUiText } from "../../../hooks/useUiText";
 import { useCallback, useEffect, useMemo, useRef, type MouseEvent } from "react";
 
 const MINIMAP_W = 80;
@@ -48,6 +48,7 @@ interface MinimapProps {
 }
 
 export const Minimap = ({ content, scrollContainerId }: MinimapProps) => {
+    const uiText = useUiText();
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const scrollRatioRef = useRef(0);
     const viewportRatioRef = useRef(0.2);

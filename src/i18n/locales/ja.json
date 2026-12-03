@@ -50,10 +50,6 @@
         "general": "一般",
         "keyboardShortcuts": "利用可能なキーボードショートカット",
         "language": "言語",
-        "animationSpeed": "アニメーション速度",
-        "slow": "遅い",
-        "normal": "普通",
-        "fast": "速い",
         "storedInLocalStorage": "設定はローカルストレージに保存されます",
         "resetAll": "すべてリセット",
         "shortcutsList": {
@@ -441,6 +437,8 @@
     "feedback": {
         "loading": "ページを読み込んでいます。",
         "imageUnavailable": "画像を読み込めません。",
+        "overlayLoadError": "画面の構成要素を読み込めませんでした。インターネット接続を確認して再試行してください。",
+        "languageLoadError": "言語ファイルを読み込めませんでした。インターネット接続を確認して再試行してください。",
         "retry": "再試行",
         "backToList": "一覧に戻る",
         "home": "ホームへ",

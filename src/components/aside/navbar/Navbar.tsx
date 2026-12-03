@@ -1,5 +1,5 @@
 import { SETTINGS_BADGE_STORAGE_KEY, SETTINGS_UPDATED_EVENT } from "@/constants/settings";
-import { uiText } from "../../../utils/uiText";
+import { useUiText } from "../../../hooks/useUiText";
 import { useTranslation } from "react-i18next";
 import { CiKeyboard } from "react-icons/ci";
 import { VscGithub, VscTerminal } from "react-icons/vsc";
@@ -11,10 +11,10 @@ import { LayoutContext } from "../../../context/LayoutContext";
 import { TerminalContext } from "../../../context/TerminalState";
 import { KeyboardInfo } from "../../keyboardInfo/KeyboardInfo";
 import { useCheckedMobileSize } from "../../../hooks/useCheckedMobileSize";
+import { useGitSummary } from "../../../utils/gitSummary";
 
 const BOOKMARKS_STORAGE_KEY = "portfolio-bookmarks";
 const BOOKMARKS_UPDATED_EVENT = "portfolio-bookmarks-updated";
-const GIT_SUMMARY_UPDATED_EVENT = "portfolio-git-summary-updated";
 
 interface NavbarProps {
     selectedNav: NavType | null;
@@ -22,6 +22,7 @@ interface NavbarProps {
 }
 
 export const Navbar = ({ selectedNav, onClickNav }: NavbarProps) => {
+    const uiText = useUiText();
     const { t } = useTranslation();
     const { toggleKeyboardInfo, isVisibleKeyboardInfo } =
         useContext(KeyboardContext);
@@ -29,7 +30,7 @@ export const Navbar = ({ selectedNav, onClickNav }: NavbarProps) => {
     const { isTerminalVisible, setIsTerminalVisible } = useContext(TerminalContext);
     const isMobileSize = useCheckedMobileSize();
     const [bookmarkCount, setBookmarkCount] = useState(0);
-    const [gitOpenCount, setGitOpenCount] = useState(0);
+    const { openCount: gitOpenCount } = useGitSummary();
     const [hasSettingsUpdates, setHasSettingsUpdates] = useState(() => {
         try {
             return localStorage.getItem(SETTINGS_BADGE_STORAGE_KEY) === "1";
@@ -87,12 +88,6 @@ export const Navbar = ({ selectedNav, onClickNav }: NavbarProps) => {
             }
         };
 
-        const handleGitSummary = (event: Event) => {
-            const customEvent = event as CustomEvent<{ openCount?: number }>;
-            const nextCount = customEvent.detail?.openCount;
-            setGitOpenCount(typeof nextCount === "number" ? nextCount : 0);
-        };
-
         const handleSettingsUpdated = (event: Event) => {
             const customEvent = event as CustomEvent<{ dirty?: boolean }>;
             const dirty = customEvent.detail?.dirty;
@@ -106,13 +101,11 @@ export const Navbar = ({ selectedNav, onClickNav }: NavbarProps) => {
         updateBookmarkCount();
         window.addEventListener("storage", handleStorage);
         window.addEventListener(BOOKMARKS_UPDATED_EVENT, updateBookmarkCount);
-        window.addEventListener(GIT_SUMMARY_UPDATED_EVENT, handleGitSummary);
         window.addEventListener(SETTINGS_UPDATED_EVENT, handleSettingsUpdated);
 
         return () => {
             window.removeEventListener("storage", handleStorage);
             window.removeEventListener(BOOKMARKS_UPDATED_EVENT, updateBookmarkCount);
-            window.removeEventListener(GIT_SUMMARY_UPDATED_EVENT, handleGitSummary);
             window.removeEventListener(SETTINGS_UPDATED_EVENT, handleSettingsUpdated);
         };
     }, []);

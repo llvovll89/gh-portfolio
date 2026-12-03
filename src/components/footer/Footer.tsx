@@ -1,4 +1,4 @@
-import { uiText } from "../../utils/uiText";
+import { useUiText } from "../../hooks/useUiText";
 import { useCallback, useContext, useEffect, useEffectEvent, useRef, useState } from "react";
 import { LayoutContext } from "../../context/LayoutContext";
 import { useThemeStyle } from "../../hooks/useThemeStyle";
@@ -17,6 +17,7 @@ const COLLAPSED_HEIGHT = 32; // 헤더 바 높이(h-8)
 const OPEN_HEIGHT = 220; // 열렸을 때 최소 높이
 
 export const Bottom = () => {
+    const uiText = useUiText();
     const { layoutState, setLayoutState } = useContext(LayoutContext);
     const { backgroundStyle, backgroundClass } = useThemeStyle();
     const { submitCliCommand } = useContext(KeyboardContext);

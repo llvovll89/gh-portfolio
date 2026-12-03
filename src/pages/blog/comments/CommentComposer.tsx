@@ -1,4 +1,4 @@
-import { uiText } from "../../../utils/uiText";
+import { useUiText } from "../../../hooks/useUiText";
 import { useId, useRef, useState } from "react";
 import { addBlogComment, updateBlogComment, CommentRequestError, type BlogComment } from "@/utils/blogComments";
 import { bareField, ghostButton, inlineField, primaryButton, widgetFrame } from "./commentFormStyles";
@@ -13,6 +13,7 @@ type Field = "name" | "password" | "message";
 
 /** VS Code 코멘트 위젯 형태의 작성·수정 폼 (제목 줄 → 본문 → 하단 바) */
 export function CommentComposer({ mode, slug, comment, onDone, onCancel }: Props) {
+    const uiText = useUiText();
     const id = useId();
     const isEdit = mode === "edit";
     const [name, setName] = useState("");

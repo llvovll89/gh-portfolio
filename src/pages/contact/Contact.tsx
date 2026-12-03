@@ -1,4 +1,4 @@
-import { uiText } from "../../utils/uiText";
+import { useUiText } from "../../hooks/useUiText";
 import { Aside } from "../../components/aside/Aside";
 import { Contents } from "../../components/contents/Contents";
 import { Header } from "../../components/header/Header";
@@ -9,6 +9,7 @@ import { useTranslation } from "react-i18next";
 import { useSeoMeta } from "../../hooks/useSeoMeta";
 
 export const Contact = () => {
+    const uiText = useUiText();
     const { t } = useTranslation();
     useSeoMeta({ title: t("routes.contact"), description: uiText("김건호에게 메시지를 보내세요. 이메일 또는 폼으로 연락할 수 있습니다."), url: "/contact" });
 

@@ -1,4 +1,4 @@
-import { uiText } from "../../../utils/uiText";
+import { useUiText } from "../../../hooks/useUiText";
 import { useEffect, useRef, useState } from "react";
 import type { TocItem } from "../../../utils/parseToc";
 import { HEADING_SCROLL_OFFSET, scrollToHeading } from "../../../utils/scrollToHeading";
@@ -10,6 +10,7 @@ interface Props {
 }
 
 export const TableOfContents = ({ items }: Props) => {
+    const uiText = useUiText();
     const [activeId, setActiveId] = useState<string>(items[0]?.id ?? "");
     const navRef = useRef<HTMLElement>(null);
 

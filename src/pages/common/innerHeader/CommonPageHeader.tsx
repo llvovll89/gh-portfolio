@@ -1,4 +1,4 @@
-import { uiText } from "../../../utils/uiText";
+import { useUiText } from "../../../hooks/useUiText";
 import { FaGithub } from "react-icons/fa";
 import { SiVelog } from "react-icons/si";
 import { LuHouse } from "react-icons/lu";
@@ -18,6 +18,7 @@ interface CommonPageHeaderProps {
 }
 
 export const CommonPageHeader = ({ title }: CommonPageHeaderProps) => {
+    const uiText = useUiText();
     const { backgroundStyle, backgroundClass, selectedTheme } = useThemeStyle();
 
     const textColor = selectedTheme.mode === ThemeMode.CUSTOM && selectedTheme.customColor

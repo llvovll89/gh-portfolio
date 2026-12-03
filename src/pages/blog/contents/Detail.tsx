@@ -1,5 +1,5 @@
-import { uiText } from "../../../utils/uiText";
-import {useMemo, useState, useEffect, useRef, useContext, lazy, Suspense} from "react";
+import { useUiText } from "../../../hooks/useUiText";
+import {useMemo, useState, useEffect, useRef, useContext, Suspense} from "react";
 import {useParams, Link, useNavigate} from "react-router-dom";
 import {loadAllPosts, loadPost, type BlogPost} from "../../../utils/loadAllPosts";
 import { useTranslation } from "react-i18next";
@@ -14,7 +14,9 @@ import {primeListViewCount} from "../../../utils/viewCounts";
 import {LuArrowLeft, LuEye, LuChevronLeft, LuChevronRight} from "react-icons/lu";
 import {logger} from "../../../utils/logger";
 // Firestore SDK(~450KB)는 본문 렌더 후 별도 청크로 받도록 조회수·댓글을 지연 로드
-const BlogComments = lazy(() => import("../comments/BlogComments").then(module => ({ default: module.BlogComments })));
+const blogCommentsLoader = retryableLazy(() => import("../comments/BlogComments").then(module => ({ default: module.BlogComments })));
+import {retryableLazy, useRetryableLazy} from "../../../hooks/useRetryableLazy";
+import {LazyErrorBoundary} from "../../../components/error/LazyErrorBoundary";
 import {useSeoMeta} from "../../../hooks/useSeoMeta";
 import { FeedbackPage } from "../../../components/error/FeedbackPage";
 import {ShareButton} from "../../../components/ShareButton";
@@ -30,11 +32,13 @@ const ALL_POSTS = loadAllPosts();
 export const DETAIL_SCROLL_ID = "detail-content";
 
 export const Detail = () => {
+    const uiText = useUiText();
     const {slug} = useParams<{slug: string}>();
     const navigate = useNavigate();
     const { t } = useTranslation();
     const [loaded, setLoaded] = useState<{ slug: string; post?: BlogPost; error?: boolean } | null>(null);
     const [attempt, setAttempt] = useState(0);
+    const blogComments = useRetryableLazy(blogCommentsLoader);
     const metadata = ALL_POSTS.find(item => item.slug === slug);
     const post = loaded && loaded.slug === slug ? loaded.post : undefined;
     useEffect(() => {
@@ -362,9 +366,21 @@ export const Detail = () => {
                                         </ul>
                                     </section>
                                 )}
-                                <Suspense fallback={null}>
-                                    <BlogComments slug={post.slug} />
-                                </Suspense>
+                                {/* 댓글 청크 실패는 본문을 가리지 않고 이 영역에서만 재시도 */}
+                                <LazyErrorBoundary
+                                    key={blogComments.attempt}
+                                    onError={blogComments.markFailed}
+                                    fallback={
+                                        <p role="alert" className="mt-12 flex flex-wrap items-center gap-3 border-t border-line pt-8 text-sm text-muted">
+                                            {t("comments.loadError")}
+                                            <button type="button" className="workbench-button" onClick={blogComments.retry}>{t("feedback.retry")}</button>
+                                        </p>
+                                    }
+                                >
+                                    <Suspense fallback={null}>
+                                        <blogComments.Component slug={post.slug} />
+                                    </Suspense>
+                                </LazyErrorBoundary>
                                 {/* 이전/다음 포스트 네비게이션 */}
                                 {(prevPost || nextPost) && (
                                     <nav

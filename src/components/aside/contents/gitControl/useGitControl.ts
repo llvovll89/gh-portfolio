@@ -12,8 +12,7 @@ import type {
     TabType,
 } from "./gitControlTypes";
 import { REPOS } from "./gitControlTypes";
-
-const GIT_SUMMARY_UPDATED_EVENT = "portfolio-git-summary-updated";
+import { publishGitSummary, type GitSummaryItem } from "../../../../utils/gitSummary";
 
 const EMPTY_REPO_STATE: RepoState = {
     branches: [],
@@ -142,7 +141,7 @@ export function useGitControl() {
     }, [selected?.repo, selected?.branch]);
 
     useEffect(() => {
-        const items: Array<{ repo: RepoName; type: "issue" | "pr"; number: number; title: string; url: string }> = [];
+        const items: GitSummaryItem[] = [];
 
         for (const repo of REPOS) {
             const state = gitStates[repo];
@@ -156,11 +155,7 @@ export function useGitControl() {
             }
         }
 
-        window.dispatchEvent(
-            new CustomEvent(GIT_SUMMARY_UPDATED_EVENT, {
-                detail: { openCount: items.length, items },
-            }),
-        );
+        publishGitSummary(items);
     }, [gitStates]);
 
     const isSelected = (repo: RepoName, branch: string) =>

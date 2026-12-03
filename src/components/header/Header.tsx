@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { uiText } from "../../utils/uiText";
+import { useUiText } from "../../hooks/useUiText";
 import { safeDecode } from "../../utils/safeDecode";
 import { Link, useNavigate, useLocation, matchPath } from "react-router-dom";
 import { routesPath } from "../../routes/route";
@@ -34,6 +34,7 @@ const HeaderClock = () => {
 };
 
 export const Header = () => {
+    const uiText = useUiText();
     const { t } = useTranslation();
     const { layoutState } = useContext(LayoutContext);
     const { selectedPathState, setSelectedPathState, setClosedTabs, pinnedTabs, setPinnedTabs } = useContext(NavigationContext);

@@ -1,4 +1,4 @@
-import { uiText } from "../../utils/uiText";
+import { useUiText } from "../../hooks/useUiText";
 import { useState } from "react";
 import { useCheckedMobileSize } from "../../hooks/useCheckedMobileSize";
 
@@ -71,6 +71,7 @@ const FLAGS = Array.from({ length: 12 }, (_, i) => ({
 }));
 
 export const MarchFirstOverlay = () => {
+    const uiText = useUiText();
     const [dismissed, setDismissed] = useState(false);
     const isMobileSize = useCheckedMobileSize();
 

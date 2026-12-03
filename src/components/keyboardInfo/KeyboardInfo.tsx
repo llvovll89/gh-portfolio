@@ -1,5 +1,5 @@
 import { useModalBackground } from "../../hooks/useModalBackground";
-import { uiText } from "../../utils/uiText";
+import { useUiText } from "../../hooks/useUiText";
 import { useContext } from "react";
 import { KeyboardContext } from "../../context/KeyboardState";
 import { keyboardKeyAndStateMock } from "./constants/mock";
@@ -9,6 +9,7 @@ import { Portal } from "../Portal";
 import { useFocusTrap } from "../../hooks/useFocusTrap";
 
 export const KeyboardInfo = () => {
+    const uiText = useUiText();
     const { setIsVisibleKeyboardInfo, isVisibleKeyboardInfo } =
         useContext(KeyboardContext);
     const containerRef = useFocusTrap(isVisibleKeyboardInfo);

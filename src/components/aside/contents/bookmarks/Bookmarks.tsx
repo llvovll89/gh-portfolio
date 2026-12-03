@@ -1,4 +1,4 @@
-import { uiText } from "../../../../utils/uiText";
+import { useUiText } from "../../../../hooks/useUiText";
 import { useContext, useState, useEffect, useRef } from "react";
 import { NavigationContext } from "../../../../context/NavigationContext";
 import { useThemeStyle } from "../../../../hooks/useThemeStyle";
@@ -29,6 +29,7 @@ const BOOKMARKS_STORAGE_KEY = "portfolio-bookmarks";
 const BOOKMARKS_UPDATED_EVENT = "portfolio-bookmarks-updated";
 
 export const Bookmarks = () => {
+    const uiText = useUiText();
     const { selectedPathState } = useContext(NavigationContext);
     const { backgroundStyle, backgroundClass } = useThemeStyle();
     const handlePushPath = useHandlePushPath();

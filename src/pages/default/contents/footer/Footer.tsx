@@ -1,7 +1,8 @@
-import { uiText } from "../../../../utils/uiText";
+import { useUiText } from "../../../../hooks/useUiText";
 import { FaGithub } from "react-icons/fa";
 
 export const Footer = () => {
+    const uiText = useUiText();
     const year = new Date().getFullYear();
 
     return (

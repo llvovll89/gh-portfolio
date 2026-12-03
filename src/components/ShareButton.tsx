@@ -1,4 +1,4 @@
-import { uiText } from "../utils/uiText";
+import { useUiText } from "../hooks/useUiText";
 import { useState, useRef, useEffect } from "react";
 import { LuShare2, LuLink, LuCheck, LuTwitter } from "react-icons/lu";
 import { RiKakaoTalkFill } from "react-icons/ri";
@@ -12,6 +12,7 @@ interface ShareButtonProps {
 const BASE_URL = "https://kimgeonho.vercel.app";
 
 export const ShareButton = ({ title, summary, url }: ShareButtonProps) => {
+    const uiText = useUiText();
     const [copied, setCopied] = useState(false);
     const [open, setOpen] = useState(false);
     const dropdownRef = useRef<HTMLDivElement>(null);

@@ -1,33 +1,20 @@
-import { uiText } from "../../utils/uiText";
-import {useContext, useEffect, useState} from "react";
+import { useUiText } from "../../hooks/useUiText";
+import {useContext} from "react";
 import {LuGitBranch} from "react-icons/lu";
 import {LayoutContext} from "../../context/LayoutContext";
 import {useCheckedMobileSize} from "../../hooks/useCheckedMobileSize";
 import {useMatchedRoute} from "../../hooks/useMatchedRoute";
 import {getFileIcon} from "../../constants/fileIcons";
 import {VSCODE_DARK} from "../../constants/vscodeTheme";
-
-const GIT_SUMMARY_UPDATED_EVENT = "portfolio-git-summary-updated";
+import {useGitSummary} from "../../utils/gitSummary";
 
 // fullWidth: 사이드바가 없는 화면(블로그 글, 404)에서는 왼쪽 여백 없이 전체 너비로 표시
 export const StatusBar = ({fullWidth = false}: {fullWidth?: boolean}) => {
+    const uiText = useUiText();
     const {layoutState} = useContext(LayoutContext);
     const isMobileSize = useCheckedMobileSize();
     const matchedRoute = useMatchedRoute();
-    const [openCount, setOpenCount] = useState(0);
-
-    useEffect(() => {
-        const handleGitSummary = (event: Event) => {
-            const customEvent = event as CustomEvent<{openCount?: number}>;
-            setOpenCount(customEvent.detail?.openCount ?? 0);
-        };
-        window.addEventListener(GIT_SUMMARY_UPDATED_EVENT, handleGitSummary);
-        return () =>
-            window.removeEventListener(
-                GIT_SUMMARY_UPDATED_EVENT,
-                handleGitSummary,
-            );
-    }, []);
+    const {openCount} = useGitSummary();
 
     if (isMobileSize) return null;
 

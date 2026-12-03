@@ -1,12 +1,10 @@
-import { useSyncExternalStore } from "react";
 import { SETTINGS_BADGE_STORAGE_KEY, SETTINGS_STORAGE_KEY, SETTINGS_UPDATED_EVENT } from "../constants/settings";
 
 export interface GeneralSettings {
     language: string;
-    animationSpeed: string;
 }
 
-const DEFAULT_SETTINGS: GeneralSettings = { language: "ko", animationSpeed: "normal" };
+const DEFAULT_SETTINGS: GeneralSettings = { language: "ko" };
 
 function readRaw(): string | null {
     try {
@@ -37,26 +35,4 @@ export function updateGeneralSettings(patch: Partial<GeneralSettings>): void {
         // 저장소 차단 환경에서도 언어 전환 등 화면 동작은 유지
     }
     window.dispatchEvent(new CustomEvent(SETTINGS_UPDATED_EVENT, { detail: { dirty: true } }));
-}
-
-function subscribe(onChange: () => void) {
-    const handleStorage = (event: StorageEvent) => { if (event.key === SETTINGS_STORAGE_KEY) onChange(); };
-    window.addEventListener(SETTINGS_UPDATED_EVENT, onChange);
-    window.addEventListener("storage", handleStorage);
-    return () => {
-        window.removeEventListener(SETTINGS_UPDATED_EVENT, onChange);
-        window.removeEventListener("storage", handleStorage);
-    };
-}
-
-// useSyncExternalStore 는 같은 값이면 같은 참조를 요구하므로 원문 문자열 기준으로 캐시
-let cached: { raw: string | null; value: GeneralSettings } | null = null;
-function getSnapshot(): GeneralSettings {
-    const raw = readRaw();
-    if (!cached || cached.raw !== raw) cached = { raw, value: parse(raw) };
-    return cached.value;
-}
-
-export function useGeneralSettings(): GeneralSettings {
-    return useSyncExternalStore(subscribe, getSnapshot, () => DEFAULT_SETTINGS);
 }

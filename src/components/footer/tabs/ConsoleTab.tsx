@@ -1,4 +1,4 @@
-import { uiText } from "../../../utils/uiText";
+import { useUiText } from "../../../hooks/useUiText";
 import { downloadTextFile } from "../../../utils/downloadTextFile";
 import { KeyboardContext } from "@/context/KeyboardState";
 import { useContext, useEffect, useMemo, useRef } from "react";
@@ -23,6 +23,7 @@ const renderWithLinks = (line: string) => {
 };
 
 export const ConsoleTab = () => {
+    const uiText = useUiText();
     const { submitCliCommand, setSubmitCliCommand } = useContext(KeyboardContext);
     const outputRef = useRef<HTMLDivElement>(null);
 

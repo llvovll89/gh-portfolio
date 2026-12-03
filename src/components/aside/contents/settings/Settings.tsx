@@ -1,7 +1,7 @@
-import { uiText } from "../../../../utils/uiText";
+import { useUiText } from "../../../../hooks/useUiText";
 import { useState } from "react";
 import { useThemeStyle } from "../../../../hooks/useThemeStyle";
-import { updateGeneralSettings, useGeneralSettings } from "../../../../utils/generalSettings";
+import { useChangeLanguage } from "../../../../hooks/useChangeLanguage";
 import { VscSettingsGear, VscKey, VscRefresh } from "react-icons/vsc";
 import { useTranslation } from "react-i18next";
 import { useKeyboardShortcuts } from "../../../../hooks/useKeyboardShortcuts";
@@ -30,23 +30,18 @@ const SHORTCUT_IDS = [
 ];
 
 export const Settings = () => {
+    const uiText = useUiText();
     const { backgroundStyle, backgroundClass } = useThemeStyle();
     const { t, i18n } = useTranslation();
+    const changeLanguage = useChangeLanguage();
     const { shortcuts, updateShortcut, resetShortcut, resetAllShortcuts, isCustomized } =
         useKeyboardShortcuts();
     const [activeTab, setActiveTab] = useState<"shortcuts" | "general">(
         "shortcuts",
     );
-    // 헤더 언어 버튼·커맨드 팔레트에서 바꾼 값도 즉시 반영되도록 저장소를 구독 (자체 state 사본으로 덮어쓰지 않음)
-    const generalSettings = useGeneralSettings();
 
     const handleChangeLanguage = (lang: string) => {
-        updateGeneralSettings({ language: lang });
-        void i18n.changeLanguage(lang);
-    };
-
-    const handleChangeAnimationSpeed = (speed: string) => {
-        updateGeneralSettings({ animationSpeed: speed });
+        changeLanguage(lang);
     };
 
     const getShortcutDescription = (id: KeyboardShortcutId): string => {
@@ -140,23 +135,6 @@ export const Settings = () => {
                                 <option value="ko">{uiText("한국어")}</option>
                                 <option value="en">English</option>
                                 <option value="ja">日本語</option>
-                            </select>
-                        </div>
-
-                        <div>
-                            <label className="block text-2xs text-muted mb-2">
-                                {t("settings.animationSpeed")}
-                            </label>
-                            <select
-                                value={generalSettings.animationSpeed}
-                                onChange={(e) =>
-                                    handleChangeAnimationSpeed(e.target.value)
-                                }
-                                className="w-full px-2 py-1.5 text-xs bg-sub-gary/20 text-foreground border border-sub-gary/30 rounded focus:outline-none focus:border-primary [&>option]:text-foreground [&>option]:bg-panel"
-                            >
-                                <option value="slow">{t("settings.slow")}</option>
-                                <option value="normal">{t("settings.normal")}</option>
-                                <option value="fast">{t("settings.fast")}</option>
                             </select>
                         </div>
 

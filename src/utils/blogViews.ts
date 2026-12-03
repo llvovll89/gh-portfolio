@@ -46,6 +46,8 @@ export function subscribeViewCount(
     return onSnapshot(
         ref,
         (snap) => {
+            // 직전 increment의 로컬 추정치(문서 미캐시 시 count=1)는 건너뛰고 서버 확정값만 표시
+            if (snap.metadata.hasPendingWrites) return;
             const count: unknown = snap.exists() ? (snap.data() as { count?: unknown }).count : 0;
             callback(typeof count === "number" ? count : 0);
         },

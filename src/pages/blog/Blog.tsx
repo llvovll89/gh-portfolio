@@ -1,4 +1,4 @@
-import { uiText } from "../../utils/uiText";
+import { useUiText } from "../../hooks/useUiText";
 import { Suspense, lazy, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useSeoMeta } from "../../hooks/useSeoMeta";
@@ -37,6 +37,7 @@ const STORAGE_KEYS = {
 } as const;
 
 export const Blog = () => {
+    const uiText = useUiText();
     const { t } = useTranslation();
     const { isDark } = useThemeStyle();
     const blogTheme = isDark ? "dark" : "light";

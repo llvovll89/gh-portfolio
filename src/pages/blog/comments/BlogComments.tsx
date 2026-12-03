@@ -1,4 +1,4 @@
-import { uiText } from "../../../utils/uiText";
+import { useUiText } from "../../../hooks/useUiText";
 import { useTranslation } from 'react-i18next'
 import { useState, useEffect } from 'react'
 import { subscribeBlogComments, type BlogComment } from '@/utils/blogComments'
@@ -8,6 +8,7 @@ import { CommentItem } from './CommentItem'
 type Props = { slug: string }
 
 export function BlogComments({ slug }: Props) {
+    const uiText = useUiText();
     const { t } = useTranslation()
     const [failed, setFailed] = useState(false)
     const [attempt, setAttempt] = useState(0)
