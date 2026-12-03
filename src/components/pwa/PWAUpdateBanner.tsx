@@ -1,4 +1,4 @@
-import { uiText } from "../../utils/uiText";
+import { useUiText } from "../../hooks/useUiText";
 import { useState } from "react";
 import { usePWAUpdate } from "../../hooks/usePWAUpdate";
 import { SURFACE_LAYERS } from "../../constants/layout";
@@ -7,6 +7,7 @@ import { SURFACE_LAYERS } from "../../constants/layout";
  * 새 SW 버전 감지 시 화면 하단에 표시되는 업데이트 배너
  */
 export const PWAUpdateBanner = () => {
+    const uiText = useUiText();
     const { needRefresh, updateSW, dismissUpdate } = usePWAUpdate();
     const [closing, setClosing] = useState(false);
 

@@ -4,7 +4,7 @@ import { VscEdit, VscRefresh } from "react-icons/vsc";
 import { formatKeyCombo } from "../../../../constants/keyboardConstants";
 import { eventToKeyCombination, isValidShortcut } from "../../../../hooks/useKeyboardShortcuts";
 import type { KeyCombination } from "../../../../types/Keyboard.types";
-import { uiText } from "../../../../utils/uiText";
+import { useUiText } from "../../../../hooks/useUiText";
 
 const MODIFIER_CODES = ["ControlLeft", "ControlRight", "ShiftLeft", "ShiftRight", "AltLeft", "AltRight", "MetaLeft", "MetaRight"];
 // 브라우저가 페이지보다 먼저 처리해 가로챌 수 없는 조합 (탭 닫기·새 탭·새 창)
@@ -25,6 +25,7 @@ interface ShortcutRowProps {
 
 /** 단축키 한 줄 — '변경'을 누른 뒤 원하는 키 조합을 누르면 저장 (Esc 취소) */
 export const ShortcutRow = ({ label, combo, customized, editable, onSave, onReset, describe }: ShortcutRowProps) => {
+    const uiText = useUiText();
     const { t } = useTranslation();
     const [recording, setRecording] = useState(false);
     const [message, setMessage] = useState<{ kind: "error" | "ok"; text: string } | null>(null);

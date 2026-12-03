@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { uiText } from "../../utils/uiText";
+import { useUiText } from "../../hooks/useUiText";
 import { Aside } from "../../components/aside/Aside";
 import { Contents } from "../../components/contents/Contents";
 import { Header } from "../../components/header/Header";
@@ -13,6 +13,7 @@ import { PageHeader } from "../../components/pageHeader/PageHeader";
 import { LuArrowUpRight } from "react-icons/lu";
 
 export const Uses = () => {
+    const uiText = useUiText();
     const { t } = useTranslation();
     useSeoMeta({ title: t("routes.uses"), description: uiText("김건호가 사용하는 개발 도구, 기술 스택, 환경 설정 소개"), url: "/uses" });
     const toolCategories = [

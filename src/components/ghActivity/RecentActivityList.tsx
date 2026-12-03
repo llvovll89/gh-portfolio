@@ -1,4 +1,4 @@
-import { uiText } from "../../utils/uiText";
+import { useUiText } from "../../hooks/useUiText";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { GITHUB_OWNER, githubFetch } from "../../http/api";
@@ -29,6 +29,7 @@ const ActivitySkeleton = () => (
 );
 
 export const RecentActivityList = ({ username }: { username: string }) => {
+    const uiText = useUiText();
     const { t } = useTranslation();
     const [events, setEvents] = useState<GitHubEvent[] | null>(null);
     const [loading, setLoading] = useState(false);

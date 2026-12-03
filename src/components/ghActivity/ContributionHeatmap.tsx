@@ -1,4 +1,4 @@
-import { uiText } from "../../utils/uiText";
+import { useUiText } from "../../hooks/useUiText";
 import { useState } from "react";
 
 type Day = {
@@ -57,6 +57,7 @@ export const ContributionHeatmap = ({
   loading?: boolean;
   hasError?: boolean;
 }) => {
+  const uiText = useUiText();
   const [isExpanded, setIsExpanded] = useState(false);
 
   if (loading) return <HeatmapSkeleton />;

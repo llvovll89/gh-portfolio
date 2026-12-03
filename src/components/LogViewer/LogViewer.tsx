@@ -1,4 +1,4 @@
-import { uiText } from "../../utils/uiText";
+import { useUiText } from "../../hooks/useUiText";
 import { downloadTextFile } from "../../utils/downloadTextFile";
 import { useContext, useMemo } from "react";
 import { KeyboardContext } from "../../context/KeyboardState";
@@ -28,6 +28,7 @@ const renderWithLinks = (line: string) => {
 };
 
 export const LogViewer = () => {
+    const uiText = useUiText();
     const { submitCliCommand, setSubmitCliCommand } = useContext(KeyboardContext);
     // 대화상자 안으로 포커스를 옮겨야 Escape 1회 닫기가 동작함
     const containerRef = useFocusTrap(true);

@@ -1,4 +1,4 @@
-import { uiText } from "../../../utils/uiText";
+import { useUiText } from "../../../hooks/useUiText";
 import { LuLayoutGrid, LuList, LuGrid3X3 } from "react-icons/lu";
 import { useTranslation } from "react-i18next";
 
@@ -11,6 +11,7 @@ export const BlogViewToggle = ({
     viewMode,
     onViewModeChange,
 }: BlogViewToggleProps) => {
+    const uiText = useUiText();
     const { t } = useTranslation();
     return (
         <div

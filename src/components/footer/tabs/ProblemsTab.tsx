@@ -1,28 +1,10 @@
-import { uiText } from "../../../utils/uiText";
-import { useEffect, useState } from "react";
+import { useUiText } from "../../../hooks/useUiText";
 import { LuCircleAlert, LuGitPullRequest } from "react-icons/lu";
-
-const GIT_SUMMARY_UPDATED_EVENT = "portfolio-git-summary-updated";
-
-type ProblemItem = {
-    repo: string;
-    type: "issue" | "pr";
-    number: number;
-    title: string;
-    url: string;
-};
+import { useGitSummary } from "../../../utils/gitSummary";
 
 export const ProblemsTab = () => {
-    const [items, setItems] = useState<ProblemItem[]>([]);
-
-    useEffect(() => {
-        const handleGitSummary = (event: Event) => {
-            const customEvent = event as CustomEvent<{ items?: ProblemItem[] }>;
-            setItems(customEvent.detail?.items ?? []);
-        };
-        window.addEventListener(GIT_SUMMARY_UPDATED_EVENT, handleGitSummary);
-        return () => window.removeEventListener(GIT_SUMMARY_UPDATED_EVENT, handleGitSummary);
-    }, []);
+    const uiText = useUiText();
+    const { items } = useGitSummary();
 
     if (items.length === 0) {
         return (

@@ -1,4 +1,4 @@
-import { uiText } from "../../utils/uiText";
+import { useUiText } from "../../hooks/useUiText";
 import {useContext, useEffect, useRef, useState} from "react";
 import {LayoutContext} from "../../context/LayoutContext";
 import {useThemeStyle} from "../../hooks/useThemeStyle";
@@ -20,6 +20,7 @@ interface ContentsProps {
 }
 
 export const Contents = ({children, className}: ContentsProps) => {
+    const uiText = useUiText();
     const {layoutState} = useContext(LayoutContext);
     const {backgroundStyle, backgroundClass, selectedTheme} = useThemeStyle();
     const isMobileSize = useCheckedMobileSize();

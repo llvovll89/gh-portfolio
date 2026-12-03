@@ -1,5 +1,5 @@
 import { useFocusTrap } from "../../hooks/useFocusTrap";
-import { uiText } from "../../utils/uiText";
+import { useUiText } from "../../hooks/useUiText";
 import { useContext, useEffect, useRef, useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LayoutContext } from "../../context/LayoutContext";
@@ -29,6 +29,7 @@ const MOBILE_PRIMARY_NAV = [
 ] as const;
 
 export const Aside = () => {
+    const uiText = useUiText();
     const { layoutState, setLayoutState } = useContext(LayoutContext);
     const { selectedNav, setSelectedNav, selectedPathState } = useContext(NavigationContext);
     const { backgroundStyle, backgroundClass } = useThemeStyle();

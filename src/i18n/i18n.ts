@@ -1,4 +1,5 @@
 import { SETTINGS_STORAGE_KEY } from "../constants/settings";
+import { updateGeneralSettings } from "../utils/generalSettings";
 import i18n, { type BackendModule, type ResourceLanguage } from "i18next";
 import { initReactI18next } from "react-i18next";
 import ko from "./locales/ko.json";
@@ -23,7 +24,8 @@ const localeBackend: BackendModule = {
     read(language, _namespace, callback) {
         const load = lazyLocales[language];
         if (!load) return callback(null, language === "ko" ? ko : {});
-        load().then(module => callback(null, module.default), (error: Error) => callback(error, null));
+        // 두 번째 인자가 truthy여야 i18next가 재시도하고, 최종 실패 후에도 다음 changeLanguage에서 다시 요청함 (null이면 영구 실패 처리)
+        load().then(module => callback(null, module.default), (error: Error) => callback(error, true));
     },
 };
 
@@ -37,9 +39,26 @@ export const i18nReady = i18n.use(localeBackend).use(initReactI18next).init({
     supportedLngs: SUPPORTED_LANGUAGES,
     lng: defaultLanguage,
     fallbackLng: "ko",
+    // 청크 로드 재시도는 짧게 (350ms → 700ms) — 오프라인에서 언어 버튼 응답이 수 초간 멈추지 않도록
+    maxRetries: 2,
     interpolation: {
         escapeValue: false,
     },
 });
+
+/**
+ * 리소스 로드까지 확인한 뒤 언어를 전환하고 저장. 로드 실패 시 이전 언어로 되돌리고 false 반환
+ * (i18next는 로드 실패에도 언어를 바꿔버려 "EN 표시 + 한국어 본문 + 설정 저장" 상태가 되던 문제 방지)
+ */
+export async function changeAppLanguage(next: string): Promise<boolean> {
+    const previous = i18n.language;
+    await i18n.changeLanguage(next);
+    if (next === "ko" || i18n.hasResourceBundle(next, "translation")) {
+        updateGeneralSettings({ language: next });
+        return true;
+    }
+    await i18n.changeLanguage(previous);
+    return false;
+}
 
 export default i18n;

@@ -1,5 +1,5 @@
 import { useRef, type KeyboardEvent } from "react";
-import { uiText } from "../../../utils/uiText";
+import { useUiText } from "../../../hooks/useUiText";
 import { FOOTER_TABS, type FooterTabType } from "../types";
 import { TabButton } from "./TabButton";
 
@@ -9,6 +9,7 @@ interface FooterTabsProps {
 }
 
 export const FooterTabs = ({ activeTab, onTabChange }: FooterTabsProps) => {
+    const uiText = useUiText();
     const tabRefs = useRef<Partial<Record<FooterTabType, HTMLButtonElement | null>>>({});
 
     // roving tabindex: 화살표/Home/End로 탭 이동 + 자동 활성화

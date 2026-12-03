@@ -117,7 +117,7 @@ src/
 - `build/seo.ts`: 주요 페이지와 모든 글·프로젝트의 정적 HTML, canonical, JSON-LD, sitemap.xml, robots.txt, RSS, 404.html 생성
 - Pretendard Variable은 npm 패키지의 공식 글자 범위별 서브셋을 Vite로 자체 호스팅합니다. 폰트와 글 본문은 PWA가 전체 사전 다운로드하지 않습니다.
 - Vercel은 생성된 정적 경로를 제공하고, 알 수 없는 경로는 404로 처리합니다. 새 글과 프로젝트는 빌드 시 자동 반영됩니다.
-- 공통 오류 화면은 홈·목록·재시도를 제공하고, 대화상자는 포커스 제한과 복원을 지원합니다. UI 문구는 `uiText` 또는 i18next 키로 한국어·영어·일본어를 지원합니다. 블로그 본문은 원문 언어를 유지합니다.
+- 공통 오류 화면은 홈·목록·재시도를 제공하고, 대화상자는 포커스 제한과 복원을 지원합니다. UI 문구는 `useUiText()` 또는 i18next 키로 한국어·영어·일본어를 지원합니다. 블로그 본문은 원문 언어를 유지합니다.
 - `npm run smoke`: `vite preview`로 띄운 사이트를 시스템 Chrome/Edge로 열어 모든 라우트(라이트·다크)의 콘솔 에러와 axe(WCAG 2.2 AA) 위반을 점검합니다. CI에서도 실행됩니다.
 - 블로그 글 frontmatter의 `category`(Frontend/Backend/AI/CS/DevOps/Notes)와 `featured: true`로 분류·대표 글을 관리합니다. `Notes`는 기본 목록에서 숨겨지고 카테고리 선택·검색 시에만 노출됩니다.
 

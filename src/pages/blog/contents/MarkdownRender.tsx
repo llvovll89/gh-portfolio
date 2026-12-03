@@ -1,4 +1,4 @@
-import { uiText } from "../../../utils/uiText";
+import { useUiText } from "../../../hooks/useUiText";
 import { memo, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -80,6 +80,7 @@ function extractText(children: unknown): string {
 }
 
 function CodeBlock({ language, codeString }: { language: string; codeString: string }) {
+    const uiText = useUiText();
     const [copied, setCopied] = useState(false);
     const { isDark } = useThemeStyle();
 

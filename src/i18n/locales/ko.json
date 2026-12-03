@@ -50,10 +50,6 @@
         "general": "일반",
         "keyboardShortcuts": "사용 가능한 키보드 단축키",
         "language": "언어",
-        "animationSpeed": "애니메이션 속도",
-        "slow": "느림",
-        "normal": "보통",
-        "fast": "빠름",
         "storedInLocalStorage": "설정은 로컬 스토리지에 저장됩니다",
         "resetAll": "전체 초기화",
         "shortcutsList": {
@@ -436,6 +432,8 @@
     "feedback": {
         "loading": "페이지를 불러오고 있습니다.",
         "imageUnavailable": "이미지를 불러올 수 없습니다.",
+        "overlayLoadError": "화면 구성 요소를 불러오지 못했습니다. 인터넷 연결을 확인한 후 다시 시도해 주세요.",
+        "languageLoadError": "언어 파일을 불러오지 못했습니다. 인터넷 연결을 확인한 후 다시 시도해 주세요.",
         "retry": "다시 시도",
         "backToList": "목록으로",
         "home": "홈으로",

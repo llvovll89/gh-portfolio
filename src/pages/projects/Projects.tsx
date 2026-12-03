@@ -1,4 +1,4 @@
-import { uiText } from "../../utils/uiText";
+import { useUiText } from "../../hooks/useUiText";
 import { Aside } from "../../components/aside/Aside";
 import { Contents } from "../../components/contents/Contents";
 import { Header } from "../../components/header/Header";
@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 import { useSeoMeta } from "../../hooks/useSeoMeta";
 
 export const Projects = () => {
+    const uiText = useUiText();
     const { t } = useTranslation();
     useSeoMeta({
         title: t("pages.projects.title"),

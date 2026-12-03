@@ -1,4 +1,4 @@
-import { uiText } from "../../utils/uiText";
+import { useUiText } from "../../hooks/useUiText";
 import { useState } from "react";
 import {
     LuBriefcase,
@@ -20,6 +20,7 @@ import { logger } from "../../utils/logger";
 
 
 export const Resume = () => {
+    const uiText = useUiText();
     const { t, i18n } = useTranslation();
     const resumeLang = resumeLangFor(i18n.resolvedLanguage);
     const otherLang = resumeLang === "ko" ? "en" : "ko";

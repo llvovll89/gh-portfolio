@@ -1,4 +1,4 @@
-import { uiText } from "../../utils/uiText";
+import { useUiText } from "../../hooks/useUiText";
 import { RESUME_FILES, resumeLangFor } from "../../constants/resumeFiles";
 import { OptimizedImage } from "../../components/OptimizedImage";
 import { Aside } from "../../components/aside/Aside";
@@ -14,6 +14,7 @@ import { FaGithub } from "react-icons/fa";
 import { CONTACT_EMAIL, CONTACT_GITHUB } from "../../constants/contact";
 
 export const Profile = () => {
+    const uiText = useUiText();
     const { t, i18n } = useTranslation();
     const resume = RESUME_FILES[resumeLangFor(i18n.resolvedLanguage)];
     useSeoMeta({ title: t("routes.profile"), description: uiText("풀스택 웹 개발자 김건호의 프로필, 기술 스택, 학력, 경력 소개"), url: "/profile" });

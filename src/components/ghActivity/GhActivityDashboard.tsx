@@ -1,10 +1,12 @@
-import { uiText } from "../../utils/uiText";
+import { useUiText } from "../../hooks/useUiText";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ContributionHeatmap } from "./ContributionHeatmap";
 import { RecentActivityList } from "./RecentActivityList";
 
 type Day = { date: string; contributionCount: number; color?: string };
 type Week = { contributionDays: Day[] };
+
+const CACHE_WINDOW_MS = 5 * 60 * 1000;
 
 type ContributionsResponse = {
     data?: {
@@ -20,6 +22,7 @@ type ContributionsResponse = {
 };
 
 export const GhActivityDashboard = ({ username }: { username?: string }) => {
+    const uiText = useUiText();
     const user = username || (import.meta.env.VITE_GIT_HUB_APP_ADMIN as string);
     const [weeks, setWeeks] = useState<Week[]>([]);
     const [total, setTotal] = useState<number | null>(null);
@@ -34,9 +37,10 @@ export const GhActivityDashboard = ({ username }: { username?: string }) => {
         setLoading(true);
         setError(null);
         try {
-            const to = new Date();
-            const from = new Date();
-            from.setFullYear(from.getFullYear() - 1);
+            // 서버 엣지 캐시(s-maxage=300)와 같은 5분 단위로 내림 — ms 단위면 URL이 매번 달라 캐시가 전혀 맞지 않음
+            const to = new Date(Math.floor(Date.now() / CACHE_WINDOW_MS) * CACHE_WINDOW_MS);
+            const from = new Date(to);
+            from.setUTCFullYear(from.getUTCFullYear() - 1);
 
             const qs = new URLSearchParams({
                 login: user,
