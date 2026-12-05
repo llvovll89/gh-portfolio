@@ -29,12 +29,14 @@ export function getThemePalette(mode: ThemeMode, customColor?: string, systemDar
     const dark = contrast(surface, "#f3f6fa") > contrast(surface, "#10151d");
     const text = dark ? "#f3f6fa" : "#10151d";
     const inverse = dark ? "#10151d" : "#f3f6fa";
-    for (let step = 0; step < 20 && contrast(mix(surface, text, dark ? 0.045 : 0.025), text) < 5; step++) {
+    // 활성 탭·필터 칩처럼 표면 위에 얹는 반투명 오버레이(최대 ~20%)까지 AA 를 유지하도록 여유를 둠 — 5 에서는 Pink·Teal·Blue 가 4.5 미만으로 떨어졌음
+    for (let step = 0; step < 20 && contrast(mix(surface, text, dark ? 0.045 : 0.025), text) < 6.3; step++) {
         surface = mix(surface, inverse, 0.08);
     }
     const panel = mix(surface, text, dark ? 0.045 : 0.025);
     const inset = mix(surface, dark ? "#10151d" : "#f3f6fa", 0.35);
-    const backgrounds = [surface, panel, inset];
+    // 칩·필터 버튼의 bg-foreground/4~10 같은 오버레이 배경까지 포함해 보조·강조 텍스트 대비를 계산
+    const backgrounds = [surface, panel, inset, mix(surface, text, 0.1)];
     const readable = (candidate: string, minimum: number) => {
         let color = candidate;
         for (let step = 0; step < 20 && backgrounds.some(background => contrast(color, background) < minimum); step++) {

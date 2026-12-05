@@ -96,6 +96,10 @@ function CodeBlock({ language, codeString }: { language: string; codeString: str
             <SyntaxHighlighter
                 language={language}
                 style={isDark ? vscDarkPlus : oneLight}
+                // 가로 스크롤되는 긴 코드를 키보드로도 스크롤할 수 있게 포커스 가능 영역으로 둠 (WCAG 2.1.1)
+                tabIndex={0}
+                role="region"
+                aria-label={uiText("코드 블록")}
                 showLineNumbers={false}
                 customStyle={{
                     margin: 0,
@@ -103,8 +107,7 @@ function CodeBlock({ language, codeString }: { language: string; codeString: str
                     maxWidth: "100%",
                     overflowX: "auto",
                     fontSize: "clamp(0.85rem, 1.5vw, 0.95rem)",
-                    fontFamily:
-                        "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+                    fontFamily: "var(--font-mono)",
                 }}
             >
                 {codeString}

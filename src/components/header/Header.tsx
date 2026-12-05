@@ -196,7 +196,9 @@ export const Header = () => {
                     id="header-tabs"
                     tabIndex={-1}
                     aria-label={t("accessibility.tabs")}
-                    className={`flex items-center h-full flex-1 overflow-x-auto`}
+                    className={`tab-strip flex items-center h-full flex-1 overflow-x-auto`}
+                    // 스크롤바를 숨긴 대신 세로 휠로도 탭을 가로 스크롤 (VS Code 탭 바와 같은 동작)
+                    onWheel={(event) => { if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) event.currentTarget.scrollLeft += event.deltaY; }}
                 >
                     {(isMobileSize
                         ? orderedTabs.filter((path) => path === selectedPathState.state)

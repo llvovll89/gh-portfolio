@@ -743,7 +743,8 @@
         "tpsf9w": "clear 명령으로 출력창을 비워 마무리해보세요.",
         "54q5re": "입력: clear",
         "1fhnf80": "Tip: Ctrl+Shift+P 로 명령 팔레트를 열어 페이지를 빠르게 이동할 수 있어요.",
-        "198yrmg": "이 글이 쓰인 프로젝트"
+        "198yrmg": "이 글이 쓰인 프로젝트",
+        "1ab02ng": "코드 블록"
     },
     "accessibility": {
         "languageSwitch": "현재 언어: {{current}}, {{next}}로 전환",
