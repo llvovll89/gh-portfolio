@@ -299,7 +299,7 @@ export const Detail = () => {
                         {tocItems.length > 0 && (
                             <details className="xl:hidden mb-5 mx-auto w-full max-w-275 group rounded-[10px] border border-line bg-panel">
                                 <summary className="cursor-pointer select-none marker:content-none [&::-webkit-details-marker]:hidden px-4 min-h-11 text-sm font-semibold text-muted flex items-center justify-between">
-                                    {uiText("목차")}<svg
+                                    {uiText("목차")}<svg aria-hidden="true"
                                         xmlns="http://www.w3.org/2000/svg"
                                         fill="none"
                                         viewBox="0 0 24 24"
@@ -461,7 +461,7 @@ export const Detail = () => {
                             className="fixed z-40 flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-panel text-foreground shadow-lg hover:bg-panel transition-all duration-300 ease-in-out opacity-90 hover:opacity-100"
                             aria-label={uiText("뒤로가기")}
                         >
-                            <svg
+                            <svg aria-hidden="true"
                                 xmlns="http://www.w3.org/2000/svg"
                                 fill="none"
                                 viewBox="0 0 24 24"
@@ -483,7 +483,7 @@ export const Detail = () => {
                             className="fixed z-40 flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-panel text-foreground shadow-lg hover:bg-panel transition-all duration-300 ease-in-out opacity-90 hover:opacity-100"
                             aria-label={uiText("위로가기")}
                         >
-                            <svg
+                            <svg aria-hidden="true"
                                 xmlns="http://www.w3.org/2000/svg"
                                 fill="none"
                                 viewBox="0 0 24 24"

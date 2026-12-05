@@ -199,6 +199,8 @@
         "blog": {
             "title": "Blog",
             "posts": "Blog",
+            "postCount_one": "{{count}} post",
+            "postCount_other": "{{count}} posts",
             "noPosts": "No posts yet.",
             "addPostsHint": "Add .md files to",
             "noResults": "No results found",

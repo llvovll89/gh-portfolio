@@ -62,8 +62,11 @@
     }
 }
 
-* {
-    font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP", sans-serif;
+/* `*` 에 직접 지정하면 레이어 밖 규칙이 font-mono 유틸리티까지 덮어쓰므로, base 레이어의 html 에서 상속시킴 */
+@layer base {
+    html {
+        font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP", sans-serif;
+    }
 }
 
 html,

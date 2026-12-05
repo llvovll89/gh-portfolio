@@ -186,7 +186,7 @@ export const Header = () => {
                     >
                         <img
                             src={`/assets/logo/GH_logo_small_${isDark ? "white" : "black"}.png`}
-                            alt="logo"
+                            alt=""
                             className="h-5 w-auto object-contain"
                         />
                     </Link>
@@ -247,7 +247,7 @@ export const Header = () => {
                                     className="hidden sm:flex h-full px-1.5 items-center justify-center cursor-pointer hover:bg-sub-gary/30 rounded transition-colors shrink-0"
                                     title={uiText("닫기")}
                                 >
-                                    <svg
+                                    <svg aria-hidden="true"
                                         width="10"
                                         height="10"
                                         className="sm:w-3 sm:h-3"

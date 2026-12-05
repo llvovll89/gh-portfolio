@@ -22,7 +22,14 @@ const routes = [
     "/contact",
     "/does-not-exist",
 ];
-const themes = { light: "light", dark: "bg-black" };
+// 데스크톱 라이트/다크 + 모바일·유채색 테마(오버레이 대비가 가장 빠듯했던 Pink) 조합
+const DESKTOP = { width: 1366, height: 860 };
+const MOBILE = { width: 390, height: 844 };
+const themes = {
+    light: { mode: "light", viewport: DESKTOP, colorScheme: "light" },
+    dark: { mode: "bg-black", viewport: DESKTOP, colorScheme: "dark" },
+    "mobile-pink": { mode: "bg-sub-pink", viewport: MOBILE, colorScheme: "light" },
+};
 // 실제 Firestore 조회수 증가·GA 수집을 일으키지 않도록 외부 요청 차단
 const BLOCKED = /firestore\.googleapis\.com|firebaseio\.com|googletagmanager\.com|google-analytics\.com|api\.emailjs\.com/;
 const IGNORED_CONSOLE = /ERR_FAILED|ERR_BLOCKED|net::|Firestore|firestore|Failed to load resource|BlogComments|GA_ID/;
@@ -31,8 +38,8 @@ const channel = process.platform === "win32" ? "msedge" : "chrome";
 const browser = await chromium.launch({ channel, args: ["--no-sandbox"] });
 const results = [];
 
-for (const [themeName, mode] of Object.entries(themes)) {
-    const context = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1366, height: 860 }, colorScheme: themeName === "dark" ? "dark" : "light" });
+for (const [themeName, { mode, viewport, colorScheme }] of Object.entries(themes)) {
+    const context = await browser.newContext({ reducedMotion: "reduce", viewport, colorScheme });
     await context.addInitScript(([themeMode]) => {
         localStorage.setItem("portfolio-theme-settings", JSON.stringify({ mode: themeMode }));
     }, [mode]);

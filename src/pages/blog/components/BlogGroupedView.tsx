@@ -1,6 +1,7 @@
 import type { BlogPost } from "../../../utils/loadPosts";
 import { BlogCard } from "../contents/BlogCard";
 import { getSortedGroupEntries } from "../../../utils/blogFilters";
+import { useTranslation } from "react-i18next";
 import { useUiText } from "../../../hooks/useUiText";
 
 interface BlogGroupedViewProps {
@@ -10,6 +11,7 @@ interface BlogGroupedViewProps {
 export const BlogGroupedView = ({ posts }: BlogGroupedViewProps) => {
     const sortedGroups = getSortedGroupEntries(posts);
     const uiText = useUiText();
+    const { t } = useTranslation();
 
     if (sortedGroups.length === 0) {
         return null;
@@ -35,8 +37,7 @@ export const BlogGroupedView = ({ posts }: BlogGroupedViewProps) => {
                                 #{tag === "미분류" ? uiText("미분류") : tag}
                             </span>
                             <span className="text-sm text-muted blog-dark:text-muted">
-                                {groupPosts.length}{" "}
-                                {groupPosts.length === 1 ? "post" : "posts"}
+                                {t("pages.blog.postCount", { count: groupPosts.length })}
                             </span>
                         </div>
                         <div className="flex-1 h-px bg-panel blog-dark:bg-panel" />
