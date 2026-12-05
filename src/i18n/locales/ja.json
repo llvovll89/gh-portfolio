@@ -767,6 +767,8 @@
     "palette": {
         "Layout": "レイアウト",
         "Navigation": "ナビゲーション",
+        "Project": "プロジェクト",
+        "Post": "ブログ記事",
         "Theme": "テーマ",
         "Language": "言語",
         "System": "システム",

@@ -762,6 +762,8 @@
     "palette": {
         "Layout": "레이아웃",
         "Navigation": "탐색",
+        "Project": "프로젝트",
+        "Post": "블로그 글",
         "Theme": "테마",
         "Language": "언어",
         "System": "시스템",

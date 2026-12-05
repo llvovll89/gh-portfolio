@@ -50,6 +50,12 @@ import {
     type CommandUsageStorage,
 } from "./commandPaletteModel";
 import { Highlight } from "./Highlight";
+import { projectPath, useProjects } from "@/pages/projects/useProjects";
+import { loadAllPosts } from "@/utils/loadAllPosts";
+
+const MAX_POST_RESULTS = 8;
+// 콘텐츠 항목은 검색 중에만 존재하므로 고정해도 빈 팔레트에 나타나지 않음 → 고정 대상에서 제외
+const isContentCommand = (command: Command) => command.category === "Project" || command.category === "Post";
 
 /**
  * 명령 팔레트 컴포넌트
@@ -79,6 +85,7 @@ export const CommandPalette = () => {
     const { setSelectedNav, closedTabs, setClosedTabs, selectedPathState, setPinnedTabs } = useContext(NavigationContext);
     const { setSelectedTheme } = useContext(ThemeContext);
     const handlePushPath = useHandlePushPath();
+    const projects = useProjects();
 
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedIndex, setSelectedIndex] = useState(-1);
@@ -94,6 +101,32 @@ export const CommandPalette = () => {
     const setLanguage = (next: "ko" | "en" | "ja") => {
         changeLanguage(next);
     };
+
+    // 프로젝트·블로그 글은 검색어가 있을 때만 결과에 섞음 — 빈 팔레트가 콘텐츠 목록으로 넘치지 않도록
+    const contentQuery = searchQuery.trim().toLowerCase();
+    const contentCommands: Command[] = contentQuery ? [
+        ...projects.map(project => ({
+            id: `project-${project.slug}`,
+            label: project.title,
+            description: project.description,
+            shortcut: "",
+            category: "Project" as const,
+            keywords: project.skills,
+            action: () => handlePushPath(projectPath(project)),
+        })),
+        ...loadAllPosts()
+            .filter(post => [post.title, post.summary ?? "", ...(post.tags ?? [])].some(text => text.toLowerCase().includes(contentQuery)))
+            .slice(0, MAX_POST_RESULTS)
+            .map(post => ({
+                id: `post-${post.slug}`,
+                label: post.title,
+                description: post.summary ?? post.date,
+                shortcut: "",
+                category: "Post" as const,
+                keywords: post.tags,
+                action: () => handlePushPath(`/blog/${post.slug}`),
+            })),
+    ] : [];
 
     // 사용 가능한 명령 목록
     const commands: Command[] = [
@@ -394,6 +427,7 @@ export const CommandPalette = () => {
             keywords: ["language", "locale", "i18n", "언어"],
             action: () => setLanguage(lang as "ko" | "en" | "ja"),
         })),
+        ...contentCommands,
     ];
 
     // 검색 필터링 (label + description 모두 탐색)
@@ -616,7 +650,7 @@ export const CommandPalette = () => {
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
             e.preventDefault();
             const selectedCommand = filteredCommands[activeIndex];
-            if (!selectedCommand) return;
+            if (!selectedCommand || isContentCommand(selectedCommand)) return;
             togglePinnedCommand(selectedCommand.id);
             return;
         }
@@ -782,7 +816,7 @@ export const CommandPalette = () => {
                                     </span>
 
                                     <span role="gridcell" className="flex items-center gap-2 shrink-0 ml-4">
-                                        <button type="button"
+                                        {!isContentCommand(command) && <button type="button"
                                             onClick={(event) => {
                                                 event.preventDefault();
                                                 event.stopPropagation();
@@ -796,7 +830,7 @@ export const CommandPalette = () => {
                                                 }`}
                                         >
                                             {isPinned ? "★" : "☆"}
-                                        </button>
+                                        </button>}
                                         <span className="text-xs text-muted">
                                             {command.shortcut || command.quickHint || ""}
                                         </span>
