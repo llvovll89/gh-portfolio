@@ -30,6 +30,7 @@ The user will provide a topic or title (via `$ARGUMENTS`). If no argument is giv
    ```
    - `category` is required. Use `Notes` for non-development topics (life, cars, hobbies, etc.) so they stay out of the home "recent posts", the default blog list, and `llms.txt`.
    - `date` and the filename date must use today's date in **Asia/Seoul (KST)**, not UTC.
+   - If the post is about building one of the portfolio projects, add `project: {slug}` (a slug from `src/pages/projects/projectData.ts`, e.g. `run-river`). It adds a project link under the post; an unknown slug fails the build. Omit it otherwise.
 
 4. **Write the file** to `src/content/posts/{filename}`.
 
