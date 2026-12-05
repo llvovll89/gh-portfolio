@@ -273,7 +273,7 @@
             "headlineLine1": "I design user flows",
             "headlineLine2": "built to stay maintainable.",
             "summary": "I'm Geonho Kim, a full-stack web developer building fast, consistent experiences with React and TypeScript, then keeping them reliable in production.",
-            "status": "Currently at NanoIT · Open to collaboration and career conversations",
+            "status": "Currently at {{company}} · Open to collaboration and career conversations",
             "terminalPreview": "Developer profile terminal preview",
             "viewProjects": "View Projects",
             "getInTouch": "Get in Touch",
