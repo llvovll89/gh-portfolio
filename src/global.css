@@ -29,9 +29,10 @@
     --color-main-teal: #009d85;
     --color-sub-teal: #8bc783;
 
+    /* 모노 폰트엔 한글 글리프가 없어 OS 기본 폴백(굴림 등)으로 튀므로 본문 폰트를 한글 폴백으로 지정 */
     --font-mono:
         "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
-        monospace;
+        "Pretendard Variable", "Pretendard", monospace;
 
     /* 최소 글자 크기(메타·뱃지·상태바) — 정책이 바뀌면 이 값만 수정 */
     --text-2xs: 0.6875rem;
@@ -39,13 +40,16 @@
     --user-select-none: none;
 }
 
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-    transition-property: background-color, border-color, color, fill, stroke;
-    transition-duration: 250ms;
-    transition-timing-function: ease;
+/* base 레이어에 둬야 transition-opacity·duration-* 등 utilities 가 이 기본값을 덮을 수 있음 */
+@layer base {
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+        transition-property: background-color, border-color, color, fill, stroke;
+        transition-duration: 250ms;
+        transition-timing-function: ease;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
