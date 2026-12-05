@@ -113,17 +113,17 @@ export default defineConfig(({ mode }) => {
                     lang: "ko",
                     icons: [
                         {
-                            src: "/assets/logo/GH_logo_small_white.png",
+                            src: "/assets/logo/icon-192.png",
                             sizes: "192x192",
                             type: "image/png",
                         },
                         {
-                            src: "/assets/logo/GH_logo_large_white.png",
+                            src: "/assets/logo/icon-512.png",
                             sizes: "512x512",
                             type: "image/png",
                         },
                         {
-                            src: "/assets/logo/GH_logo_large_white.png",
+                            src: "/assets/logo/maskable-512.png",
                             sizes: "512x512",
                             type: "image/png",
                             purpose: "maskable",

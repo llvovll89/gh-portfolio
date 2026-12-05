@@ -158,8 +158,9 @@ export const MarkdownRenderer = memo(({ content }: Props) => {
             <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
                 components={{
+                    // 페이지 h1 은 Detail 의 글 제목 — 본문 `# ` 은 h2 로 내려 문서당 h1 하나 유지 (TOC·id 순번엔 미포함)
                     h1: ({ children, ...props }) => (
-                        <h1 {...domProps(props, `mt-6 mb-4 text-3xl font-bold ${overflowXStyle} text-[clamp(1.5rem,2.5vw,2.5rem)]`)}>{children}</h1>
+                        <h2 {...domProps(props, `mt-6 mb-4 text-3xl font-bold ${overflowXStyle} text-[clamp(1.5rem,2.5vw,2.5rem)]`)}>{children}</h2>
                     ),
                     // footnote 제목처럼 hast 가 id 를 가진 경우 그 id 를 유지
                     h2: ({ children, ...props }) => (
