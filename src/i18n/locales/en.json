@@ -273,7 +273,7 @@
             "headlineLine1": "I design user flows",
             "headlineLine2": "built to stay maintainable.",
             "summary": "I'm Geonho Kim, a full-stack web developer building fast, consistent experiences with React and TypeScript, then keeping them reliable in production.",
-            "status": "Currently at NanoIT · Open to collaboration and career conversations",
+            "status": "Currently at {{company}} · Open to collaboration and career conversations",
             "terminalPreview": "Developer profile terminal preview",
             "viewProjects": "View Projects",
             "getInTouch": "Get in Touch",
@@ -335,7 +335,9 @@
             ],
             "projectMembers": [
                 "Geonho Kim"
-            ]
+            ],
+            "challenge": "Korean-only learners needed to study Japanese, Chinese, and English sentences together with their pronunciation, and the notes had to open with JavaScript disabled or offline.",
+            "outcome": "Shipped a PWA web app and a single HTML file from one content source, and cut the per-page JS bundle from 202KB to 12KB."
         },
         "gh-arcade": {
             "scale": "Personal project",
@@ -349,7 +351,9 @@
             ],
             "projectMembers": [
                 "Geonho Kim"
-            ]
+            ],
+            "challenge": "The platform had to host games across very different genres without duplicating state, dialog, and play-record logic in every game.",
+            "outcome": "Built deck-building, 3D fighting, puzzle, and turn-based strategy games on a shared kit, all playable instantly in the browser."
         },
         "hovie": {
             "scale": "Personal project",
@@ -416,7 +420,15 @@
             "detailedDescription": "Offers meal suggestions by time of day, food and calorie tracking, weight monitoring, and nutrition pattern analysis. An 87-item menu database powers suggestions that avoid repetition. Includes a BMI calculator, photo uploads, and a slot-machine animation interface. PWA support enables app-like use, and records are stored locally in the browser.",
             "projectMembers": [
                 "Geonho Kim"
-            ]
+            ],
+            "role": "Planning, UI design, frontend, deployment",
+            "challenge": "It had to take the hassle out of picking a menu and logging meals and weight separately, without handing personal health data to a server.",
+            "contributions": [
+                "An 87-item menu database with a no-repeat recommendation algorithm and a slot-machine animation UI",
+                "Meal logging, calorie tracking, weight trends, nutrition pattern analysis, and a BMI calculator",
+                "LocalStorage-based data storage and PWA support"
+            ],
+            "outcome": "Delivered a PWA that runs entirely on the device, from menu suggestions to meal and weight logging and analysis."
         },
         "wedding-plan": {
             "scale": "Personal project",
@@ -433,7 +445,15 @@
             "detailedDescription": "A personal finance PWA with income and expense tracking, category budgets, automatic recurring items, and monthly and yearly analytics. It tracks real account balances from an as-of opening balance, projects remaining loan principal and payoff month from repayments, charts net worth, and supports subscriptions (including yearly and USD plans), transfers between accounts and card payments, and a notification center for due payments and budgets. Data stays on the device when signed out and syncs to Firebase when signed in.",
             "projectMembers": [
                 "Geonho Kim"
-            ]
+            ],
+            "role": "Planning, UI design, frontend, Firebase integration, deployment",
+            "challenge": "A plain expense log made it hard to see the real financial picture at a glance: actual account balances, remaining loan principal, and subscription costs.",
+            "contributions": [
+                "Real account balance tracking from a reference-date balance, plus transfers between accounts and card payments",
+                "Remaining loan principal and expected payoff month, net worth trends, and monthly and yearly analysis (Recharts)",
+                "On-device storage when signed out, Firebase sync when signed in, and a payment and budget alert center"
+            ],
+            "outcome": "Delivered a PWA that manages personal finances in one place, from income and expenses to balances, loans, and subscriptions."
         }
     },
     "feedback": {

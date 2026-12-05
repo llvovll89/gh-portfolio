@@ -120,6 +120,7 @@ src/
 - 공통 오류 화면은 홈·목록·재시도를 제공하고, 대화상자는 포커스 제한과 복원을 지원합니다. UI 문구는 `useUiText()` 또는 i18next 키로 한국어·영어·일본어를 지원합니다. 블로그 본문은 원문 언어를 유지합니다.
 - `npm run smoke`: `vite preview`로 띄운 사이트를 시스템 Chrome/Edge로 열어 모든 라우트(라이트·다크)의 콘솔 에러와 axe(WCAG 2.2 AA) 위반을 점검합니다. CI에서도 실행됩니다.
 - 블로그 글 frontmatter의 `category`(Frontend/Backend/AI/CS/DevOps/Notes)와 `featured: true`로 분류·대표 글을 관리합니다. `Notes`는 기본 목록에서 숨겨지고 카테고리 선택·검색 시에만 노출됩니다.
+- 프로젝트를 만들며 쓴 글은 frontmatter에 `project: <slug>`(예: `run-river`, `hovie`)를 넣으면 글 하단에 해당 프로젝트 링크가 표시됩니다. slug는 `src/pages/projects/projectData.ts` 기준이며, 없는 slug면 빌드가 실패합니다.
 
 ## 환경 변수
 

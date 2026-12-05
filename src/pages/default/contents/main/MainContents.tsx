@@ -38,6 +38,8 @@ export const MainContents = () => {
     const featuredProjects = projects.filter(project => project.featured).sort((a, b) => (a.featuredOrder ?? 99) - (b.featuredOrder ?? 99));
     const otherProjects = projects.filter(project => !project.featured && !project.archived);
 
+    // 회사명을 경력 데이터에서 가져와 이직 시 코드 패널과 상태 문구가 함께 바뀌게 함
+    const currentCareer = careers.find(career => career.active);
     const codeLines = useMemo<Token[][]>(() => {
         const [current, previous] = careers;
         const company = (key: string) => t(`pages.profile.personalHistory.${key}`);
@@ -63,7 +65,7 @@ export const MainContents = () => {
                     </div>
                     <h1>{t("pages.home.headlineLine1")}<span>{t("pages.home.headlineLine2")}</span></h1>
                     <p className="home-summary">{t("pages.home.summary")}</p>
-                    <p className="home-status"><span className="home-status-dot" aria-hidden="true" />{t("pages.home.status")}</p>
+                    {currentCareer && <p className="home-status"><span className="home-status-dot" aria-hidden="true" />{t("pages.home.status", { company: t(`pages.profile.personalHistory.${currentCareer.company}`) })}</p>}
                     <div className="home-actions">
                         {/* 실제 링크로 두어 Ctrl/가운데 클릭·크롤러·speculation rules 프리페치가 동작하게 하고, 일반 클릭만 탭 상태와 함께 이동 */}
                         <Link to={PROJECTS} onClick={(e) => { if (isPlainLeftClick(e)) { e.preventDefault(); handlePushPath(PROJECTS); } }} className="workbench-button workbench-button-primary">
