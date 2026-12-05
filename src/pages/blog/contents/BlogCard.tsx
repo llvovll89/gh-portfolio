@@ -114,7 +114,7 @@ export const BlogCard = ({ p, searchQuery = "", index = 0 }: BlogCardProps) => {
 
                 {/* 호버 시 화살표 아이콘 */}
                 <div className="hidden sm:block ml-4 opacity-0 -translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0">
-                    <svg
+                    <svg aria-hidden="true"
                         className="w-5 h-5 text-primary"
                         fill="none"
                         viewBox="0 0 24 24"

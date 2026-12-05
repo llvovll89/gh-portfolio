@@ -156,7 +156,7 @@ export const GitControl = () => {
                                                                             <div className="flex items-center gap-1 min-w-0 flex-1">
                                                                                 {profileUrl && avatarUrl ? (
                                                                                     <Link to={profileUrl} target="_blank" title={t("gitControl.viewProfile")} className="shrink-0">
-                                                                                        <img src={avatarUrl} alt="avatar" className="w-6 h-6 rounded-[5px] overflow-hidden" />
+                                                                                        <img src={avatarUrl} alt={authorName} className="w-6 h-6 rounded-[5px] overflow-hidden" />
                                                                                     </Link>
                                                                                 ) : null}
                                                                                 <span className="truncate">{authorName}</span>

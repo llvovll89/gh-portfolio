@@ -25,7 +25,7 @@ export const LanguageSwitcher = () => {
             aria-label={t("accessibility.languageSwitch", { current: LANG_LABEL[current] ?? "KO", next: nextLabel })}
             className="h-full px-2.5 sm:px-3 cursor-pointer hover:bg-sub-gary/20 text-muted hover:text-foreground transition-colors border-l border-sub-gary/10 select-none flex items-center gap-1"
         >
-            <svg
+            <svg aria-hidden="true"
                 width="13"
                 height="13"
                 viewBox="0 0 16 16"

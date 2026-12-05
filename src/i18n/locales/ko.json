@@ -199,6 +199,8 @@
         "blog": {
             "title": "Blog",
             "posts": "블로그",
+            "postCount_one": "{{count}}개 글",
+            "postCount_other": "{{count}}개 글",
             "noPosts": "아직 글이 없습니다.",
             "addPostsHint": "에 .md 파일을 추가해보세요.",
             "noResults": "검색 결과가 없습니다",

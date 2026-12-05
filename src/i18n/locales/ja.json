@@ -199,6 +199,8 @@
         "blog": {
             "title": "Blog",
             "posts": "ブログ",
+            "postCount_one": "{{count}}件",
+            "postCount_other": "{{count}}件",
             "noPosts": "まだ記事がありません。",
             "addPostsHint": "に.mdファイルを追加してみてください。",
             "noResults": "検索結果がありません",

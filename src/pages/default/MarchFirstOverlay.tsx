@@ -8,7 +8,7 @@ const isMarchFirst = () => {
 };
 
 const TaegeukgiSVG = ({ style }: { style?: React.CSSProperties }) => (
-    <svg viewBox="0 0 90 60" xmlns="http://www.w3.org/2000/svg" style={style}>
+    <svg aria-hidden="true" viewBox="0 0 90 60" xmlns="http://www.w3.org/2000/svg" style={style}>
         {/* 흰 배경 */}
         <rect width="90" height="60" fill="white" rx="2" />
 
