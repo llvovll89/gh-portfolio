@@ -196,14 +196,16 @@ export const Header = () => {
                     id="header-tabs"
                     tabIndex={-1}
                     aria-label={t("accessibility.tabs")}
-                    className={`flex items-center h-full flex-1 overflow-x-auto`}
+                    className={`tab-strip flex items-center h-full flex-1 overflow-x-auto`}
+                    // 스크롤바를 숨긴 대신 세로 휠로도 탭을 가로 스크롤 (VS Code 탭 바와 같은 동작)
+                    onWheel={(event) => { if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) event.currentTarget.scrollLeft += event.deltaY; }}
                 >
                     {(isMobileSize
                         ? orderedTabs.filter((path) => path === selectedPathState.state)
                         : orderedTabs
                     ).map((path) => {
                         const matched = routesPath.find((r) => r.path !== "*" && matchPath({ path: r.path, end: true }, path));
-                        const route = matched ? { ...matched, path, name: matched.path.includes(":") ? safeDecode(path.split("/").pop() ?? matched.name) : matched.name } : undefined;
+                        const route = matched ? { ...matched, path, name: matched.path.includes(":") ? safeDecode(path.split("/").pop() ?? matched.name).replace(/^\d{4}-\d{2}-\d{2}-/, "") : matched.name } : undefined;
                         if (!route) return null;
                         const isPinned = pinnedTabs.includes(route.path);
                         const { Icon, colorClass } = getFileIcon(route.path);
@@ -211,10 +213,10 @@ export const Header = () => {
                             <li
                                 key={route.path}
                                 className={`${selectedStyle(route.path).bgColor
-                                    } shrink-0 sm:min-w-24 md:min-w-30 w-max h-full border-r text-foreground border-sub-gary/30 text-2xs sm:text-[12px] md:text-[13px] flex items-center cursor-pointer user-select-none gap-1 justify-center px-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-inset`}
+                                    } shrink-0 sm:min-w-24 md:min-w-30 w-max max-w-60 h-full border-r text-foreground border-sub-gary/30 text-2xs sm:text-[12px] md:text-[13px] flex items-center cursor-pointer user-select-none gap-1 justify-center px-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-inset`}
                             >
                                 <Icon aria-hidden="true" className={`w-3.5 h-3.5 shrink-0 ${colorClass}`} />
-                                <Link to={route.path} aria-current={selectedPathState.state === route.path ? "page" : undefined} className="h-full min-w-0 flex-1 focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-[-2px]">
+                                <Link to={route.path} title={route.name} aria-current={selectedPathState.state === route.path ? "page" : undefined} className="h-full min-w-0 flex-1 focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-[-2px]">
                                     <span className="h-full flex items-center whitespace-nowrap overflow-hidden text-ellipsis">
                                         {route.name}.tsx
                                     </span>

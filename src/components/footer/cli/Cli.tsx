@@ -287,7 +287,7 @@ export const Cli = () => {
                     </pre>
                 ) : (
                     <p className="text-zinc-400 mt-1">
-                        {hintBefore}<span className="text-primary">help</span>{hintAfter}
+                        {hintBefore}<span className="text-sky-400">help</span>{hintAfter}
                     </p>
                 )}
             </div>

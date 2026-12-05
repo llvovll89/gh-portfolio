@@ -90,6 +90,15 @@ body {
     overflow-x: hidden;
 }
 
+/* 헤더 탭 바: OS 기본 가로 스크롤바가 탭 글자를 가려 숨김 — 휠·포커스 이동·활성 탭 자동 스크롤로 접근 */
+.tab-strip {
+    scrollbar-width: none;
+}
+
+.tab-strip::-webkit-scrollbar {
+    display: none;
+}
+
 .scrolls::-webkit-scrollbar {
     width: 4px;
     height: 4px;

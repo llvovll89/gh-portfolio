@@ -748,7 +748,8 @@
         "tpsf9w": "Finish by clearing the output with clear.",
         "54q5re": "Type: clear",
         "1fhnf80": "Tip: Press Ctrl+Shift+P to open the command palette and jump between pages.",
-        "198yrmg": "Project behind this post"
+        "198yrmg": "Project behind this post",
+        "1ab02ng": "Code block"
     },
     "accessibility": {
         "languageSwitch": "Current language: {{current}}. Switch to {{next}}",
