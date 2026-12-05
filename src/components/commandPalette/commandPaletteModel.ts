@@ -18,6 +18,8 @@ export type CommandUsageStorage = {
 
 export const CATEGORY_ORDER: Command["category"][] = [
     "Navigation",
+    "Project",
+    "Post",
     "Layout",
     "Theme",
     "Language",
@@ -49,7 +51,7 @@ export interface Command {
     label: string;
     description: string;
     shortcut: string;
-    category: "Layout" | "Navigation" | "Theme" | "Language" | "System";
+    category: "Layout" | "Navigation" | "Project" | "Post" | "Theme" | "Language" | "System";
     keywords?: string[];
     quickHint?: string;
     action: () => void;

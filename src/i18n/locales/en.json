@@ -767,6 +767,8 @@
     "palette": {
         "Layout": "Layout",
         "Navigation": "Navigation",
+        "Project": "Projects",
+        "Post": "Blog posts",
         "Theme": "Theme",
         "Language": "Language",
         "System": "System",
