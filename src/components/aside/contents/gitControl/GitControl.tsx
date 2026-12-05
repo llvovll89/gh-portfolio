@@ -198,7 +198,7 @@ export const GitControl = () => {
                                                             <div className="flex-1 min-w-0">
                                                                 <div className="flex items-center gap-2 mb-1">
                                                                     <span className={`text-2xs px-2 py-0.5 rounded shrink-0 ${
-                                                                        issue.state === "open" ? "bg-green-500/20 text-green-400" : "bg-purple-500/20 text-purple-400"
+                                                                        issue.state === "open" ? "bg-green-500/15 text-foreground ring-1 ring-inset ring-green-500/50" : "bg-purple-500/15 text-foreground ring-1 ring-inset ring-purple-500/50"
                                                                     }`}>
                                                                         {issue.state}
                                                                     </span>
@@ -250,14 +250,14 @@ export const GitControl = () => {
                                                             <div className="flex-1">
                                                                 <div className="flex items-center gap-2 mb-1">
                                                                     <span className={`text-2xs px-2 py-0.5 rounded ${
-                                                                        pr.state === "open" ? "bg-green-500/20 text-green-400"
-                                                                        : pr.state === "closed" ? "bg-red-500/20 text-red-400"
-                                                                        : "bg-purple-500/20 text-purple-400"
+                                                                        pr.state === "open" ? "bg-green-500/15 text-foreground ring-1 ring-inset ring-green-500/50"
+                                                                        : pr.state === "closed" ? "bg-red-500/15 text-foreground ring-1 ring-inset ring-red-500/50"
+                                                                        : "bg-purple-500/15 text-foreground ring-1 ring-inset ring-purple-500/50"
                                                                     }`}>
                                                                         {pr.state}
                                                                     </span>
                                                                     {pr.draft && (
-                                                                        <span className="text-2xs px-2 py-0.5 rounded bg-gray-500/20 text-gray-400">draft</span>
+                                                                        <span className="text-2xs px-2 py-0.5 rounded bg-gray-500/15 text-muted ring-1 ring-inset ring-gray-500/40">draft</span>
                                                                     )}
                                                                     <span className="text-2xs text-muted">#{pr.number}</span>
                                                                 </div>

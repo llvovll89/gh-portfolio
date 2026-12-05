@@ -3,6 +3,10 @@ import { useTranslation } from "react-i18next";
 import { KeyboardContext } from "../../context/KeyboardState";
 import { useToast } from "../../context/ToastState";
 import { useKeyboardEvent } from "../../hooks/useKeyboardEvent";
+import { useCheckedMobile } from "../../hooks/useCheckedMobile";
+import { useUiText } from "../../hooks/useUiText";
+
+const PALETTE_HINT_STORAGE_KEY = "portfolio-palette-hint-shown";
 import { retryableLazy, useRetryableLazy } from "../../hooks/useRetryableLazy";
 import { LazyErrorBoundary } from "../error/LazyErrorBoundary";
 
@@ -20,6 +24,24 @@ export const AppChildContainer = () => {
     const logViewer = useRetryableLazy(logViewerLoader);
     const commandPalette = useRetryableLazy(commandPaletteLoader);
     useKeyboardEvent();
+    const isTouchDevice = useCheckedMobile();
+    const uiText = useUiText();
+
+    // VS Code 형태의 장치가 많아 첫 방문자가 길을 찾기 어려움 — 키보드 환경에서 한 번만 팔레트를 안내
+    useEffect(() => {
+        if (isTouchDevice) return;
+        try {
+            if (localStorage.getItem(PALETTE_HINT_STORAGE_KEY)) return;
+        } catch {
+            return;
+        }
+        // 기록은 실제로 띄울 때 — StrictMode 재실행·언어 전환으로 타이머가 취소돼도 안내가 사라지지 않게 함
+        const timer = setTimeout(() => {
+            try { localStorage.setItem(PALETTE_HINT_STORAGE_KEY, "1"); } catch { /* 저장 불가 환경은 매번 안내 */ }
+            showToast(uiText("Tip: Ctrl+Shift+P 로 명령 팔레트를 열어 페이지를 빠르게 이동할 수 있어요."), "info");
+        }, 2500);
+        return () => clearTimeout(timer);
+    }, [isTouchDevice, showToast, uiText]);
 
     useEffect(() => {
         return () => {

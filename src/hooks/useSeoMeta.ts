@@ -4,9 +4,9 @@ import { useTranslation } from "react-i18next";
 import { postOgImagePath } from "../utils/postMetadata";
 import { safeDecode } from "../utils/safeDecode";
 import { SITE_URL, personSchema } from "../utils/personSchema";
+import { useUiText } from "./useUiText";
 
 const DEFAULT_IMAGE = SITE_URL + "/og/default.png";
-export const TITLE_SUFFIX = " | 김건호";
 interface SeoMetaOptions {
     title?: string;
     description?: string;
@@ -30,8 +30,9 @@ const normalizeUrl = (value: string) => {
 export function useSeoMeta({ title, description, image, url, type = "website", noIndex = false, publishedTime }: SeoMetaOptions = {}) {
     const location = useLocation();
     const { t, i18n } = useTranslation();
-    // 빌드 시 prerender(build/seo.ts)와 같은 접미사 — 크롤러가 보는 정적 title 과 렌더 후 title 이 어긋나지 않게 함
-    const fullTitle = title ? title + TITLE_SUFFIX : t("seo.title");
+    const uiText = useUiText();
+    // ko 접미사는 빌드 prerender(build/seo.ts)와 같게 유지 — 크롤러가 보는 정적 title 과 렌더 후 title 이 어긋나지 않게 함
+    const fullTitle = title ? title + " | " + uiText("김건호") : t("seo.title");
     const summary = description ?? t("seo.description");
     const fullUrl = normalizeUrl(url ?? location.pathname);
     const postSlug = type === "article" ? new URL(fullUrl).pathname.match(/^\/blog\/([^/]+)$/)?.[1] : undefined;

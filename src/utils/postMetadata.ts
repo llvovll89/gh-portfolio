@@ -1,5 +1,6 @@
 import { parseFrontmatter } from "./parseFrontmatter";
 import { calculateReadingTime } from "./readingTime";
+import { projects } from "../pages/projects/projectData";
 
 export type BlogPost = {
     slug: string;
@@ -11,6 +12,8 @@ export type BlogPost = {
     category?: string;
     /** 블로그 상단에 고정되는 대표 글 */
     featured?: boolean;
+    /** 이 글과 연결된 프로젝트 slug — 글 하단에 프로젝트 링크 노출 */
+    project?: string;
     body: string;
     readingTime: string;
     type?: "md" | "html";
@@ -63,6 +66,7 @@ export function parseMarkdownPost(path: string, raw: string): BlogPost {
             : frontmatter.tags ? frontmatter.tags.split(",").map(tag => tag.trim()).filter(Boolean) : undefined,
         category: frontmatter.category ? String(frontmatter.category) : undefined,
         featured: String(frontmatter.featured).toLowerCase() === "true" || undefined,
+        project: frontmatter.project ? String(frontmatter.project) : undefined,
         body,
         readingTime: calculateReadingTime(body),
         type: "md",
@@ -104,5 +108,7 @@ export function validatePost(post: BlogPost, raw: string): string[] {
     if (post.type === "md" && !POST_CATEGORIES.includes(post.category as (typeof POST_CATEGORIES)[number])) {
         errors.push(`category 오류: "${post.category ?? ""}" (${POST_CATEGORIES.join(" | ")})`);
     }
+    // 오타 난 slug 는 링크가 조용히 사라지므로 빌드에서 막음
+    if (post.project && !projects.some(project => project.slug === post.project)) errors.push(`project 오류: "${post.project}" 는 projectData 에 없는 slug`);
     return errors;
 }

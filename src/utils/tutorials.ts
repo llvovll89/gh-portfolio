@@ -44,17 +44,17 @@ export const CLI_TUTORIAL_STEPS: TutorialStep[] = [
     },
 ];
 
-export const formatTutorialStep = (index: number): string => {
+export const formatTutorialStep = (index: number, tr: (text: string) => string = (text) => text): string => {
     const step = CLI_TUTORIAL_STEPS[index];
     if (!step) {
-        return "튜토리얼 단계를 찾을 수 없습니다.";
+        return tr("튜토리얼 단계를 찾을 수 없습니다.");
     }
 
     return [
-        `[Tutorial ${index + 1}/${CLI_TUTORIAL_STEPS.length}] ${step.title}`,
-        step.description,
-        `목표 명령: ${step.expectedCommand}`,
-        `힌트: ${step.hint}`,
+        `[Tutorial ${index + 1}/${CLI_TUTORIAL_STEPS.length}] ${tr(step.title)}`,
+        tr(step.description),
+        `${tr("목표 명령:")} ${step.expectedCommand}`,
+        `${tr("힌트:")} ${tr(step.hint)}`,
     ].join("\n");
 };
 
