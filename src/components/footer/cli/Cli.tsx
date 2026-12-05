@@ -7,6 +7,8 @@ import {
     formatTutorialStep,
     isExpectedTutorialCommand,
 } from "../../../utils/tutorials";
+import { useUiText } from "../../../hooks/useUiText";
+import { useTranslation } from "react-i18next";
 
 const CLI_HISTORY_STORAGE_KEY = "portfolio-cli-history";
 const MAX_HISTORY = 50;
@@ -44,6 +46,10 @@ export const Cli = () => {
     const [history, setHistory] = useState<string[]>(loadStoredHistory);
     const [historyIndex, setHistoryIndex] = useState(-1);
     const [tutorialStepIndex, setTutorialStepIndex] = useState<number | null>(null);
+    const uiText = useUiText();
+    const { i18n } = useTranslation();
+    const locale = i18n.resolvedLanguage ?? "ko";
+    const formatStep = (index: number) => formatTutorialStep(index, uiText);
 
     // 새 출력이 생길 때마다 스크롤 맨 아래로
     useEffect(() => {
@@ -63,7 +69,7 @@ export const Cli = () => {
     };
 
     const appendSystemLog = (message: string) => {
-        const now = new Date().toLocaleTimeString("ko-KR");
+        const now = new Date().toLocaleTimeString(locale);
         const composed = `[${now}] ${message}`;
 
         setSubmitCliCommand((prev) => ({
@@ -73,7 +79,7 @@ export const Cli = () => {
     };
 
     const appendCommandLog = (command: string, output: string) => {
-        const now = new Date().toLocaleTimeString("ko-KR");
+        const now = new Date().toLocaleTimeString(locale);
         const composed = [`[${now}] $ ${command}`, output || "(no output)"].join("\n");
 
         setSubmitCliCommand((prev) => {
@@ -89,50 +95,50 @@ export const Cli = () => {
         if (sub === "start") {
             setTutorialStepIndex(0);
             appendCommandLog(raw, [
-                "CLI 튜토리얼을 시작합니다.",
-                formatTutorialStep(0),
-                "다음 단계로 이동: tutorial next",
+                uiText("CLI 튜토리얼을 시작합니다."),
+                formatStep(0),
+                uiText("다음 단계로 이동:") + " tutorial next",
             ].join("\n"));
             return true;
         }
 
         if (sub === "status") {
             if (tutorialStepIndex === null) {
-                appendCommandLog(raw, "튜토리얼이 비활성 상태입니다. tutorial start 로 시작하세요.");
+                appendCommandLog(raw, uiText("튜토리얼이 비활성 상태입니다. tutorial start 로 시작하세요."));
                 return true;
             }
 
-            appendCommandLog(raw, formatTutorialStep(tutorialStepIndex));
+            appendCommandLog(raw, formatStep(tutorialStepIndex));
             return true;
         }
 
         if (sub === "stop") {
             setTutorialStepIndex(null);
-            appendCommandLog(raw, "튜토리얼을 종료했습니다.");
+            appendCommandLog(raw, uiText("튜토리얼을 종료했습니다."));
             return true;
         }
 
         if (sub === "next") {
             if (tutorialStepIndex === null) {
-                appendCommandLog(raw, "튜토리얼이 비활성 상태입니다. tutorial start 로 시작하세요.");
+                appendCommandLog(raw, uiText("튜토리얼이 비활성 상태입니다. tutorial start 로 시작하세요."));
                 return true;
             }
 
             const next = Math.min(tutorialStepIndex + 1, CLI_TUTORIAL_STEPS.length - 1);
             setTutorialStepIndex(next);
-            appendCommandLog(raw, formatTutorialStep(next));
+            appendCommandLog(raw, formatStep(next));
             return true;
         }
 
         if (sub === "prev") {
             if (tutorialStepIndex === null) {
-                appendCommandLog(raw, "튜토리얼이 비활성 상태입니다. tutorial start 로 시작하세요.");
+                appendCommandLog(raw, uiText("튜토리얼이 비활성 상태입니다. tutorial start 로 시작하세요."));
                 return true;
             }
 
             const prev = Math.max(tutorialStepIndex - 1, 0);
             setTutorialStepIndex(prev);
-            appendCommandLog(raw, formatTutorialStep(prev));
+            appendCommandLog(raw, formatStep(prev));
             return true;
         }
 
@@ -220,11 +226,11 @@ export const Cli = () => {
             const isLastStep = tutorialStepIndex >= CLI_TUTORIAL_STEPS.length - 1;
             if (isLastStep) {
                 setTutorialStepIndex(null);
-                appendSystemLog("tutorial: 완료! 다시 시작하려면 tutorial start 를 입력하세요.");
+                appendSystemLog("tutorial: " + uiText("완료! 다시 시작하려면 tutorial start 를 입력하세요."));
             } else {
                 const nextStep = tutorialStepIndex + 1;
                 setTutorialStepIndex(nextStep);
-                appendSystemLog(["tutorial: good job", formatTutorialStep(nextStep)].join("\n"));
+                appendSystemLog(["tutorial: good job", formatStep(nextStep)].join("\n"));
             }
         };
 
@@ -250,20 +256,23 @@ export const Cli = () => {
                 const fileName = exportCliSession(submitCliCommand.value, format);
                 appendCommandLog(raw, `✓ exported: ${fileName}`);
             } catch {
-                appendCommandLog(raw, "export 실패: 브라우저에서 파일 다운로드를 허용해주세요.");
+                appendCommandLog(raw, uiText("export 실패: 브라우저에서 파일 다운로드를 허용해주세요."));
             }
 
             setInputValue("");
             return;
         }
 
-        const output = runCliCommand(raw);
+        const output = runCliCommand(raw, uiText, locale);
         appendCommandLog(raw, output);
 
         advanceTutorial();
 
         setInputValue("");
     };
+
+    // 어순이 언어마다 달라 {cmd} 자리에 강조된 help 를 끼워 넣음
+    const [hintBefore, hintAfter = ""] = uiText("{cmd}를 입력하면 사용 가능한 명령어를 볼 수 있어요.").split("{cmd}");
 
     return (
         <section className="w-full h-full flex flex-col bg-zinc-950 font-mono text-2xs">
@@ -277,8 +286,8 @@ export const Cli = () => {
                         {submitCliCommand.value}
                     </pre>
                 ) : (
-                    <p className="text-zinc-500 mt-1">
-                        <span className="text-primary">help</span>를 입력하면 사용 가능한 명령어를 볼 수 있어요.
+                    <p className="text-zinc-400 mt-1">
+                        {hintBefore}<span className="text-primary">help</span>{hintAfter}
                     </p>
                 )}
             </div>
@@ -296,7 +305,7 @@ export const Cli = () => {
                     autoFocus
                     placeholder="help"
                     aria-label="Terminal command"
-                    className="flex-1 resize-none outline-none focus-visible:ring-1 focus-visible:ring-primary rounded-sm bg-transparent text-zinc-100 placeholder:text-zinc-600 leading-relaxed"
+                    className="flex-1 resize-none outline-none focus-visible:ring-1 focus-visible:ring-primary rounded-sm bg-transparent text-zinc-100 placeholder:text-zinc-500 leading-relaxed"
                     value={inputValue}
                     onChange={(event) => {
                         setInputValue(event.target.value);
@@ -307,8 +316,8 @@ export const Cli = () => {
             </div>
 
             {suggestions.length > 0 && inputValue.trim().length > 0 && (
-                <div className="shrink-0 border-t border-foreground/10 px-3 py-1 text-2xs text-zinc-500 bg-zinc-950">
-                    Tab 자동완성: {suggestions.slice(0, 4).join(" | ")}
+                <div className="shrink-0 border-t border-foreground/10 px-3 py-1 text-2xs text-zinc-400 bg-zinc-950">
+                    {uiText("Tab 자동완성:")} {suggestions.slice(0, 4).join(" | ")}
                 </div>
             )}
         </section>

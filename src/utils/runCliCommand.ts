@@ -37,7 +37,11 @@ export const getCliSuggestions = (raw: string): string[] => {
     return [];
 };
 
-export const runCliCommand = (raw: string): string => {
+/** tr: 한국어 원문 → 현재 언어 (useUiText), locale: 날짜 표기 */
+export type CliTranslate = (text: string) => string;
+const identity: CliTranslate = (text) => text;
+
+export const runCliCommand = (raw: string, tr: CliTranslate = identity, locale = "ko-KR"): string => {
     const input = raw.trim();
     if (!input) return "";
 
@@ -46,25 +50,25 @@ export const runCliCommand = (raw: string): string => {
     switch (cmd.toLowerCase()) {
         case "help":
             return [
-                "사용 가능한 명령어:",
-                "  help                 : 도움말",
-                "  date                 : 현재 시간",
-                "  echo <text>          : 텍스트 출력",
-                "  clear                : 출력 비우기",
-                "  tip                  : 숨은 팁 보기",
-                "  git <command>        : Git 명령 (정보 표시용)",
-                "  export [txt|md]      : 현재 CLI 로그 다운로드",
-                "  tutorial <sub>       : CLI 튜토리얼 (start/next/prev/status/stop)",
+                tr("사용 가능한 명령어:"),
+                "  help                 : " + tr("도움말"),
+                "  date                 : " + tr("현재 시간"),
+                "  echo <text>          : " + tr("텍스트 출력"),
+                "  clear                : " + tr("출력 비우기"),
+                "  tip                  : " + tr("숨은 팁 보기"),
+                "  git <command>        : " + tr("Git 명령 (정보 표시용)"),
+                "  export [txt|md]      : " + tr("현재 CLI 로그 다운로드"),
+                "  tutorial <sub>       : " + tr("CLI 튜토리얼 (start/next/prev/status/stop)"),
                 "",
-                "CLI 편의 기능:",
-                "  Tab                  : 명령 자동완성",
-                "  ↑ / ↓                : 최근 명령어 탐색",
+                tr("CLI 편의 기능:"),
+                "  Tab                  : " + tr("명령 자동완성"),
+                "  ↑ / ↓                : " + tr("최근 명령어 탐색"),
                 "",
-                "예) echo Hello, I'm Gunho",
+                tr("예) echo Hello, I'm Gunho"),
             ].join("\n");
 
         case "date":
-            return new Date().toLocaleString("ko-KR");
+            return new Date().toLocaleString(locale);
 
         case "echo":
             return args.join(" ");
@@ -72,38 +76,38 @@ export const runCliCommand = (raw: string): string => {
         case "tip":
             return [
                 "TIP:",
-                "- Ctrl + `  : 터미널 열기/닫기",
-                "- Ctrl + Shift + P : 명령 팔레트",
-                "- Shift + Enter : 줄바꿈(입력 유지)",
+                "- Ctrl + `  : " + tr("터미널 열기/닫기"),
+                "- Ctrl + Shift + P : " + tr("명령 팔레트"),
+                "- Shift + Enter : " + tr("줄바꿈(입력 유지)"),
             ].join("\n");
 
         case "clear":
             return ""; // 출력 비움
 
         case "git":
-            return handleGitCommand(args);
+            return handleGitCommand(args, tr, locale);
 
         default:
-            return `command not found: ${cmd}\n(help 를 입력해 사용 가능한 명령어를 확인하세요)`;
+            return `command not found: ${cmd}\n` + tr("(help 를 입력해 사용 가능한 명령어를 확인하세요)");
     }
 };
 
 /**
  * Git 명령 처리 (시뮬레이션)
  */
-const handleGitCommand = (args: string[]): string => {
+const handleGitCommand = (args: string[], tr: CliTranslate, locale: string): string => {
     if (args.length === 0) {
         return [
             "usage: git <command>",
             "",
-            "일반적인 Git 명령어:",
-            "   status      작업 트리 상태 보기",
-            "   log         커밋 로그 보기",
-            "   branch      브랜치 목록 보기",
-            "   push        원격 저장소로 푸시 (시뮬레이션)",
-            "   pull        원격 저장소에서 풀 (시뮬레이션)",
-            "   add         변경사항 스테이징 (시뮬레이션)",
-            "   commit      커밋 생성 (시뮬레이션)",
+            tr("일반적인 Git 명령어:"),
+            "   status      " + tr("작업 트리 상태 보기"),
+            "   log         " + tr("커밋 로그 보기"),
+            "   branch      " + tr("브랜치 목록 보기"),
+            "   push        " + tr("원격 저장소로 푸시 (시뮬레이션)"),
+            "   pull        " + tr("원격 저장소에서 풀 (시뮬레이션)"),
+            "   add         " + tr("변경사항 스테이징 (시뮬레이션)"),
+            "   commit      " + tr("커밋 생성 (시뮬레이션)"),
         ].join("\n");
     }
 
@@ -126,15 +130,15 @@ const handleGitCommand = (args: string[]): string => {
             return [
                 "commit 5ec95b6 (HEAD -> main)",
                 "Author: llvovll89",
-                "Date:   " + new Date().toLocaleString("ko-KR"),
+                "Date:   " + new Date().toLocaleString(locale),
                 "",
-                "    chore: 포스팅 추가",
+                "    chore: add blog post",
                 "",
                 "commit 97f44b4",
                 "Author: llvovll89",
-                "Date:   " + new Date(Date.now() - 86400000).toLocaleString("ko-KR"),
+                "Date:   " + new Date(Date.now() - 86400000).toLocaleString(locale),
                 "",
-                "    chore: 블로그포스팅 추가",
+                "    chore: update blog posts",
             ].join("\n");
 
         case "branch":
@@ -151,7 +155,7 @@ const handleGitCommand = (args: string[]): string => {
                 "To github.com:username/gh-portfolio.git",
                 "   5ec95b6..a1b2c3d  main -> main",
                 "",
-                "✓ Push 완료 (시뮬레이션)",
+                tr("✓ Push 완료 (시뮬레이션)"),
             ].join("\n");
 
         case "pull":
@@ -167,21 +171,21 @@ const handleGitCommand = (args: string[]): string => {
                 " README.md | 2 +-",
                 " 1 file changed, 1 insertion(+), 1 deletion(-)",
                 "",
-                "✓ Pull 완료 (시뮬레이션)",
+                tr("✓ Pull 완료 (시뮬레이션)"),
             ].join("\n");
 
         case "add":
             if (args.length === 1) {
                 return "Nothing specified, nothing added.\nMaybe you wanted to say 'git add .'?";
             }
-            return `✓ 변경사항이 스테이징 영역에 추가되었습니다: ${args.slice(1).join(" ")}`;
+            return tr("✓ 변경사항이 스테이징 영역에 추가되었습니다:") + " " + args.slice(1).join(" ");
 
         case "commit": {
             const messageFlag = args.findIndex((arg) => arg === "-m");
             if (messageFlag === -1) {
                 return [
                     "Aborting commit due to empty commit message.",
-                    "힌트: 'git commit -m \"message\"' 형식으로 사용하세요",
+                    tr("힌트: 'git commit -m \"message\"' 형식으로 사용하세요"),
                 ].join("\n");
             }
             const message = args.slice(messageFlag + 1).join(" ").replace(/['"]/g, "");
@@ -189,7 +193,7 @@ const handleGitCommand = (args: string[]): string => {
                 "[main a1b2c3d] " + (message || "empty message"),
                 " 3 files changed, 42 insertions(+), 8 deletions(-)",
                 "",
-                "✓ 커밋이 생성되었습니다 (시뮬레이션)",
+                tr("✓ 커밋이 생성되었습니다 (시뮬레이션)"),
             ].join("\n");
         }
 

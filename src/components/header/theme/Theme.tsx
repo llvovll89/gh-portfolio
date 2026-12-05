@@ -5,8 +5,8 @@ import { ThemeMode, THEME_COLORS, RECOMMENDED_COLORS } from "../../../context/co
 import { useClosePopup } from "../../../hooks/useClosePopup";
 import { useTranslation } from "react-i18next";
 
-// inline: 모바일 헤더 안에 배치하는 형태 (팝오버는 헤더 아래로 열림)
-export const Theme = ({ inline = false }: { inline?: boolean }) => {
+// 헤더 안에 배치 (팝오버는 헤더 아래로 열림)
+export const Theme = () => {
     const { selectedTheme, setSelectedTheme } = useContext(ThemeContext);
     const { t } = useTranslation();
     const container = useRef<HTMLDivElement>(null);
@@ -24,12 +24,12 @@ export const Theme = ({ inline = false }: { inline?: boolean }) => {
     return (
         // 팝오버 내부 어디에 포커스가 있든 Escape로 닫고 트리거로 포커스를 되돌리기 위한 위임 키 핸들러
         // eslint-disable-next-line jsx-a11y-x/no-static-element-interactions
-        <div ref={container} className={inline ? "theme-picker theme-picker-inline" : "theme-picker fixed right-[calc(0.75rem+env(safe-area-inset-right))] bottom-[calc(2rem+env(safe-area-inset-bottom))] z-100"}
+        <div ref={container} className="theme-picker theme-picker-inline"
             onKeyDown={event => { if (event.key === "Escape") { close(); container.current?.querySelector("button")?.focus(); } }}>
             <button type="button" className="theme-trigger" aria-expanded={open} aria-controls={open ? "theme-options" : undefined}
                 aria-label={t("theme.select", { current: labels[selectedTheme.mode] })}
                 onClick={() => setSelectedTheme(current => ({ ...current, isVisibleThemeDropdown: !open }))}>
-                <LuPalette aria-hidden="true" size={21} />
+                <LuPalette aria-hidden="true" size={18} />
             </button>
             {open && <section id="theme-options" className="theme-options" aria-label={t("theme.title")}>
                 <h2>{t("theme.title")}</h2>

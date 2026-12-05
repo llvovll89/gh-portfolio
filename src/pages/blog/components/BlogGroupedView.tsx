@@ -1,6 +1,7 @@
 import type { BlogPost } from "../../../utils/loadPosts";
 import { BlogCard } from "../contents/BlogCard";
 import { getSortedGroupEntries } from "../../../utils/blogFilters";
+import { useUiText } from "../../../hooks/useUiText";
 
 interface BlogGroupedViewProps {
     posts: Record<string, BlogPost[]>;
@@ -8,6 +9,7 @@ interface BlogGroupedViewProps {
 
 export const BlogGroupedView = ({ posts }: BlogGroupedViewProps) => {
     const sortedGroups = getSortedGroupEntries(posts);
+    const uiText = useUiText();
 
     if (sortedGroups.length === 0) {
         return null;
@@ -30,7 +32,7 @@ export const BlogGroupedView = ({ posts }: BlogGroupedViewProps) => {
                                     "text-primary blog-dark:text-primary",
                                 ].join(" ")}
                             >
-                                #{tag}
+                                #{tag === "미분류" ? uiText("미분류") : tag}
                             </span>
                             <span className="text-sm text-muted blog-dark:text-muted">
                                 {groupPosts.length}{" "}

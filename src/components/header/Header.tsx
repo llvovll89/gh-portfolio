@@ -393,8 +393,8 @@ export const Header = () => {
                     {/* 언어 전환 */}
                     <LanguageSwitcher />
 
-                    {/* 모바일은 본문을 가리는 플로팅 버튼 대신 헤더 안에 테마 버튼을 둠 */}
-                    {isMobileSize && <Theme inline />}
+                    {/* 플로팅 버튼은 본문 콘텐츠를 가려 헤더 안에 둠 */}
+                    <Theme />
 
                     {/* 시계 */}
                     {!isMobileSize && <HeaderClock />}
@@ -402,7 +402,6 @@ export const Header = () => {
             </header>
 
             <Breadcrumb />
-            {!isMobileSize && <Theme />}
         </>
     );
 };

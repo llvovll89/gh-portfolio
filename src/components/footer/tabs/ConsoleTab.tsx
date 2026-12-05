@@ -1,4 +1,5 @@
 import { useUiText } from "../../../hooks/useUiText";
+import { useTranslation } from "react-i18next";
 import { downloadTextFile } from "../../../utils/downloadTextFile";
 import { KeyboardContext } from "@/context/KeyboardState";
 import { useContext, useEffect, useMemo, useRef } from "react";
@@ -24,6 +25,8 @@ const renderWithLinks = (line: string) => {
 
 export const ConsoleTab = () => {
     const uiText = useUiText();
+    const { i18n } = useTranslation();
+    const locale = i18n.resolvedLanguage ?? "ko";
     const { submitCliCommand, setSubmitCliCommand } = useContext(KeyboardContext);
     const outputRef = useRef<HTMLDivElement>(null);
 
@@ -67,8 +70,8 @@ export const ConsoleTab = () => {
             return;
         }
 
-        const output = runCliCommand(raw);
-        const now = new Date().toLocaleTimeString("ko-KR");
+        const output = runCliCommand(raw, uiText, locale);
+        const now = new Date().toLocaleTimeString(locale);
         const composed = [`[${now}] $ ${raw}`, output || "(no output)"].join("\n");
 
         setSubmitCliCommand((prev) => {
@@ -130,7 +133,7 @@ export const ConsoleTab = () => {
                     autoFocus
                     placeholder="help"
                     aria-label={uiText("콘솔 명령어 입력")}
-                    className="flex-1 resize-none outline-none focus-visible:ring-1 focus-visible:ring-zinc-300 rounded-sm bg-transparent text-zinc-100 placeholder:text-zinc-600 leading-relaxed"
+                    className="flex-1 resize-none outline-none focus-visible:ring-1 focus-visible:ring-zinc-300 rounded-sm bg-transparent text-zinc-100 placeholder:text-zinc-500 leading-relaxed"
                     onKeyDown={handleKeyDown}
                 />
             </div>
