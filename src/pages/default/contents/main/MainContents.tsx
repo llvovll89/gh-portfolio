@@ -63,6 +63,7 @@ export const MainContents = () => {
                     </div>
                     <h1>{t("pages.home.headlineLine1")}<span>{t("pages.home.headlineLine2")}</span></h1>
                     <p className="home-summary">{t("pages.home.summary")}</p>
+                    <p className="home-status"><span className="home-status-dot" aria-hidden="true" />{t("pages.home.status")}</p>
                     <div className="home-actions">
                         {/* 실제 링크로 두어 Ctrl/가운데 클릭·크롤러·speculation rules 프리페치가 동작하게 하고, 일반 클릭만 탭 상태와 함께 이동 */}
                         <Link to={PROJECTS} onClick={(e) => { if (isPlainLeftClick(e)) { e.preventDefault(); handlePushPath(PROJECTS); } }} className="workbench-button workbench-button-primary">

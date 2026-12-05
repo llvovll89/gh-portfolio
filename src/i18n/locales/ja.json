@@ -117,6 +117,7 @@
             "archive": "アーカイブ",
             "role": "担当範囲",
             "challenge": "課題",
+            "solution": "解決",
             "contributions": "主な貢献",
             "outcome": "成果",
             "viewDetails": "詳細を見る",
@@ -272,6 +273,7 @@
             "headlineLine1": "使いやすい導線と",
             "headlineLine2": "保守性を設計します。",
             "summary": "ReactとTypeScriptを中心に、速く一貫したWeb体験を作り、安定した運用まで担うフルスタックWeb開発者、キム・ゴンホです。",
+            "status": "現在 NanoIT に在籍中 · コラボレーションやキャリアのご相談を歓迎します",
             "terminalPreview": "開発者情報のターミナルプレビュー",
             "viewProjects": "プロジェクトを見る",
             "getInTouch": "お問い合わせ",
@@ -724,7 +726,9 @@
         "q28gh7": "入力: git status",
         "16e947r": "出力を整理",
         "tpsf9w": "clear コマンドで出力をクリアして締めくくりましょう。",
-        "54q5re": "入力: clear"
+        "54q5re": "入力: clear",
+        "1fhnf80": "ヒント: Ctrl+Shift+P でコマンドパレットを開くと、ページをすばやく移動できます。",
+        "198yrmg": "この記事に関連するプロジェクト"
     },
     "accessibility": {
         "languageSwitch": "現在の言語: {{current}}。{{next}}に切り替え",

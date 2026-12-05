@@ -14,18 +14,19 @@ import { GitControl } from "./contents/gitControl/GitControl";
 import { Bookmarks } from "./contents/bookmarks/Bookmarks";
 import { Settings } from "./contents/settings/Settings";
 import { useCheckedMobileSize } from "../../hooks/useCheckedMobileSize";
-import { BLOG, CONTACT, DEFAULT, PROFILE, PROJECTS } from "../../routes/route";
+import { BLOG, DEFAULT, PROFILE, PROJECTS, RESUME } from "../../routes/route";
 import { useHandlePushPath } from "../../hooks/useHandlePushPath";
 import { isPlainLeftClick } from "../../utils/isPlainLeftClick";
 import { Link } from "react-router-dom";
-import { LuBookOpen, LuFolderKanban, LuHouse, LuMail, LuMenu, LuMinus, LuPlus, LuUserRound } from "react-icons/lu";
+import { LuBookOpen, LuFileText, LuFolderKanban, LuHouse, LuMenu, LuMinus, LuPlus, LuUserRound } from "react-icons/lu";
 
 const MOBILE_PRIMARY_NAV = [
     { path: DEFAULT, labelKey: "routes.home", Icon: LuHouse },
     { path: PROJECTS, labelKey: "routes.projects", Icon: LuFolderKanban },
     { path: BLOG, labelKey: "routes.blog", Icon: LuBookOpen },
     { path: PROFILE, labelKey: "routes.profile", Icon: LuUserRound },
-    { path: CONTACT, labelKey: "routes.contact", Icon: LuMail },
+    // 채용 담당자 동선상 이력서를 1-depth 로 노출 — 연락처는 도구 시트(탐색기)·홈 CTA 로 접근
+    { path: RESUME, labelKey: "routes.resume", Icon: LuFileText },
 ] as const;
 
 export const Aside = () => {

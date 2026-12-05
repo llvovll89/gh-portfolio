@@ -117,6 +117,7 @@
             "archive": "Archived projects",
             "role": "Role",
             "challenge": "Challenge",
+            "solution": "Approach",
             "contributions": "Key contributions",
             "outcome": "Outcome",
             "viewDetails": "View Details",
@@ -272,6 +273,7 @@
             "headlineLine1": "I design user flows",
             "headlineLine2": "built to stay maintainable.",
             "summary": "I'm Geonho Kim, a full-stack web developer building fast, consistent experiences with React and TypeScript, then keeping them reliable in production.",
+            "status": "Currently at NanoIT · Open to collaboration and career conversations",
             "terminalPreview": "Developer profile terminal preview",
             "viewProjects": "View Projects",
             "getInTouch": "Get in Touch",
@@ -724,7 +726,9 @@
         "q28gh7": "Type: git status",
         "16e947r": "Clean up output",
         "tpsf9w": "Finish by clearing the output with clear.",
-        "54q5re": "Type: clear"
+        "54q5re": "Type: clear",
+        "1fhnf80": "Tip: Press Ctrl+Shift+P to open the command palette and jump between pages.",
+        "198yrmg": "Project behind this post"
     },
     "accessibility": {
         "languageSwitch": "Current language: {{current}}. Switch to {{next}}",

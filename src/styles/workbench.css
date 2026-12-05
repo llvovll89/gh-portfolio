@@ -32,6 +32,8 @@ body, #root { background: var(--surface); color: var(--text-primary); }
 .home-intro h1 { font-size: clamp(30px, 4.2cqw, 48px); line-height: 1.22; word-break: keep-all; }
 .home-intro h1 span { display: block; margin-top: 4px; color: var(--text-primary); text-wrap: balance; }
 .home-summary { max-width: 46ch; margin-top: 24px; font-size: 16px; line-height: 1.8; color: var(--text-muted); word-break: keep-all; }
+.home-status { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; color: var(--text-muted); word-break: keep-all; }
+.home-status-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px #22c55e33; }
 .home-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 /* 홈 히어로 코드 패널: 사이트에서 유일하게 힘을 준 요소. 줄 단위로 한 번만 나타나고 커서만 깜빡임 */
 .home-code { margin: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface-inset); font-family: var(--font-mono); }
@@ -116,6 +118,15 @@ body, #root { background: var(--surface); color: var(--text-primary); }
 .project-detail-role h3 { color: var(--text-muted); margin: 0; }
 .project-detail-sections ul { padding-left: 20px; list-style: disc; }
 .project-detail-sections li + li { margin-top: 6px; }
+.project-case { display: grid; gap: 0; counter-reset: case-step; list-style: none; padding: 0; }
+.project-case > .project-case-step { position: relative; counter-increment: case-step; padding: 0 0 26px 40px; margin: 0; }
+.project-case > .project-case-step::before { content: counter(case-step, decimal-leading-zero); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 26px; height: 26px; border: 1px solid var(--accent); border-radius: 50%; font-family: var(--font-mono); font-size: 11px; color: var(--accent); background: var(--surface-panel); }
+.project-case > .project-case-step:not(:last-child)::after { content: ""; position: absolute; left: 13px; top: 30px; bottom: 4px; width: 1px; background: var(--line); }
+.project-case > .project-case-step:last-child { padding-bottom: 0; }
+.project-case h3, .project-case h4 { margin-top: 14px; font-size: 14px; color: var(--text-muted); font-weight: 600; }
+.project-case h2 + h3, .project-case h3 + h4 { margin-top: 4px; }
+.project-case-metrics { list-style: none !important; padding-left: 0 !important; display: grid; gap: 8px; }
+.project-case-metrics li { margin: 0 !important; padding: 8px 12px; border-left: 2px solid var(--accent); background: var(--surface-inset); color: var(--text-primary) !important; }
 .project-detail-tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .project-detail-tags span { padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; color: var(--text-muted); font-size: 13px; }
 .project-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; padding: 20px 28px; border-top: 1px solid var(--line); }
@@ -270,6 +281,7 @@ html[data-sidebar-dragging] .desktop-sidebar, html[data-sidebar-dragging] .edito
     .home-byline { font-size: 12px; gap: 8px; margin-bottom: 20px; }
     .home-intro h1 { font-size: clamp(28px, 8vw, 36px); }
     .home-summary { font-size: 15px; margin-top: 18px; }
+    .home-status { margin-top: 16px; font-size: 12px; }
     .home-actions { gap: 8px; margin-top: 24px; }
     .home-actions .workbench-button { flex: 1; }
     .home-code-body { padding: 14px 0; font-size: 12px; line-height: 1.7; }

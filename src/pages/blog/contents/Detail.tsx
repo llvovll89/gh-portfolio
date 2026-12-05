@@ -24,6 +24,7 @@ import {Header} from "../../../components/header/Header";
 import {Aside} from "../../../components/aside/Aside";
 import {LayoutContext} from "../../../context/LayoutContext";
 import {useCheckedMobileSize} from "../../../hooks/useCheckedMobileSize";
+import {projectPath, useProjects} from "../../projects/useProjects";
 
 // 빌드 타임에 결정되는 정적 데이터 — slug가 바뀔 때마다 재호출 방지
 const ALL_POSTS = loadAllPosts();
@@ -67,6 +68,8 @@ export const Detail = () => {
     }, [slug]);
 
     const relatedPosts = useMemo(() => (metadata ? getRelatedPosts(metadata, ALL_POSTS) : []), [metadata]);
+    const projects = useProjects();
+    const linkedProject = metadata?.project ? projects.find(project => project.slug === metadata.project) : undefined;
 
     const tocItems = useMemo(() => {
         if (!post) return [];
@@ -341,6 +344,23 @@ export const Detail = () => {
                         <div className="flex xl:gap-10 items-start mx-auto w-full max-w-275">
                             <div className="flex-1 min-w-0 max-w-190">
                                 <MarkdownRenderer content={post.body} />
+                                {linkedProject && (
+                                    <section aria-labelledby="linked-project-title" className="mt-10">
+                                        <h2 id="linked-project-title" className="mb-3 text-base font-bold text-foreground">
+                                            {uiText("이 글이 쓰인 프로젝트")}
+                                        </h2>
+                                        <Link
+                                            to={projectPath(linkedProject)}
+                                            className="group flex items-center justify-between gap-4 rounded-xl border border-line bg-panel p-4 transition-colors hover:border-primary/50"
+                                        >
+                                            <span className="flex min-w-0 flex-col gap-1">
+                                                <span className="text-sm font-semibold text-foreground group-hover:text-primary">{linkedProject.title}</span>
+                                                <span className="line-clamp-2 text-xs text-muted">{linkedProject.description}</span>
+                                            </span>
+                                            <LuChevronRight aria-hidden="true" className="shrink-0 text-muted group-hover:text-primary" />
+                                        </Link>
+                                    </section>
+                                )}
                                 {/* 태그가 겹치는 관련 글 — 본문을 다 읽은 직후 다음 읽을거리 제시 */}
                                 {relatedPosts.length > 0 && (
                                     <section aria-labelledby="related-posts-title" className="mt-10">
