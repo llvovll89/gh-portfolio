@@ -86,6 +86,13 @@ test("all project URLs are unique and every displayed project field is available
                     if (language !== "ko") assert.ok(!/[가-힣]/.test(String(content[field])), "untranslated: " + language + ": " + project.slug + "." + field);
                 }
             }
+            // 결정·결과는 번역이 빠지면 한국어 원문이 그대로 보이므로, 항목 수까지 원문과 맞는지 확인 (ko 는 projectData 를 그대로 사용)
+            if (language === "ko") continue;
+            assert.ok(!/[가-힣]/.test(content.title ?? project.title), "untranslated: " + language + ": " + project.slug + ".title");
+            for (const field of ["decisions", "metrics"]) {
+                assert.equal(content[field]?.length, project[field]?.length, language + ": " + project.slug + "." + field);
+                assert.ok(!/[가-힣]/.test(String(content[field] ?? "")), "untranslated: " + language + ": " + project.slug + "." + field);
+            }
         }
     }
 });
