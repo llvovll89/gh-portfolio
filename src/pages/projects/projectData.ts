@@ -70,11 +70,11 @@ export const projects = [
         image: "/assets/images/projects/glance.png",
         link: {
             repositoryUrl: "https://github.com/llvovll89/glance_project",
-            projectUrl: "",
+            projectUrl: "https://glanceproject.vercel.app/",
         },
         description: "컴퓨터가 낯선 사람이 증상을 고르면, 확인한 결과에 따라 다음 점검을 알려 주는 PC 문제 해결·학습 앱입니다.",
         detailedDescription: "화면이 안 나오거나 인터넷이 끊기는 것 같은 30가지 증상을 골라 한 단계씩 점검하는 한국어 가이드입니다. 점검 이력과 메모를 저장해 이어서 하거나 다시 볼 수 있고, 39가지 개념 설명과 용어 사전, 24문제 퀴즈로 기초를 익힙니다. Windows·macOS·Linux에서 내 PC 사양을 가져와 점검 기록에 붙일 수 있고, 실제 파일을 건드리지 않는 명령어 연습장도 제공합니다.",
-        skills: ["React", "TypeScript", "Vite", "Tailwind CSS", "Mantine", "Playwright"],
+        skills: ["React", "TypeScript", "Vite", "Tailwind CSS", "Mantine", "Playwright", "Vercel"],
         projectMembers: ["김건호"],
         role: "기획, 콘텐츠 설계, UI 설계, 프론트엔드, 테스트",
         challenge: "용어를 모르는 입문자도 스스로 점검할 수 있어야 했고, 잘못된 진단이나 위험한 분해 안내로 이어지지 않아야 했습니다.",
