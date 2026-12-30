@@ -4,7 +4,7 @@ import { LuArrowLeft, LuArrowUpRight, LuHouse, LuRefreshCw } from "react-icons/l
 
 export function FeedbackPage({ kind, onRetry, onHome, backTo }: { kind: "notFound" | "error" | "loadError"; onRetry?: () => void; onHome?: () => void; backTo?: string }) {
     const { t } = useTranslation();
-    return <main id="main-content" tabIndex={-1} className="flex min-h-dvh w-full items-center justify-center bg-base-navy px-5 py-12 text-foreground">
+    return <main id="main-content" tabIndex={-1} className="flex min-h-(--app-height) w-full items-center justify-center bg-base-navy px-5 py-12 text-foreground">
         <section className="w-full max-w-xl rounded-xl border border-line bg-panel p-6 sm:p-10" aria-labelledby="feedback-title">
             <p className="mb-5 font-mono text-sm text-primary">{kind === "notFound" ? "404.tsx" : "recovery.tsx"}</p>
             <h1 id="feedback-title" className="text-2xl font-bold sm:text-3xl">{t("feedback." + kind + ".title")}</h1>

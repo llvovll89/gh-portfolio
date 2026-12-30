@@ -85,21 +85,22 @@ export const Settings = () => {
 
             <div className="w-full h-[calc(100%-80px)] overflow-y-auto">
                 {activeTab === "shortcuts" ? (
-                    <div className="p-3">
-                        <div className="flex items-center justify-between mb-3">
-                            <p className="text-2xs text-muted">
+                    // 데스크톱은 사이드바 우하단 너비 조절 버튼이 마지막 항목을 가리지 않게 여백 확보
+                    <div className="p-3 sm:pb-18">
+                        <div className="flex items-center justify-between gap-2 mb-3">
+                            <p className="text-2xs text-muted break-keep">
                                 {t("settings.keyboardShortcuts")}
                             </p>
                             <button
                                 onClick={resetAllShortcuts}
-                                className="flex items-center gap-1 px-2 py-1 text-2xs text-muted hover:text-foreground hover:bg-sub-gary/20 rounded transition-colors"
+                                className="flex shrink-0 items-center gap-1 whitespace-nowrap px-2 py-1 text-2xs text-muted hover:text-foreground hover:bg-sub-gary/20 rounded transition-colors"
                                 title={uiText("모두 초기화")}
                             >
                                 <VscRefresh className="w-3 h-3" />
                                 {t("settings.resetAll") || uiText("초기화")}
                             </button>
                         </div>
-                        <ul className="space-y-2">
+                        <ul className="@container space-y-2">
                             {SHORTCUT_IDS.map((id) => (
                                 <ShortcutRow
                                     key={id}

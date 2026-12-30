@@ -156,7 +156,7 @@ export const Aside = () => {
                             aria-hidden={!selectedNav} inert={!selectedNav}
                             onKeyDown={event => { if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); setSelectedNav(null); } }}
                             className={[
-                                "fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] left-0 right-0 z-50 flex flex-col",
+                                "fixed bottom-(--mobile-nav-height) left-0 right-0 z-50 flex flex-col",
                                 "sidebar-sheet transition-[translate,transform,opacity] duration-250 ease-out",
                                 selectedNav ? "translate-y-0 opacity-100" : "translate-y-full opacity-0 pointer-events-none",
                                 backgroundClass,
@@ -214,8 +214,8 @@ export const Aside = () => {
                     id="main-navigation"
                     tabIndex={-1}
                     className={[
-                        // 홈 인디케이터(iOS) 위로 띄움
-                        "fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-0 right-0 z-50 mx-auto grid h-14 w-[95%] grid-cols-6 items-center rounded-2xl",
+                        // 화면 바닥에 붙이고, 배경만 홈 인디케이터(iOS) 영역까지 채움
+                        "fixed bottom-0 left-0 right-0 z-50 grid h-(--mobile-nav-height) grid-cols-6 items-center px-2 pb-(--safe-bottom)",
                         "border-t border-sub-gary/30",
                         backgroundClass,
                     ].join(" ")}
@@ -284,12 +284,13 @@ export const Aside = () => {
                 width: layoutState.resizeSidebarWidth,
                 ...backgroundStyle,
             }}
-            className={`desktop-sidebar translate-x-0 absolute left-0 top-0 h-dvh ${backgroundClass} flex z-20`}
+            className={`desktop-sidebar translate-x-0 absolute left-0 top-0 h-(--app-height) ${backgroundClass} flex z-20`}
         >
             <Navbar selectedNav={selectedNav} onClickNav={handleClickNav} />
 
             {displayedNav && (
-                <div aria-hidden={!selectedNav} inert={!selectedNav} className={`sidebar-panel min-w-[210px] flex-1 overflow-hidden transition-opacity duration-200 ${selectedNav ? "opacity-100" : "opacity-0"}`}>
+                // 오른쪽 여백은 너비 조절 핸들(w-5 md:w-2)이 스크롤바를 덮지 않게, key 는 패널을 바꾸면 맨 위부터 보이게 함
+                <div key={displayedNav} aria-hidden={!selectedNav} inert={!selectedNav} className={`sidebar-panel mr-5 min-w-[190px] md:mr-2 md:min-w-[202px] flex-1 overflow-x-hidden overflow-y-auto scrolls transition-opacity duration-200 ${selectedNav ? "opacity-100" : "opacity-0"}`}>
                     {displayedNav === NavType.FOLDER && <Folder />}
                     {displayedNav === NavType.GIT_CONTROL && <GitControl />}
                     {displayedNav === NavType.SEARCH && <Search />}

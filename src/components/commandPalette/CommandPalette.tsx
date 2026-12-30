@@ -726,7 +726,7 @@ export const CommandPalette = () => {
         {/* 백드롭 클릭 닫기는 마우스 보조 동작이며, 키보드는 input의 Escape(handleKeyDown)로 닫힘 */}
         {/* eslint-disable-next-line jsx-a11y-x/click-events-have-key-events, jsx-a11y-x/no-noninteractive-element-interactions */}
         <div
-            className="fixed inset-0 z-50 flex items-start justify-center bg-inverse/50 pt-12 sm:pt-16 md:pt-24 px-4"
+            className="fixed inset-0 z-50 flex items-start justify-center bg-inverse/50 pt-[calc(var(--safe-top)+3rem)] sm:pt-16 md:pt-24 px-4"
             onClick={(e) => { if (e.target === e.currentTarget) closeCommandPalette(); }}
             role="dialog"
             aria-modal="true"

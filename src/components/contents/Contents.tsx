@@ -76,8 +76,8 @@ export const Contents = ({children, className}: ContentsProps) => {
             role="main"
             tabIndex={-1}
             className={`absolute right-0 flex flex-col sm:pb-10 editor-content overflow-x-hidden overflow-y-auto gap-4 scrolls
-                ${isMobileSize ? "top-[69px] h-[calc(100dvh-69px)] min-h-[calc(100dvh-69px)]" : "top-[68px] h-[calc(100dvh-92px)] min-h-[calc(100dvh-92px)]"}
-                py-2 sm:py-3 md:py-4 ${isMobileSize ? "px-2 pb-[calc(6rem+env(safe-area-inset-bottom))]" : "px-2 sm:px-3 md:px-4 pb-2"} ${isFullscreen ? "justify-center" : ""} ${className} ${backgroundClass} ${textColor}`}
+                ${isMobileSize ? "top-[69px] h-[calc(var(--app-height)-69px)] min-h-[calc(var(--app-height)-69px)]" : "top-[68px] h-[calc(var(--app-height)-92px)] min-h-[calc(var(--app-height)-92px)]"}
+                py-2 sm:py-3 md:py-4 ${isMobileSize ? "px-2 pb-[calc(var(--mobile-nav-height)+1.5rem)]" : "px-2 sm:px-3 md:px-4 pb-2"} ${isFullscreen ? "justify-center" : ""} ${className} ${backgroundClass} ${textColor}`}
             style={{
                 width: `calc(100% - ${isMobileSize ? LAYOUT_CONSTANTS.MOBILE_SIDEBAR_WIDTH : layoutState.resizeSidebarWidth}px)`,
                 scrollPaddingBottom: footerInset,
@@ -87,7 +87,7 @@ export const Contents = ({children, className}: ContentsProps) => {
         >
             {/* scrollHeight > clientHeight 일 때만 읽기 진행도 바 표시 */}
             {readProgress > 0 && (
-                <div className="fixed top-0 left-0 right-0 h-[2px] z-40 pointer-events-none">
+                <div className="fixed top-(--safe-top) left-0 right-0 h-[2px] z-40 pointer-events-none">
                     <div
                         className="h-full bg-primary origin-left"
                         style={{transform: `scaleX(${readProgress})`}}
@@ -105,7 +105,7 @@ export const Contents = ({children, className}: ContentsProps) => {
                             behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
                         })
                     }
-                    className="fixed bottom-24 right-4 z-20 grid h-11 w-11 place-items-center rounded-full bg-foreground/10 hover:bg-foreground/20 border border-foreground/10 text-muted hover:text-foreground backdrop-blur-sm transition-all duration-200 hover:scale-110 active:scale-95 shadow-lg"
+                    className="fixed bottom-[calc(var(--mobile-nav-height)+1rem)] sm:bottom-24 right-4 z-20 grid h-11 w-11 place-items-center rounded-full bg-foreground/10 hover:bg-foreground/20 border border-foreground/10 text-muted hover:text-foreground backdrop-blur-sm transition-all duration-200 hover:scale-110 active:scale-95 shadow-lg"
                 >
                     <LuArrowUp className="w-4 h-4" />
                 </button>

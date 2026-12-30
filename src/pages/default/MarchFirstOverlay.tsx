@@ -110,7 +110,7 @@ export const MarchFirstOverlay = () => {
             {!dismissed && (
                 <div
                     role="status"
-                    className="fixed bottom-20 right-3 sm:bottom-6 sm:right-6 z-50 flex items-center gap-3 rounded-2xl border border-foreground/15 bg-inverse/75 backdrop-blur-md px-4 sm:px-5 py-3 sm:py-3.5 shadow-2xl"
+                    className="fixed bottom-[calc(var(--mobile-nav-height)+1rem)] right-3 sm:bottom-6 sm:right-6 z-50 flex items-center gap-3 rounded-2xl border border-foreground/15 bg-inverse/75 backdrop-blur-md px-4 sm:px-5 py-3 sm:py-3.5 shadow-2xl"
                     style={{ animation: "marchBadgeIn 0.5s ease-out" }}
                 >
                     <TaegeukgiSVG

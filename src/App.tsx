@@ -45,7 +45,7 @@ function AppContent() {
 
     return (
         <section
-            className={`w-full min-h-dvh flex flex-col relative overflow-x-hidden overflow-y-auto ${backgroundClass}`}
+            className={`w-full min-h-(--app-height) flex flex-col relative overflow-x-hidden overflow-y-auto ${backgroundClass}`}
             style={backgroundStyle}
         >
             <SkipLinks />

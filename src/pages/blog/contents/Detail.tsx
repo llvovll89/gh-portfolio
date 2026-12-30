@@ -156,7 +156,7 @@ export const Detail = () => {
     // 플로팅 버튼: 모바일은 하단 내비 위, 데스크톱은 사이드바 오른쪽·상태바 위에 배치
     const floatingStyle = (side: "left" | "right"): React.CSSProperties => ({
         // 데스크톱 오른쪽은 테마 선택 버튼(fixed right-3 bottom-8)과 겹치지 않게 더 위로
-        bottom: isMobileSize ? "calc(5.5rem + env(safe-area-inset-bottom))" : side === "right" ? 96 : 40,
+        bottom: isMobileSize ? "calc(var(--mobile-nav-height) + 1rem)" : side === "right" ? 96 : 40,
         ...(side === "left" ? {left: (isMobileSize ? 0 : layoutState.resizeSidebarWidth) + 16} : {right: 24}),
     });
 
@@ -178,7 +178,7 @@ export const Detail = () => {
 
     // Contents 와 같은 위치·크기(헤더 아래, 사이드바 오른쪽)의 자체 스크롤 컨테이너 — 로딩 화면과 본문이 공유
     const detailSectionClass = `absolute right-0 overflow-y-auto scrolls flex flex-col p-4 sm:p-6 md:py-10 md:px-15 bg-base-navy
-                    ${isMobileSize ? "top-[69px] h-[calc(100dvh-69px)] pb-[calc(7rem+env(safe-area-inset-bottom))]" : "top-[68px] h-[calc(100dvh-92px)]"}`;
+                    ${isMobileSize ? "top-[69px] h-[calc(var(--app-height)-69px)] pb-[calc(var(--mobile-nav-height)+2.5rem)]" : "top-[68px] h-[calc(var(--app-height)-92px)]"}`;
     const detailSectionStyle = {width: `calc(100% - ${isMobileSize ? 0 : layoutState.resizeSidebarWidth}px)`};
 
     if (!metadata) return <FeedbackPage kind="notFound" backTo="/blog" />;
@@ -204,7 +204,7 @@ export const Detail = () => {
             <Header />
             <Aside />
             {/* 읽기 진행도 바 (화면 최상단) */}
-            <div className="fixed top-0 left-0 right-0 h-0.75 z-50 pointer-events-none">
+            <div className="fixed top-(--safe-top) left-0 right-0 h-0.75 z-50 pointer-events-none">
                 <div
                     ref={progressBarRef}
                     className="h-full bg-primary origin-left"

@@ -27,7 +27,7 @@ export const Toast = () => {
             <div
                 role="status"
                 aria-live="polite"
-                className="fixed z-[9999] flex flex-col gap-2 pointer-events-none bottom-20 inset-x-4 items-center sm:bottom-6 sm:inset-x-auto sm:right-6 sm:items-end"
+                className="fixed z-[9999] flex flex-col gap-2 pointer-events-none bottom-[calc(var(--mobile-nav-height)+1rem)] inset-x-4 items-center sm:bottom-6 sm:inset-x-auto sm:right-6 sm:items-end"
             >
                 {toasts.map((toast) => (
                     <div
