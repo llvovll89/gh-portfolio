@@ -5,8 +5,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import sharp from "sharp";
-import type { Plugin } from "vite";
+import type { Plugin, Rolldown } from "vite";
 import { projects } from "../src/pages/projects/projectData";
+import { previewImage } from "../src/pages/projects/common/previewImage";
+import images from "../src/generated/images.json";
 import { careers } from "../src/pages/profile/careerData";
 import { parseMarkdownPost, parseHtmlPost, plainSummary, postOgImagePath, type BlogPost } from "../src/utils/postMetadata";
 import { slugifyHeading } from "../src/utils/parseToc";
@@ -113,21 +115,68 @@ async function renderDefaultOgImage(file: string) {
     ]).png({ compressionLevel: 9, palette: true }).toFile(file);
 }
 
+/** 페이지 경로 → 화면 컴포넌트 파일 (src/routes/route.ts 의 lazy import 와 같은 대상) */
+const ROUTE_MODULES: Record<string, string> = {
+    "/": "src/pages/default/Default.tsx",
+    "/projects": "src/pages/projects/Projects.tsx",
+    "/blog": "src/pages/blog/Blog.tsx",
+    "/profile": "src/pages/profile/Profile.tsx",
+    "/resume": "src/pages/resume/Resume.tsx",
+    "/contact": "src/pages/contact/Contact.tsx",
+    "/uses": "src/pages/uses/Uses.tsx",
+};
+const routeModule = (pathname: string) =>
+    pathname.startsWith("/blog/") ? "src/pages/blog/contents/Detail.tsx"
+        : pathname.startsWith("/projects/") ? "src/pages/projects/ProjectDetail.tsx"
+            : ROUTE_MODULES[pathname] ?? "(ROUTE_MODULES 에 없는 경로) " + pathname;
+
+/**
+ * 화면 JS 는 앱이 실행된 뒤에야 발견돼 왕복이 한두 번 더 생기므로, 그 화면이 쓰는 청크를 HTML 에서 바로 받게 함.
+ * 첫 표시를 만드는 앱 본체보다 먼저 받지 않도록 우선순위는 낮춤. 대상 청크를 못 찾으면 조용히 느려지지 않도록 빌드를 실패시킴
+ */
+function modulePreloads(bundle: Rolldown.OutputBundle, modules: string[], template: string) {
+    const chunks = Object.values(bundle).filter(item => item.type === "chunk");
+    const files = new Set<string>();
+    const visit = (file: string) => {
+        const chunk = bundle[file];
+        if (files.has(file) || chunk?.type !== "chunk") return;
+        files.add(file);
+        chunk.imports.forEach(visit);
+    };
+    for (const module of modules) {
+        const chunk = chunks.find(item => item.moduleIds.some(id => id.replace(/\\/g, "/").endsWith("/" + module)));
+        if (!chunk) throw new Error("modulepreload 대상 청크를 찾을 수 없음: " + module);
+        visit(chunk.fileName);
+    }
+    return [...files].filter(file => !template.includes('"/' + file + '"')).map(file => '<link rel="modulepreload" fetchpriority="low" crossorigin href="/' + file + '">').join("");
+}
+
+/** 프로젝트 목록 첫 화면의 대표 이미지 — 글꼴 뒤로 밀리지 않게 HTML 에서 미리 받음 (대표 선정은 ProjectContentsCards 와 같은 규칙) */
+function featuredImagePreload() {
+    const [featured] = projects.filter(project => project.featured).sort((a, b) => (a.featuredOrder ?? 99) - (b.featuredOrder ?? 99));
+    const { src, sizes } = previewImage(featured);
+    const asset = images[src as keyof typeof images];
+    return '<link rel="preload" as="image" fetchpriority="low" imagesrcset="' + escapeHtml(asset.srcSet) + '" imagesizes="' + escapeHtml(sizes) + '">';
+}
+
 export function seoPages(): Plugin {
     return {
         name: "static-search-pages",
         apply: "build",
-        async writeBundle() {
+        async writeBundle(_options, bundle) {
             const outDir = path.resolve("dist");
             const template = fs.readFileSync(path.join(outDir, "index.html"), "utf8");
             const ko = JSON.parse(fs.readFileSync("src/i18n/locales/ko.json", "utf8"));
             const posts: BlogPost[] = [];
+            const postSources = new Map<string, string>();
             for (const [dir, extension, parse] of [
                 ["src/content/posts", ".md", parseMarkdownPost],
                 ["src/content/organizingfiles", ".html", parseHtmlPost],
             ] as const) {
                 for (const file of fs.readdirSync(dir).filter(file => file.endsWith(extension))) {
-                    posts.push(parse(file, fs.readFileSync(path.join(dir, file), "utf8")));
+                    const post = parse(file, fs.readFileSync(path.join(dir, file), "utf8"));
+                    posts.push(post);
+                    postSources.set(post.slug, dir + "/" + file + "?raw");
                 }
             }
             posts.sort((a,b) => b.date.localeCompare(a.date));
@@ -179,7 +228,9 @@ export function seoPages(): Plugin {
                     meta('property="og:image:width"', "1200");
                     meta('property="og:image:height"', "630");
                 }
-                html = html.replace('</head>', '<link rel="canonical" href="' + escapeHtml(url) + '"><meta name="robots" content="' + (preview ? 'noindex, nofollow' : 'index, follow') + '"><script id="seo-schema" type="application/ld+json" data-url="' + escapeHtml(url) + '">' + json(schema) + '</script></head>');
+                const preloads = modulePreloads(bundle, [routeModule(page.pathname), ...(page.article ? [postSources.get(page.article.slug)!] : [])], template)
+                    + (page.pathname === "/projects" ? featuredImagePreload() : "");
+                html = html.replace('</head>', preloads + '<link rel="canonical" href="' + escapeHtml(url) + '"><meta name="robots" content="' + (preview ? 'noindex, nofollow' : 'index, follow') + '"><script id="seo-schema" type="application/ld+json" data-url="' + escapeHtml(url) + '">' + json(schema) + '</script></head>');
                 // #root 밖(형제)에 두어 createRoot가 지우지 않게 함 → 첫 라우트 커밋 시 App에서 제거 (index.html에서 시각적으로 숨김)
                 html = html.replace('<div id="root"></div>', '<main id="seo-content">' + nav + page.content + '</main><div id="root"></div>');
                 const dir = page.pathname === "/" ? outDir : path.join(outDir, decodeURIComponent(page.pathname));

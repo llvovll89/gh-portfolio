@@ -1,6 +1,7 @@
 import type { ErrorInfo } from "react";
 import type { Metric } from "web-vitals";
 import { logger } from "./logger";
+import { whenIdle } from "./whenIdle";
 
 type SentryModule = typeof import("./sentryClient");
 type PendingError = { error: unknown; componentStack?: string };
@@ -10,14 +11,6 @@ const MAX_PENDING = 20;
 
 let sentry: SentryModule | null = null;
 const pending: PendingError[] = [];
-
-/** 첫 화면을 막지 않도록 load 이후 브라우저가 한가할 때 실행 */
-function whenIdle(task: () => void) {
-    // Safari 일부 버전은 requestIdleCallback 미지원 → setTimeout 대체
-    const run = () => (typeof window.requestIdleCallback === "function" ? window.requestIdleCallback(task, { timeout: 5000 }) : window.setTimeout(task, 2000));
-    if (document.readyState === "complete") run();
-    else window.addEventListener("load", run, { once: true });
-}
 
 /**
  * 에러 보고 단일 진입점 — Sentry SDK 가 아직 로드 전이면 대기열에 쌓았다가 초기화 직후 전송.

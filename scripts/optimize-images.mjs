@@ -16,7 +16,8 @@ for (const dir of dirs) {
         const raw = await fs.readFile(input);
         const metadata = await sharp(raw).metadata();
         const maxWidth = Math.min(metadata.width, dir === "kimgeonho" ? 320 : 1600);
-        const widths = [...new Set([320, 640, 960, maxWidth].filter(width => width <= maxWidth))].sort((a,b) => a-b);
+        // 1120: 휴대폰(3배 화면)의 카드 너비 약 360px 에 맞춘 크기 — 없으면 1600px 파일을 받음
+        const widths = [...new Set([320, 640, 960, 1120, maxWidth].filter(width => width <= maxWidth))].sort((a,b) => a-b);
         const hash = createHash("sha256").update(raw).digest("hex").slice(0, 10);
         const name = path.basename(file, ".png");
         const sources = [];
