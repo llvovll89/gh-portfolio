@@ -24,8 +24,8 @@ export const PWAUpdateBanner = () => {
             aria-live="polite"
             style={{ zIndex: SURFACE_LAYERS.notice }}
             // left-1/2 배치는 너비를 지정하지 않으면 화면 절반 폭으로 줄어 글자가 깨지므로 폭을 명시
-            // 모바일은 하단 내비(bottom-4, h-14) 위, 데스크톱은 상태바 위
-            className={`fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] sm:bottom-10 left-1/2 -translate-x-1/2
+            // 모바일은 하단 내비 위, 데스크톱은 상태바 위
+            className={`fixed bottom-[calc(var(--mobile-nav-height)+1rem)] sm:bottom-10 left-1/2 -translate-x-1/2
                        w-[calc(100%-2rem)] max-w-md flex items-center gap-3
                        px-4 py-3 rounded-xl shadow-2xl
                        bg-panel border border-line text-foreground text-sm

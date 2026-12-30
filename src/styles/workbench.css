@@ -263,7 +263,7 @@ html:is([data-sidebar-dragging], [data-sidebar-instant]) :is(.desktop-sidebar, .
 /* 모바일에서는 헤더 안에 놓이는 테마 버튼 */
 .theme-picker-inline { position: relative; height: 100%; }
 .theme-picker-inline .theme-trigger { width: 44px; height: 100%; border: 0; border-left: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--text-muted); }
-.theme-picker-inline .theme-options { position: fixed; top: 52px; right: 8px; bottom: auto; margin: 0; max-height: calc(100dvh - 160px); }
+.theme-picker-inline .theme-options { position: fixed; top: calc(var(--safe-top) + 52px); right: 8px; bottom: auto; margin: 0; max-height: calc(100dvh - 160px); }
 @media (min-width: 768px) and (max-width: 1100px) {
     .home-intro { gap: 28px; }
     .portfolio-home { padding-inline: 12px; }

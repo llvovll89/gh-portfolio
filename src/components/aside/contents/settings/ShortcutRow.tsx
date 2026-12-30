@@ -62,14 +62,15 @@ export const ShortcutRow = ({ label, combo, customized, editable, onSave, onRese
 
     return (
         <li className="p-2 bg-sub-gary/20 rounded hover:bg-sub-gary/30 transition-colors group">
-            <div className="flex items-center justify-between gap-2">
-                <span className="text-2xs text-muted flex-1">{label}</span>
-                <div className="flex items-center gap-1.5">
-                    <kbd
-                        className={`px-2 py-1 text-2xs bg-sub-gary/40 text-foreground rounded border ${recording ? "border-primary animate-pulse" : customized ? "border-primary/50" : "border-sub-gary/30"}`}
-                    >
-                        {recording ? t("settings.shortcutRecording") : formatKeyCombo(combo)}
-                    </kbd>
+            {/* 좁은 사이드바에서는 이름과 키 조합이 한 줄에 들어가지 않으므로 두 줄로, 넓히면 한 줄로 배치 */}
+            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1.5 @xs:grid-cols-[minmax(0,1fr)_fit-content(50%)_auto]">
+                <span className="text-2xs text-muted break-keep">{label}</span>
+                <kbd
+                    className={`row-start-2 justify-self-start px-2 py-1 text-2xs bg-sub-gary/40 text-foreground rounded border @xs:row-start-auto ${recording ? "border-primary animate-pulse" : `whitespace-nowrap ${customized ? "border-primary/50" : "border-sub-gary/30"}`}`}
+                >
+                    {recording ? t("settings.shortcutRecording") : formatKeyCombo(combo)}
+                </kbd>
+                <div className="flex items-center gap-1.5 row-span-2 @xs:row-span-1">
                     {editable && (
                         <button
                             type="button"
