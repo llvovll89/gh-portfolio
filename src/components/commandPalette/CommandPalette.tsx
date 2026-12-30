@@ -796,7 +796,7 @@ export const CommandPalette = () => {
                                     id={`command-${index}`}
                                     onClick={(event) => executeCommand(command, performance.timeOrigin + event.timeStamp)}
                                     onMouseEnter={() => setSelectedIndex(index)}
-                                    className={`flex w-full items-center justify-between px-4 py-2.5 text-left transition-colors ${isSelected
+                                    className={`flex w-full items-center justify-between px-4 py-2.5 text-left ${isSelected
                                         ? "bg-primary/12 text-foreground"
                                         : "text-foreground hover:bg-panel"
                                         }`}

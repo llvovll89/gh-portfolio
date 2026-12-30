@@ -32,7 +32,7 @@ export const Toast = () => {
                 {toasts.map((toast) => (
                     <div
                         key={toast.id}
-                        className={`flex items-center gap-2 px-4 py-2.5 rounded-xl border border-line border-l-4 bg-panel text-foreground shadow-xl text-sm font-medium max-w-sm whitespace-normal break-words animate-in slide-in-from-bottom duration-200 ${accents[toast.type]}`}
+                        className={`flex items-center gap-2 px-4 py-2.5 rounded-xl border border-line border-l-4 bg-panel text-foreground shadow-xl text-sm font-medium max-w-sm whitespace-normal break-words transition-[translate,opacity] duration-400 ease-[ease] starting:translate-y-full starting:opacity-0 ${accents[toast.type]}`}
                     >
                         {icons[toast.type]}
                         {toast.msg}

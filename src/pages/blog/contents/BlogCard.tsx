@@ -7,6 +7,9 @@ import { getListViewCount } from "../../../utils/viewCounts";
 import { getBodySnippet } from "../../../utils/fuseSearch";
 import { HighlightedText } from "../../../components/aside/contents/search/HighlightedText";
 
+// 첫 화면에 보이는 카드만 순서대로 등장 — 전체에 지연을 쌓으면 아래쪽 카드가 몇 초 동안 비어 보임
+const STAGGERED_CARD_COUNT = 6;
+
 interface BlogCardProps {
     p: BlogPost;
     searchQuery?: string;
@@ -22,10 +25,9 @@ export const BlogCard = ({ p, searchQuery = "", index = 0 }: BlogCardProps) => {
         []
     );
 
-    const animStyle = useMemo(
-        () => (prefersReducedMotion ? undefined : { animationDelay: `${index * 0.05}s` }),
-        [index, prefersReducedMotion]
-    );
+    // 정렬·필터로 index 가 바뀌어도 이미 보이는 카드가 다시 등장하지 않도록 mount 시점에 한 번만 결정
+    const [animatesIn] = useState(() => !prefersReducedMotion && index < STAGGERED_CARD_COUNT);
+    const [animStyle] = useState(() => (animatesIn ? { animationDelay: `${index * 0.05}s` } : undefined));
 
     useEffect(() => {
         getListViewCount(p.slug).then(setViewCount).catch(() => {});
@@ -41,7 +43,7 @@ export const BlogCard = ({ p, searchQuery = "", index = 0 }: BlogCardProps) => {
     const bodySnippet = useMemo(() => (keywords.length ? getBodySnippet(p, keywords) : null), [p, keywords]);
 
     return (
-        <li className={`list-none${prefersReducedMotion ? "" : " animate-fade-in-up"}`} style={animStyle}>
+        <li className={`list-none${animatesIn ? " animate-fade-in-up" : ""}`} style={animStyle}>
             <Link
                 to={`/blog/${p.slug}`}
                 className={[

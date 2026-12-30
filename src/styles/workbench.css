@@ -219,8 +219,11 @@ body, #root { background: var(--surface); color: var(--text-primary); }
 .desktop-sidebar, .editor-content { transition: width 260ms cubic-bezier(.22, 1, .36, 1); }
 .desktop-sidebar { overflow: hidden; border-right: 1px solid var(--line); }
 .desktop-sidebar > :first-child { flex-shrink: 0; }
-html[data-sidebar-dragging] .desktop-sidebar, html[data-sidebar-dragging] .editor-content { transition: none; }
-@starting-style { .sidebar-sheet { transform: translateY(100%); opacity: 0; } }
+/* 드래그 중이거나 단축키로 여닫을 때는 즉시 반영 */
+html:is([data-sidebar-dragging], [data-sidebar-instant]) :is(.desktop-sidebar, .editor-content) { transition: none; }
+@starting-style { .sidebar-sheet { translate: 0 100%; opacity: 0; } }
+/* 링크 hover 에 맞춰 색이 바뀌는 자식 요소 (링크 자체의 전환은 global.css base 에서 지정) */
+.home-feature-image, .home-feature-caption svg, .home-row > svg, .home-row-title, .project-archive-row :is(strong, svg), .project-pager strong, .uses-item strong, .uses-item > svg:last-child { transition: color 150ms ease, border-color 150ms ease; }
 /* 프로젝트 목록: 대표 / 다른 / 보관 3단 구분 */
 .project-tier + .project-tier { margin-top: 48px; }
 .project-tier > h2 { margin-bottom: 16px; font-size: var(--fs-section); font-weight: 600; }
