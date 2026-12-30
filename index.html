@@ -34,8 +34,9 @@
 
   <link rel="alternate" type="application/rss+xml" title="김건호 블로그" href="/rss.xml" />
   <title>Geonho Kim</title>
-  <!-- 프리렌더된 #seo-content는 크롤러·스크린리더용 — 스타일 없는 텍스트가 첫 화면에 비치지 않도록 시각적으로만 숨김 (앱 첫 렌더 시 제거) -->
-  <style>#seo-content{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}</style>
+  <!-- 프리렌더된 #seo-content는 크롤러·스크린리더용 — 스타일 없는 텍스트가 첫 화면에 비치지 않도록 시각적으로만 숨김 (앱 첫 렌더 시 제거).
+       보이지 않는 글이 웹폰트 조각(300KB 이상)을 앱 JS 보다 먼저 받게 하지 않도록 시스템 글꼴을 지정 -->
+  <style>#seo-content{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;font-family:system-ui,sans-serif}</style>
   <script type="speculationrules">
     {"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"href_matches":"/assets/*"}},{"not":{"selector_matches":"[rel~=nofollow], [download]"}}]},"eagerness":"moderate"}]}
   </script>

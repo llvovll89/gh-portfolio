@@ -1,5 +1,5 @@
 import { useUiText } from "../../../hooks/useUiText";
-import {useMemo, useState, useEffect, useRef, useContext, Suspense} from "react";
+import {useMemo, useState, useEffect, useRef, useContext, startTransition, Suspense} from "react";
 import {useParams, Link, useNavigate} from "react-router-dom";
 import {loadAllPosts, loadPost, type BlogPost} from "../../../utils/loadAllPosts";
 import { useTranslation } from "react-i18next";
@@ -13,7 +13,8 @@ import {Minimap} from "./Minimap";
 import {primeListViewCount} from "../../../utils/viewCounts";
 import {LuArrowLeft, LuEye, LuChevronLeft, LuChevronRight} from "react-icons/lu";
 import {logger} from "../../../utils/logger";
-// Firestore SDK(~450KB)는 본문 렌더 후 별도 청크로 받도록 조회수·댓글을 지연 로드
+import {whenIdle} from "../../../utils/whenIdle";
+// Firestore SDK(~450KB)가 글꼴·이미지와 다운로드를 다투지 않도록, 조회수·댓글은 본문이 뜨고 한가해진 뒤 별도 청크로 로드
 const blogCommentsLoader = retryableLazy(() => import("../comments/BlogComments").then(module => ({ default: module.BlogComments })));
 import {retryableLazy, useRetryableLazy} from "../../../hooks/useRetryableLazy";
 import {LazyErrorBoundary} from "../../../components/error/LazyErrorBoundary";
@@ -45,7 +46,8 @@ export const Detail = () => {
     useEffect(() => {
         if (!slug || !metadata) return;
         let active = true;
-        loadPost(slug).then(post => { if (active) setLoaded({ slug, post }); })
+        // 긴 글·코드 강조 렌더가 스크롤·탭을 1초 이상 막지 않도록 transition 으로 나눠 렌더
+        loadPost(slug).then(post => { if (active) startTransition(() => setLoaded({ slug, post })); })
             .catch(() => { if (active) setLoaded({ slug, error: true }); });
         return () => { active = false; };
     }, [slug, metadata, attempt]);
@@ -54,6 +56,7 @@ export const Detail = () => {
     const isMobileSize = useCheckedMobileSize();
     const [showScrollButtons, setShowScrollButtons] = useState(false);
     const [viewCount, setViewCount] = useState<number | null>(null);
+    const [extrasReady, setExtrasReady] = useState(false);
     const progressBarRef = useRef<HTMLDivElement>(null);
 
 
@@ -123,9 +126,17 @@ export const Detail = () => {
         publishedTime: metadata?.date,
     });
 
+    useEffect(() => {
+        if (!post) return;
+        let active = true;
+        // 느린 망에서 댓글이 계속 안 보이거나 짧은 방문의 조회수가 빠지지 않게 최대 1.5초만 기다림
+        whenIdle(() => { if (active) setExtrasReady(true); }, 1500);
+        return () => { active = false; };
+    }, [post]);
+
     // 조회수 증가 + 실시간 구독
     useEffect(() => {
-        if (!slug || !post) return;
+        if (!slug || !post || !extrasReady) return;
         let active = true;
         let unsubscribe: (() => void) | undefined;
         import("../../../utils/blogViews").then(({ incrementViewCount, subscribeViewCount }) => {
@@ -140,7 +151,7 @@ export const Detail = () => {
             active = false;
             unsubscribe?.();
         };
-    }, [slug, post]);
+    }, [slug, post, extrasReady]);
 
     const scrollToTop = () => {
         document
@@ -398,7 +409,7 @@ export const Detail = () => {
                                     }
                                 >
                                     <Suspense fallback={null}>
-                                        <blogComments.Component slug={post.slug} />
+                                        {extrasReady && <blogComments.Component slug={post.slug} />}
                                     </Suspense>
                                 </LazyErrorBoundary>
                                 {/* 이전/다음 포스트 네비게이션 */}
