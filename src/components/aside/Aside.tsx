@@ -74,28 +74,10 @@ export const Aside = () => {
 
         if (!sheetRef.current) return;
 
-        if (delta > 80) {
-            // 현재 위치에서 아래로 완전히 내려가며 닫기
-            sheetRef.current.style.transition = "transform 300ms ease-in-out";
-            sheetRef.current.style.transform = "translateY(100%)";
-            setTimeout(() => {
-                setSelectedNav(null);
-                if (sheetRef.current) {
-                    sheetRef.current.style.transition = "";
-                    sheetRef.current.style.transform = "";
-                }
-            }, 300);
-        } else {
-            // 스냅백
-            sheetRef.current.style.transition = "transform 300ms ease-in-out";
-            sheetRef.current.style.transform = "translateY(0)";
-            setTimeout(() => {
-                if (sheetRef.current) {
-                    sheetRef.current.style.transition = "";
-                    sheetRef.current.style.transform = "";
-                }
-            }, 300);
-        }
+        // 인라인 값을 지우면 클래스의 전환이 이어받아, 놓은 위치에서 제자리로 돌아가거나 아래로 내려가며 닫힘
+        sheetRef.current.style.transition = "";
+        sheetRef.current.style.transform = "";
+        if (delta > 80) setSelectedNav(null);
     }, [setSelectedNav, sheetRef]);
 
     const handleClickNav = (nav: NavType) => {
@@ -175,7 +157,7 @@ export const Aside = () => {
                             onKeyDown={event => { if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); setSelectedNav(null); } }}
                             className={[
                                 "fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] left-0 right-0 z-50 flex flex-col",
-                                "sidebar-sheet transition-[transform,opacity] duration-250 ease-out",
+                                "sidebar-sheet transition-[translate,transform,opacity] duration-250 ease-out",
                                 selectedNav ? "translate-y-0 opacity-100" : "translate-y-full opacity-0 pointer-events-none",
                                 backgroundClass,
                                 "rounded-t-2xl border-t border-sub-gary/30",

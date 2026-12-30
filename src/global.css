@@ -46,8 +46,12 @@
     *::before,
     *::after {
         box-sizing: border-box;
+    }
+
+    /* `*` 전체에 걸면 상속된 color 가 단계마다 다시 전환되어 테마 변경이 0.7초까지 늘어지므로 조작 요소에만 지정 */
+    :where(a, button, input, select, textarea, summary) {
         transition-property: background-color, border-color, color, fill, stroke;
-        transition-duration: 250ms;
+        transition-duration: 150ms;
         transition-timing-function: ease;
     }
 }
@@ -327,7 +331,7 @@ body {
 @keyframes fadeInUp {
     from {
         opacity: 0;
-        transform: translateY(28px);
+        transform: translateY(8px);
     }
     to {
         opacity: 1;
@@ -383,7 +387,7 @@ body {
 
 /* ── Hero fadeInUp utility ────────────────────────────────── */
 .animate-fade-in-up {
-    animation: fadeInUp 0.7s ease both;
+    animation: fadeInUp 300ms cubic-bezier(.22, 1, .36, 1) both;
 }
 
 .animate-delay-100 {

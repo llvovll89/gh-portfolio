@@ -74,6 +74,23 @@ export const handleCloseKeyboardInfoUI: BooleanStateHandler = (
     }
 };
 
+let sidebarInstantFrame = 0;
+
+/**
+ * 단축키로 사이드바 너비가 바뀔 때 전환 없이 즉시 반영
+ * 반복해서 누르는 동작이라 전환이 느리게 느껴지고, 너비 전환은 프레임마다 레이아웃을 다시 계산함
+ */
+const skipSidebarTransition = () => {
+    const root = document.documentElement;
+    root.dataset.sidebarInstant = "true";
+    // 키를 누르고 있으면 앞선 호출의 해제가 뒤 호출의 표시를 지우므로 취소 후 다시 예약
+    cancelAnimationFrame(sidebarInstantFrame);
+    // 새 너비가 전환 없이 한 번 그려진 다음 프레임에 해제
+    sidebarInstantFrame = requestAnimationFrame(() => {
+        sidebarInstantFrame = requestAnimationFrame(() => { delete root.dataset.sidebarInstant; });
+    });
+};
+
 /**
  * Nav 패널 토글 핸들러 팩토리
  * 매치 시 true, 미매치 시 false 반환 (호출부에서 short-circuit 가능)
@@ -85,6 +102,7 @@ const createNavToggleHandler = (
     (event, setSelectedNav) => {
         if (matchesKeyCombination(event, getShortcut(shortcutId))) {
             event.preventDefault();
+            skipSidebarTransition();
             setSelectedNav((prev) => (prev === navType ? null : navType));
             return true;
         }
@@ -187,6 +205,7 @@ export const handleToggleSidebarUI: LayoutStateHandler = (
     if (matchesKeyCombination(event, combo)) {
         event.preventDefault();
 
+        skipSidebarTransition();
         // 너비는 Aside 가 숨김 여부·패널 열림 상태로 계산 (너비를 직접 0↔250 으로 바꾸면 패널이 닫혀 있을 때 빈 공간이 생김)
         setLayoutState((prev) => ({ ...prev, sidebarHidden: !prev.sidebarHidden }));
     }
