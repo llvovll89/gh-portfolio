@@ -324,11 +324,63 @@
         "selectColor": "Choose color {{color}}"
     },
     "projectContent": {
+        "coding-playground": {
+            "title": "Kids Coding",
+            "scale": "Personal project",
+            "description": "A play app where children around school-entry age learn their first coding concepts with picture cards, without typing.",
+            "detailedDescription": "Children place picture cards in order and a worm follows them to reach a star. It grows from sequencing to debugging, loops, conditions, functions, and pathfinding across 12 stages and 96 puzzles, and solved cards can be viewed as Python code. There are also code-reading puzzles, a coloring mode, two-player puzzles, and printable worksheets. A grown-ups screen manages progress and break time, and records stay on the device instead of being sent to a server.",
+            "role": "Planning, UI and character design, frontend development, testing, and deployment",
+            "challenge": "Children still learning to read had to know what to do next without an adult explaining, and the app had to open on older tablets at home.",
+            "contributions": [
+                "12 stages and 96 puzzles teaching sequence, loops, conditions, and functions with cards, plus picture lessons for each stage",
+                "A \"real code\" view that turns placed cards into Python and runs them line by line",
+                "Separate records for up to four children on one device, file transfer, and offline installation"
+            ],
+            "outcome": "Connected the whole path in one app, from placing a single card to writing Python code.",
+            "projectMembers": [
+                "Geonho Kim"
+            ],
+            "decisions": [
+                "Never deduct points for mistakes; help grows with each failure, from where to fix, to which card is needed, to a demonstration",
+                "Keep puzzles, rules, and hints separate from the UI so tests fail when an unsolvable or ambiguous puzzle is added",
+                "Support back to iPadOS 15.4 and Chrome 104, and show an update notice instead of a broken screen on older browsers"
+            ],
+            "metrics": [
+                "Korean font display cut from 10.3s to 1.1s on a slow connection (1.6 Mbps) with 6x CPU throttling",
+                "91 unit tests covering puzzle solutions, hints, and missing font glyphs"
+            ]
+        },
+        "glance": {
+            "title": "Glance PC Guide",
+            "scale": "Personal project",
+            "description": "A PC troubleshooting and learning app for beginners: pick a symptom, and what you find decides the next check.",
+            "detailedDescription": "A Korean-language guide that walks through 30 symptoms, such as a blank screen or a lost connection, one step at a time. Check history and notes are saved so users can resume or review them, and 39 concept articles, a glossary, and a 24-question quiz build the basics. Users can import their PC specs from Windows, macOS, or Linux into the check record, and practice commands in a sandbox that never touches real files.",
+            "role": "Planning, content design, UI design, frontend development, and testing",
+            "challenge": "Beginners who don't know the terms had to be able to check problems themselves, without being led to a wrong diagnosis or risky disassembly.",
+            "contributions": [
+                "Step-by-step checks for 30 symptoms that branch on results, with up to 50 saved history entries",
+                "Spec collection commands for Windows, macOS, and Linux, with preview before applying",
+                "A practice lab with 21 missions across 3 shells, 39 concept articles, a glossary, and a quiz"
+            ],
+            "outcome": "Joined finding a symptom, checking it, copying the record, and learning the related concepts into one flow.",
+            "projectMembers": [
+                "Geonho Kim"
+            ],
+            "decisions": [
+                "Never declare a fault: the user's own findings choose the next step, and disassembly or part replacement is out of scope",
+                "Because a web page can't read PC specs, import only 8 allowed fields from the output of a command the user runs",
+                "Keep check notes and PC specs in the browser and out of shared links"
+            ],
+            "metrics": [
+                "Initial JS cut from 584KB to 538KB, with a CI budget that fails above 550KB",
+                "Spec collection commands run for real on Windows, macOS, and Ubuntu CI runners"
+            ]
+        },
         "language-study-room": {
             "title": "Four-Language Study Notes",
             "scale": "Personal project",
             "description": "Study notes that teach each sentence side by side in Korean, Japanese, Chinese, and English, with Korean-script pronunciation for every foreign sentence.",
-            "detailedDescription": "Built for learners who only know Korean: the same sentence is compared in Japanese, Chinese, and English, and every foreign sentence carries Korean-script pronunciation with pitch and pace marks. Each of the three levels (basic, intermediate, advanced) starts with grammar concepts before vocabulary and conversation. It also offers a travel tab with full-screen \"show cards\", a TOEIC tab, auto-generated quizzes with a wrong-answer notebook, text-to-speech, and search across four languages. A prerendered React Router web app (offline PWA) and a single HTML file that works without JavaScript share one content source.",
+            "detailedDescription": "Built for learners who only know Korean: the same sentence is compared in Japanese, Chinese, and English, and every foreign sentence carries Korean-script pronunciation with pitch and pace marks. Each of the three levels (basic, intermediate, advanced) starts with grammar concepts before vocabulary and conversation. It also offers a travel tab with full-screen \"show cards\", a TOEIC tab, auto-generated quizzes, random exams across topics, a wrong-answer notebook, text-to-speech, and search across four languages. A prerendered React Router web app (offline PWA) and a single HTML file that works without JavaScript share one content source.",
             "role": "Planning, content design, frontend development, testing, and deployment",
             "contributions": [
                 "A single content source shared by the web app and the standalone HTML, with a data validation script",
@@ -339,7 +391,15 @@
                 "Geonho Kim"
             ],
             "challenge": "Korean-only learners needed to study Japanese, Chinese, and English sentences together with their pronunciation, and the notes had to open with JavaScript disabled or offline.",
-            "outcome": "Shipped a PWA web app and a single HTML file from one content source, and cut the per-page JS bundle from 202KB to 12KB."
+            "outcome": "Shipped a PWA web app and a single HTML file from one content source, and cut the per-page JS bundle from 202KB to 12KB.",
+            "decisions": [
+                "Precache only the app shell and topic lists instead of every topic, and store each topic once opened for offline use",
+                "Send Japanese text with kanji to speech synthesis, because kana alone hides word boundaries and sounds unnatural"
+            ],
+            "metrics": [
+                "Precache per update reduced from 173 files (5.5MB) to 24 files (895KB)",
+                "JS chunk holding the content data reduced from 202KB to 12KB"
+            ]
         },
         "gh-arcade": {
             "scale": "Personal project",
@@ -355,7 +415,16 @@
                 "Geonho Kim"
             ],
             "challenge": "The platform had to host games across very different genres without duplicating state, dialog, and play-record logic in every game.",
-            "outcome": "Built deck-building, 3D fighting, puzzle, and turn-based strategy games on a shared kit, all playable instantly in the browser."
+            "outcome": "Built deck-building, 3D fighting, puzzle, and turn-based strategy games on a shared kit, all playable instantly in the browser.",
+            "decisions": [
+                "Keep the game loop and state in engines outside React and pass only displayed values such as score and health, removing per-frame re-renders",
+                "Keep game rules unaware of the UI and inject seeded randomness, so battles and maze generation are tested without a browser",
+                "Make the turn-based strategy AI use the same command functions as the player so combat rules never fork"
+            ],
+            "metrics": [
+                "19 games on one platform, with gamepad support in the hub and every game",
+                "Artwork downloaded by the Three Kingdoms defense game's menu reduced from 10.4MB to 1.8MB"
+            ]
         },
         "hovie": {
             "scale": "Personal project",
@@ -371,6 +440,13 @@
             "outcome": "Delivered one responsive flow from discovery and finding where to watch to logging and sharing.",
             "projectMembers": [
                 "Geonho Kim"
+            ],
+            "decisions": [
+                "Store movies and TV series in separate documents because they can share a numeric ID, and migrate old records while keeping the originals",
+                "Build shared lists as fixed snapshots without accounts or ratings, so a link never exposes personal records"
+            ],
+            "metrics": [
+                "0 automated axe accessibility violations across 6 screens, including home, search, detail, and shared lists (October 2026)"
             ]
         },
         "run-river": {
@@ -387,6 +463,15 @@
             "outcome": "Delivered one codebase that records everything from runs to offline hikes on the web, iOS, and Android.",
             "projectMembers": [
                 "Geonho Kim"
+            ],
+            "decisions": [
+                "Filter GPS jumps by speed over elapsed time rather than a fixed distance, so distance keeps adding up after the signal returns",
+                "Fix blank screens on weak signal by bundling and precaching the font that an external server was blocking on",
+                "Leave regional maps out of the app and store only the areas the user picks"
+            ],
+            "metrics": [
+                "Fixed a walking route calculated as driving: City Hall to Gwanghwamun went from 1,422m and 131s to an actual walk of 1,182m and 945s",
+                "Web, Android, and iOS builds and tests run automatically in CI"
             ]
         },
         "kimgeonho-dev": {
@@ -411,26 +496,30 @@
             ],
             "metrics": [
                 "PWA precache reduced from 328 to 45 files (2.1 MB → 1.8 MB)",
-                "66 blog posts prerendered statically, each with a generated OG image",
+                "67 blog posts prerendered statically, each with a generated OG image",
                 "Audited against WCAG 2.2 AA and fixed 20+ issues including a keyboard trap, contrast, and labels",
                 "Available in Korean, English, and Japanese"
             ]
         },
         "meallog": {
             "scale": "Personal project",
-            "description": "A meal tracking web app combining food logging and health management.",
-            "detailedDescription": "Offers meal suggestions by time of day, food and calorie tracking, weight monitoring, and nutrition pattern analysis. An 87-item menu database powers suggestions that avoid repetition. Includes a BMI calculator, photo uploads, and a slot-machine animation interface. PWA support enables app-like use, and records are stored locally in the browser.",
+            "description": "A meal planning web app for quickly deciding what to eat and logging it right away.",
+            "detailedDescription": "Choose the time of day, tastes, and ingredients to avoid, and the app suggests a menu with the reasons behind it, ready to log on the spot. It starts with 72 built-in menus plus any you add, and brings together meal photos, calories, weight trends, and eating patterns. Records and photos stay on the device with no server, and can be backed up to a file and restored. It installs as a PWA.",
             "projectMembers": [
                 "Geonho Kim"
             ],
             "role": "Planning, UI design, frontend, deployment",
             "challenge": "It had to take the hassle out of picking a menu and logging meals and weight separately, without handing personal health data to a server.",
             "contributions": [
-                "An 87-item menu database with a no-repeat recommendation algorithm and a slot-machine animation UI",
-                "Meal logging, calorie tracking, weight trends, nutrition pattern analysis, and a BMI calculator",
-                "LocalStorage-based data storage and PWA support"
+                "Recommendations from 72 built-in menus that respect tastes and 24 avoidable ingredients and skip recent meals",
+                "Meal logging, calorie tracking, weight trends, eating pattern analysis, and a BMI calculator",
+                "Records in LocalStorage and photos in IndexedDB, with backup and restore that includes photos"
             ],
-            "outcome": "Delivered a PWA that runs entirely on the device, from menu suggestions to meal and weight logging and analysis."
+            "outcome": "Delivered a PWA that runs entirely on the device, from menu suggestions to meal and weight logging and analysis.",
+            "decisions": [
+                "Remove allergens and avoided ingredients from the candidates instead of lowering their score, along with menus that lack ingredient data",
+                "Split the score into preference, calories, variety, and time of day so the app can show why a menu was suggested"
+            ]
         },
         "wedding-plan": {
             "scale": "Personal project",
@@ -455,7 +544,15 @@
                 "Remaining loan principal and expected payoff month, net worth trends, and monthly and yearly analysis (Recharts)",
                 "On-device storage when signed out, Firebase sync when signed in, and a payment and budget alert center"
             ],
-            "outcome": "Delivered a PWA that manages personal finances in one place, from income and expenses to balances, loans, and subscriptions."
+            "outcome": "Delivered a PWA that manages personal finances in one place, from income and expenses to balances, loans, and subscriptions.",
+            "decisions": [
+                "Load charts, the calendar, and spreadsheet features only when opened, and fail the build check when the first screen exceeds its size budget",
+                "Compare per-item versions and report conflicts instead of overwriting when several devices edit at once"
+            ],
+            "metrics": [
+                "Initial JS for the home screen reduced from 408KB to 218KB (gzip, 47% less)",
+                "PWA install precache reduced from 1.8MB to 1.2MB"
+            ]
         }
     },
     "feedback": {
