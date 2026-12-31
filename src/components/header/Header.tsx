@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useUiText } from "../../hooks/useUiText";
 import { pathFileName } from "../../utils/safeDecode";
+import { VscLayoutSidebarLeft } from "react-icons/vsc";
 import { Link, useNavigate, useLocation, matchPath } from "react-router-dom";
 import { routesPath } from "../../routes/route";
 import { useCallback, useContext, useEffect, useMemo, useState } from "react";
@@ -13,6 +14,9 @@ import { useRedirectionPage } from "../../hooks/useRedirectionPage";
 import { useCheckedMobileSize } from "../../hooks/useCheckedMobileSize";
 import { LAYOUT_CONSTANTS } from "../../constants/layout";
 import { getFileIcon } from "../../constants/fileIcons";
+import { formatKeyCombo } from "../../constants/keyboardConstants";
+import { KeyboardShortcutId } from "../../types/Keyboard.types";
+import { getShortcut } from "../../utils/shortcutConfig";
 import { Breadcrumb } from "../breadcrumb/Breadcrumb";
 
 const HeaderClock = () => {
@@ -36,7 +40,7 @@ const HeaderClock = () => {
 export const Header = () => {
     const uiText = useUiText();
     const { t } = useTranslation();
-    const { layoutState } = useContext(LayoutContext);
+    const { layoutState, setLayoutState } = useContext(LayoutContext);
     const { selectedPathState, setSelectedPathState, setClosedTabs, pinnedTabs, setPinnedTabs } = useContext(NavigationContext);
     const { backgroundStyle, backgroundClass, isDark } = useThemeStyle();
 
@@ -56,6 +60,12 @@ export const Header = () => {
         document.addEventListener("fullscreenchange", handleFullscreenChange);
         return () => document.removeEventListener("fullscreenchange", handleFullscreenChange);
     }, []);
+
+    const openSidebar = () => {
+        setLayoutState((prev) => ({ ...prev, sidebarHidden: false }));
+        // 누른 버튼은 곧 사라지므로 키보드 포커스를 열린 사이드바로 옮김
+        document.getElementById("main-navigation")?.focus({ preventScroll: true });
+    };
 
     // 풀스크린 토글 함수
     const toggleFullscreen = useCallback(() => {
@@ -190,6 +200,19 @@ export const Header = () => {
                             className="h-5 w-auto object-contain"
                         />
                     </Link>
+                )}
+
+                {/* 숨긴 상태는 새로고침해도 유지되므로, 단축키를 몰라도 되돌릴 수 있게 함 */}
+                {!isMobileSize && layoutState.sidebarHidden && (
+                    <button
+                        type="button"
+                        onClick={openSidebar}
+                        className="flex h-full w-10 shrink-0 items-center justify-center cursor-pointer hover:bg-sub-gary/20 text-muted hover:text-foreground transition-colors border-r border-sub-gary/30"
+                        title={`${t("accessibility.openSidebar")} (${formatKeyCombo(getShortcut(KeyboardShortcutId.TOGGLE_SIDEBAR))})`}
+                        aria-label={t("accessibility.openSidebar")}
+                    >
+                        <VscLayoutSidebarLeft aria-hidden="true" className="w-4 h-4" />
+                    </button>
                 )}
 
                 <ul

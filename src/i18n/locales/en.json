@@ -861,7 +861,8 @@
         "close": "Close",
         "newWindow": "Open {{name}} in a new tab",
         "breadcrumb": "Breadcrumb",
-        "mainNavigation": "Main navigation"
+        "mainNavigation": "Main navigation",
+        "openSidebar": "Open sidebar"
     },
     "palette": {
         "Layout": "Layout",
