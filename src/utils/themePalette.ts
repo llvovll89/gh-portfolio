@@ -66,3 +66,10 @@ export function getThemePalette(mode: ThemeMode, customColor?: string, systemDar
         },
     };
 }
+
+/** 로딩 표시(#boot-loading)가 쓰는 색만 추림 */
+export const getBootColors = ({ variables }: ReturnType<typeof getThemePalette>) => ({
+    "--surface": variables["--surface"],
+    "--text-primary": variables["--text-primary"],
+    "--accent": variables["--accent"],
+});

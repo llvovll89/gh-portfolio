@@ -23,7 +23,7 @@ function loadTypeScript(file) {
 }
 
 const { ThemeMode } = loadTypeScript("src/context/constants/Theme.type.ts");
-const { getThemePalette, contrast } = loadTypeScript("src/utils/themePalette.ts");
+const { getThemePalette, getBootColors, contrast } = loadTypeScript("src/utils/themePalette.ts");
 const { buildContactMailto } = loadTypeScript("src/utils/contactMailto.ts");
 
 function assertReadable(palette, label) {
@@ -70,4 +70,37 @@ test("mail app fallback preserves Unicode, newlines, and reserved URL characters
     assert.equal(mailto.searchParams.get("subject"), "김건호님 문의 & collaboration Reply");
     assert.equal(mailto.searchParams.get("body"), body);
     assert.deepEqual([...mailto.searchParams.keys()], ["subject", "body"]);
+});
+
+test("boot loading colors in CSS match the system palettes", () => {
+    const css = readFileSync("src/styles/workbench.css", "utf8");
+    const dark = css.match(/:root \{[^}]*\}/)[0];
+    const light = css.match(/prefers-color-scheme: light\) \{\s*(:root \{[^}]*\})/)[1];
+    for (const [block, systemDark] of [[dark, true], [light, false]]) {
+        for (const [name, value] of Object.entries(getBootColors(getThemePalette(ThemeMode.SYSTEM, undefined, systemDark)))) {
+            assert.ok(block.includes(`${name}: ${value};`), `${systemDark ? "dark" : "light"} ${name}: ${value}`);
+        }
+    }
+});
+
+test("boot loading text matches every locale", () => {
+    const html = readFileSync("index.html", "utf8");
+    for (const language of ["ko", "en", "ja"]) {
+        const { feedback } = JSON.parse(readFileSync(`src/i18n/locales/${language}.json`, "utf8"));
+        assert.ok(html.includes(`<span class="boot-text" lang="${language}">${feedback.loading}</span>`), language);
+    }
+});
+
+test("boot script applies the saved theme and language and survives bad storage", () => {
+    const run = (stored) => {
+        const styles = {};
+        const root = { lang: "ko", style: { setProperty: (name, value) => { styles[name] = value; } } };
+        new Function("document", "localStorage", readFileSync("public/boot.js", "utf8"))({ documentElement: root }, { getItem: key => stored[key] ?? null });
+        return { lang: root.lang, styles };
+    };
+    const bootColors = getBootColors(getThemePalette(ThemeMode.SUB_PINK));
+    assert.deepEqual(run({ "portfolio-theme-settings": JSON.stringify({ mode: ThemeMode.SUB_PINK, bootColors }), "portfolio-settings": JSON.stringify({ language: "ja" }) }), { lang: "ja", styles: bootColors });
+    assert.deepEqual(run({ "portfolio-theme-settings": JSON.stringify({ mode: ThemeMode.SYSTEM, bootColors }) }), { lang: "ko", styles: {} });
+    assert.deepEqual(run({ "portfolio-theme-settings": JSON.stringify({ mode: ThemeMode.DARK }) }), { lang: "ko", styles: {} });
+    assert.deepEqual(run({ "portfolio-theme-settings": "{broken", "portfolio-settings": "null" }), { lang: "ko", styles: {} });
 });

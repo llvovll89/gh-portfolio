@@ -9,6 +9,10 @@
     /* Type scale: 12 meta / 14 body / 17 item / 20 section / 28-36 page title. Weights: 400, 500, 600, 700. */
     --fs-title: clamp(28px, 2.4vw + 10px, 36px); --fs-section: 20px; --fs-item: 17px;
 }
+/* 앱 실행 전 로딩 표시용 밝은 모드 기본 색 — 앱이 뜨면 ThemeContext 의 인라인 값이 덮음 (themePalette 와 같은 값인지 테스트로 확인) */
+@media (prefers-color-scheme: light) {
+    :root { --surface: #f3f6fa; --text-primary: #10151d; --accent: #17659a; }
+}
 body, #root { background: var(--surface); color: var(--text-primary); }
 .workbench-surface { background: var(--surface); color: var(--text-primary); }
 #main-content { padding-top: 32px; font-size: 14px; line-height: 1.65; -webkit-font-smoothing: antialiased; }

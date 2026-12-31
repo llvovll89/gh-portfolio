@@ -1,7 +1,7 @@
 import { useState, useEffect, useLayoutEffect, useMemo } from "react";
 import { ThemeContext, type SelectedThemeState } from "./ThemeState";
 import { ThemeMode } from "./constants/Theme.type";
-import { getThemePalette } from "../utils/themePalette";
+import { getBootColors, getThemePalette } from "../utils/themePalette";
 const THEME_STORAGE_KEY = "portfolio-theme-settings";
 
 export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
@@ -45,6 +45,9 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
                 JSON.stringify({
                     mode: selectedTheme.mode,
                     customColor: selectedTheme.customColor,
+                    // public/boot.js 가 앱 실행 전 로딩 표시에 쓰는 색 (시스템 테마는 CSS 가 담당해 쓰지 않음).
+                    // OS 다크 전환에 따라 바뀌는 palette 에 의존하면 다른 탭에서 고른 테마를 덮어쓰므로 여기서 따로 계산
+                    bootColors: getBootColors(getThemePalette(selectedTheme.mode, selectedTheme.customColor)),
                 }),
             );
         } catch (error) {

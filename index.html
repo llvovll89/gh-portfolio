@@ -37,6 +37,10 @@
   <!-- 프리렌더된 #seo-content는 크롤러·스크린리더용 — 스타일 없는 텍스트가 첫 화면에 비치지 않도록 시각적으로만 숨김 (앱 첫 렌더 시 제거).
        보이지 않는 글이 웹폰트 조각(300KB 이상)을 앱 JS 보다 먼저 받게 하지 않도록 시스템 글꼴을 지정 -->
   <style>#seo-content{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;font-family:system-ui,sans-serif}</style>
+  <!-- 앱 JS 를 받는 동안의 로딩 표시 — 앱이 #root 에 무언가 그리면 숨김. 글꼴은 웹폰트(Pretendard Variable)를 앞당겨 받지 않도록 기기에 있는 것만 지정 -->
+  <style>#boot-loading{font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif}#root:not(:empty)~#boot-loading,.boot-text{display:none}:root:lang(ko) .boot-text[lang=ko],:root:lang(en) .boot-text[lang=en],:root:lang(ja) .boot-text[lang=ja]{display:inline}</style>
+  <noscript><style>#boot-loading{display:none}</style></noscript>
+  <script src="/boot.js"></script>
   <script type="speculationrules">
     {"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"href_matches":"/assets/*"}},{"not":{"selector_matches":"[rel~=nofollow], [download]"}}]},"eagerness":"moderate"}]}
   </script>
@@ -44,6 +48,10 @@
 
 <body>
   <div id="root"></div>
+  <!-- 모양은 src/components/loading/RouteLoading.tsx 와 같게 유지 -->
+  <div id="boot-loading" role="status" class="fixed inset-0 z-50 grid place-items-center bg-base-navy text-foreground">
+    <div class="flex items-center gap-3 text-sm"><span aria-hidden="true" class="h-5 w-5 animate-spin rounded-full border-2 border-primary border-t-transparent"></span><span class="boot-text" lang="ko">페이지를 불러오고 있습니다.</span><span class="boot-text" lang="en">Loading page.</span><span class="boot-text" lang="ja">ページを読み込んでいます。</span></div>
+  </div>
   <script type="module" src="/src/main.tsx"></script>
 </body>
 
