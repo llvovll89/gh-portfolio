@@ -1,72 +1,30 @@
 import { useUiText } from "../../../hooks/useUiText";
-import { memo, useState } from "react";
+import { memo, startTransition, Suspense, useEffect, useRef, useState, type ComponentType, type CSSProperties } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-// PrismAsyncLight 는 전체 언어(~280개)를 청크로 내보내 PWA precache 가 비대해짐 → 사용하는 언어만 정적 등록
-import { PrismLight as SyntaxHighlighter } from "react-syntax-highlighter";
 // 라이트 테마는 토큰 대비가 WCAG AA(4.5:1)를 만족하는 a11y-one-light 사용
 import oneLight from "react-syntax-highlighter/dist/esm/styles/prism/a11y-one-light";
 import { useThemeStyle } from "../../../hooks/useThemeStyle";
 import vscDarkPlus from "react-syntax-highlighter/dist/esm/styles/prism/vsc-dark-plus";
-import tsxLang from "react-syntax-highlighter/dist/esm/languages/prism/tsx";
-import typescriptLang from "react-syntax-highlighter/dist/esm/languages/prism/typescript";
-import jsxLang from "react-syntax-highlighter/dist/esm/languages/prism/jsx";
-import javascriptLang from "react-syntax-highlighter/dist/esm/languages/prism/javascript";
-import jsonLang from "react-syntax-highlighter/dist/esm/languages/prism/json";
-import bashLang from "react-syntax-highlighter/dist/esm/languages/prism/bash";
-import cssLang from "react-syntax-highlighter/dist/esm/languages/prism/css";
-import markupLang from "react-syntax-highlighter/dist/esm/languages/prism/markup";
-import pythonLang from "react-syntax-highlighter/dist/esm/languages/prism/python";
-import sqlLang from "react-syntax-highlighter/dist/esm/languages/prism/sql";
-import markdownLang from "react-syntax-highlighter/dist/esm/languages/prism/markdown";
-import javaLang from "react-syntax-highlighter/dist/esm/languages/prism/java";
-import yamlLang from "react-syntax-highlighter/dist/esm/languages/prism/yaml";
-import powershellLang from "react-syntax-highlighter/dist/esm/languages/prism/powershell";
-import nginxLang from "react-syntax-highlighter/dist/esm/languages/prism/nginx";
-import graphqlLang from "react-syntax-highlighter/dist/esm/languages/prism/graphql";
-import dockerLang from "react-syntax-highlighter/dist/esm/languages/prism/docker";
-import httpLang from "react-syntax-highlighter/dist/esm/languages/prism/http";
-import cLang from "react-syntax-highlighter/dist/esm/languages/prism/c";
-import groovyLang from "react-syntax-highlighter/dist/esm/languages/prism/groovy";
-import batchLang from "react-syntax-highlighter/dist/esm/languages/prism/batch";
 import { slugifyHeading } from "../../../utils/parseToc";
 import { scrollToHeading } from "../../../utils/scrollToHeading";
 import { isPlainLeftClick } from "../../../utils/isPlainLeftClick";
 import { DETAIL_SCROLL_ID } from "./Detail";
+import { retryableLazy, useRetryableLazy } from "../../../hooks/useRetryableLazy";
+import { logger } from "../../../utils/logger";
+import type { CodeHighlighterProps } from "./CodeHighlighter";
 
-SyntaxHighlighter.registerLanguage("tsx", tsxLang);
-SyntaxHighlighter.registerLanguage("typescript", typescriptLang);
-SyntaxHighlighter.registerLanguage("ts", typescriptLang);
-SyntaxHighlighter.registerLanguage("jsx", jsxLang);
-SyntaxHighlighter.registerLanguage("javascript", javascriptLang);
-SyntaxHighlighter.registerLanguage("js", javascriptLang);
-SyntaxHighlighter.registerLanguage("json", jsonLang);
-SyntaxHighlighter.registerLanguage("bash", bashLang);
-SyntaxHighlighter.registerLanguage("sh", bashLang);
-SyntaxHighlighter.registerLanguage("shell", bashLang);
-SyntaxHighlighter.registerLanguage("css", cssLang);
-SyntaxHighlighter.registerLanguage("html", markupLang);
-SyntaxHighlighter.registerLanguage("xml", markupLang);
-SyntaxHighlighter.registerLanguage("python", pythonLang);
-SyntaxHighlighter.registerLanguage("py", pythonLang);
-SyntaxHighlighter.registerLanguage("sql", sqlLang);
-SyntaxHighlighter.registerLanguage("markdown", markdownLang);
-SyntaxHighlighter.registerLanguage("java", javaLang);
-SyntaxHighlighter.registerLanguage("yaml", yamlLang);
-SyntaxHighlighter.registerLanguage("yml", yamlLang);
-SyntaxHighlighter.registerLanguage("powershell", powershellLang);
-SyntaxHighlighter.registerLanguage("ps1", powershellLang);
-SyntaxHighlighter.registerLanguage("nginx", nginxLang);
-SyntaxHighlighter.registerLanguage("graphql", graphqlLang);
-SyntaxHighlighter.registerLanguage("dockerfile", dockerLang);
-SyntaxHighlighter.registerLanguage("docker", dockerLang);
-SyntaxHighlighter.registerLanguage("http", httpLang);
-SyntaxHighlighter.registerLanguage("c", cLang);
-SyntaxHighlighter.registerLanguage("groovy", groovyLang);
-SyntaxHighlighter.registerLanguage("cmd", batchLang);
-SyntaxHighlighter.registerLanguage("batch", batchLang);
-SyntaxHighlighter.registerLanguage("svg", markupLang);
-SyntaxHighlighter.registerLanguage("md", markdownLang);
+// 코드 색칠(약 30KB)은 글을 읽는 데 꼭 필요하지 않으므로, 색 없는 코드를 먼저 보여 주고 따로 받아 입힘
+let highlighterFailed = false;
+const codeHighlighterLoader = retryableLazy<ComponentType<CodeHighlighterProps>>(() => import("./CodeHighlighter").then(
+    module => ({ default: module.CodeHighlighter }),
+    (error: unknown) => {
+        // 코드 블록마다 오류가 나지 않도록 여기서 한 번만 처리하고, 이 글은 색 없이 보여 줌
+        logger.warn("코드 색칠 로드 실패", error);
+        highlighterFailed = true;
+        return { default: ({ codeString }: CodeHighlighterProps) => <>{codeString}</> };
+    },
+));
 
 function extractText(children: unknown): string {
     if (typeof children === "string") return children;
@@ -79,10 +37,36 @@ function extractText(children: unknown): string {
     return "";
 }
 
+const CODE_STYLE: CSSProperties = {
+    margin: 0,
+    padding: "1rem",
+    maxWidth: "100%",
+    overflowX: "auto",
+    fontSize: "clamp(0.85rem, 1.5vw, 0.95rem)",
+    fontFamily: "var(--font-mono)",
+};
+
 function CodeBlock({ language, codeString }: { language: string; codeString: string }) {
     const uiText = useUiText();
     const [copied, setCopied] = useState(false);
     const { isDark } = useThemeStyle();
+    const { Component: CodeHighlighter } = useRetryableLazy(codeHighlighterLoader);
+    const theme = isDark ? vscDarkPlus : oneLight;
+    const preRef = useRef<HTMLPreElement>(null);
+    const [nearViewport, setNearViewport] = useState(false);
+
+    // 긴 글의 코드를 한꺼번에 색칠하면 문서 전체 레이아웃이 반복돼 화면이 수 초간 막히므로, 화면 근처(위아래 한 화면)에 온 블록만 색칠
+    useEffect(() => {
+        const pre = preRef.current;
+        if (!pre) return;
+        const observer = new IntersectionObserver((entries) => {
+            if (!entries.some(entry => entry.isIntersecting)) return;
+            observer.disconnect();
+            startTransition(() => setNearViewport(true));
+        }, { root: document.getElementById(DETAIL_SCROLL_ID), rootMargin: "100% 0px" });
+        observer.observe(pre);
+        return () => observer.disconnect();
+    }, []);
 
     const handleCopy = () => {
         void navigator.clipboard.writeText(codeString).then(() => {
@@ -93,25 +77,27 @@ function CodeBlock({ language, codeString }: { language: string; codeString: str
 
     return (
         <div className="relative group my-4 max-w-full overflow-hidden rounded-lg">
-            <SyntaxHighlighter
-                language={language}
-                style={isDark ? vscDarkPlus : oneLight}
+            {/* 색이 입혀질 때 본문이 밀리거나 스크롤·포커스가 풀리지 않도록 pre·code 는 그대로 두고 안쪽 글자만 교체 (react-syntax-highlighter 와 같은 스타일) */}
+            <pre
+                ref={preRef}
                 // 가로 스크롤되는 긴 코드를 키보드로도 스크롤할 수 있게 포커스 가능 영역으로 둠 (WCAG 2.1.1)
+                // eslint-disable-next-line jsx-a11y-x/no-noninteractive-tabindex
                 tabIndex={0}
                 role="region"
                 aria-label={uiText("코드 블록")}
-                showLineNumbers={false}
-                customStyle={{
-                    margin: 0,
-                    padding: "1rem",
-                    maxWidth: "100%",
-                    overflowX: "auto",
-                    fontSize: "clamp(0.85rem, 1.5vw, 0.95rem)",
-                    fontFamily: "var(--font-mono)",
-                }}
+                style={{ ...theme['pre[class*="language-"]'], ...CODE_STYLE }}
             >
-                {codeString}
-            </SyntaxHighlighter>
+                <code
+                    className={`language-${language}`}
+                    style={{ whiteSpace: "pre", ...theme['code[class*="language-"]'], ...theme[`code[class*="language-${language}"]`] }}
+                >
+                    {language === "text" || !nearViewport ? codeString : (
+                        <Suspense fallback={codeString}>
+                            <CodeHighlighter language={language} codeString={codeString} theme={theme} />
+                        </Suspense>
+                    )}
+                </code>
+            </pre>
             <button
                 type="button"
                 onClick={handleCopy}
@@ -146,6 +132,12 @@ function domProps<P extends HastProps>(props: P, base: string): Omit<P, "node" |
 }
 
 export const MarkdownRenderer = memo(({ content }: Props) => {
+    // 실패했으면 다음 글에서 다시 시도. 렌더 도중에 초기화하면 나눠 그리는 코드 블록들이 저마다 다시 요청하므로 글을 벗어날 때 초기화
+    useEffect(() => () => {
+        if (!highlighterFailed) return;
+        highlighterFailed = false;
+        codeHighlighterLoader.reset();
+    }, []);
     const overflowXStyle = `max-w-full break-words`;
     const idCounts = new Map<string, number>();
     const headingId = (children: unknown) => {
