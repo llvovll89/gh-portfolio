@@ -861,7 +861,8 @@
         "close": "閉じる",
         "newWindow": "{{name}}を新しいタブで開く",
         "breadcrumb": "現在の位置",
-        "mainNavigation": "メインナビゲーション"
+        "mainNavigation": "メインナビゲーション",
+        "openSidebar": "サイドバーを開く"
     },
     "palette": {
         "Layout": "レイアウト",

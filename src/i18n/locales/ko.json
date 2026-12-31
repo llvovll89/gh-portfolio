@@ -793,7 +793,8 @@
         "close": "닫기",
         "newWindow": "새 창에서 {{name}} 열기",
         "breadcrumb": "현재 위치",
-        "mainNavigation": "주요 메뉴"
+        "mainNavigation": "주요 메뉴",
+        "openSidebar": "사이드바 열기"
     },
     "palette": {
         "Layout": "레이아웃",
