@@ -21,10 +21,12 @@ import {StatusBar} from "./components/statusBar/StatusBar";
 import {useThemeStyle} from "./hooks/useThemeStyle";
 import {useMatchedRoute} from "./hooks/useMatchedRoute";
 
-// Suspense 경계 안에 두어 lazy 라우트가 실제로 커밋된 뒤에만 프리렌더 콘텐츠를 제거 (페인트 전 교체)
+// Suspense 경계 안에 두어 lazy 라우트가 실제로 커밋된 뒤에만 프리렌더 콘텐츠와 HTML 로딩 표시를 제거 (페인트 전 교체)
 function PrerenderedContentCleanup() {
     useLayoutEffect(() => {
         document.getElementById("seo-content")?.remove();
+        // 이후 오류로 #root 가 비어도 로딩 표시가 다시 화면을 덮지 않게 함
+        document.getElementById("boot-loading")?.remove();
     }, []);
     return null;
 }
