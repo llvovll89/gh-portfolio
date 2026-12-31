@@ -87,15 +87,50 @@ test("boot loading text matches every locale", () => {
     const html = readFileSync("index.html", "utf8");
     for (const language of ["ko", "en", "ja"]) {
         const { feedback } = JSON.parse(readFileSync(`src/i18n/locales/${language}.json`, "utf8"));
-        assert.ok(html.includes(`<span class="boot-text" lang="${language}">${feedback.loading}</span>`), language);
+        for (const key of ["loading", "loadingLate", "refresh"]) {
+            assert.ok(html.includes(`<span class="boot-text" lang="${language}">${feedback[key]}</span>`), `${language} ${key}`);
+        }
     }
+});
+
+function runBoot(root, stored = {}) {
+    const listeners = {};
+    const timers = [];
+    const calls = { reload: 0 };
+    new Function("document", "localStorage", "addEventListener", "setTimeout", "location", readFileSync("public/boot.js", "utf8"))(
+        { documentElement: root },
+        { getItem: key => stored[key] ?? null },
+        (type, listener) => { listeners[type] = listener; },
+        (callback, delay) => timers.push({ callback, delay }),
+        { reload: () => { calls.reload += 1; } },
+    );
+    return { listeners, timers, calls };
+}
+
+test("boot script offers a refresh when the app file fails or is late", () => {
+    const root = { dataset: {}, style: {} };
+    const { listeners, timers, calls } = runBoot(root);
+    // 앱 파일이 아닌 스크립트·이미지, 실행 중 오류(target 이 window)는 무시
+    for (const target of [{ tagName: "SCRIPT", type: "" }, { tagName: "IMG" }, {}]) listeners.error({ target });
+    assert.equal(root.dataset.boot, undefined);
+    timers[0].callback();
+    assert.equal(root.dataset.boot, "late");
+    listeners.error({ target: { tagName: "SCRIPT", type: "module" } });
+    assert.equal(root.dataset.boot, "failed");
+    timers[0].callback();
+    assert.equal(root.dataset.boot, "failed");
+    listeners.click({ target: { closest: () => null } });
+    assert.equal(calls.reload, 0);
+    listeners.click({ target: { closest: selector => selector === "#boot-reload" ? {} : null } });
+    assert.equal(calls.reload, 1);
+    assert.ok(readFileSync("src/components/loading/RouteLoading.tsx", "utf8").includes(`LATE_AFTER_MS = ${timers[0].delay};`));
 });
 
 test("boot script applies the saved theme and language and survives bad storage", () => {
     const run = (stored) => {
         const styles = {};
-        const root = { lang: "ko", style: { setProperty: (name, value) => { styles[name] = value; } } };
-        new Function("document", "localStorage", readFileSync("public/boot.js", "utf8"))({ documentElement: root }, { getItem: key => stored[key] ?? null });
+        const root = { lang: "ko", dataset: {}, style: { setProperty: (name, value) => { styles[name] = value; } } };
+        runBoot(root, stored);
         return { lang: root.lang, styles };
     };
     const bootColors = getBootColors(getThemePalette(ThemeMode.SUB_PINK));

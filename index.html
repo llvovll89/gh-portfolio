@@ -37,8 +37,8 @@
   <!-- 프리렌더된 #seo-content는 크롤러·스크린리더용 — 스타일 없는 텍스트가 첫 화면에 비치지 않도록 시각적으로만 숨김 (앱 첫 렌더 시 제거).
        보이지 않는 글이 웹폰트 조각(300KB 이상)을 앱 JS 보다 먼저 받게 하지 않도록 시스템 글꼴을 지정 -->
   <style>#seo-content{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;font-family:system-ui,sans-serif}</style>
-  <!-- 앱 JS 를 받는 동안의 로딩 표시 — 앱이 #root 에 무언가 그리면 숨김. 글꼴은 웹폰트(Pretendard Variable)를 앞당겨 받지 않도록 기기에 있는 것만 지정 -->
-  <style>#boot-loading{font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif}#root:not(:empty)~#boot-loading,.boot-text{display:none}:root:lang(ko) .boot-text[lang=ko],:root:lang(en) .boot-text[lang=en],:root:lang(ja) .boot-text[lang=ja]{display:inline}</style>
+  <!-- 앱 JS 를 받는 동안의 로딩 표시 — 앱이 #root 에 무언가 그리면 숨김. 받지 못하거나 늦어지면 boot.js 가 html 에 data-boot 를 붙여 안내와 새로고침 버튼으로 바꿈. 버튼 hover 배경은 앱 실행 전에 테마 색이 다 갖춰지지 않으므로 글자색에서 만듦. 글꼴은 웹폰트(Pretendard Variable)를 앞당겨 받지 않도록 기기에 있는 것만 지정 -->
+  <style>#boot-loading{font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif}#root:not(:empty)~#boot-loading,.boot-text{display:none}:root:lang(ko) .boot-text[lang=ko],:root:lang(en) .boot-text[lang=en],:root:lang(ja) .boot-text[lang=ja]{display:inline}:root[data-boot] .boot-row{flex-direction:column;text-align:center}:root[data-boot] .boot-wait,:root:not([data-boot]) .boot-late,:root[data-boot=failed] .boot-spinner{display:none}#boot-reload:hover{background:color-mix(in srgb,currentColor 10%,transparent)}</style>
   <noscript><style>#boot-loading{display:none}</style></noscript>
   <script src="/boot.js"></script>
   <script type="speculationrules">
@@ -49,8 +49,9 @@
 <body>
   <div id="root"></div>
   <!-- 모양은 src/components/loading/RouteLoading.tsx 와 같게 유지 -->
-  <div id="boot-loading" role="status" class="fixed inset-0 z-50 grid place-items-center bg-base-navy text-foreground">
-    <div class="flex items-center gap-3 text-sm"><span aria-hidden="true" class="h-5 w-5 animate-spin rounded-full border-2 border-primary border-t-transparent"></span><span class="boot-text" lang="ko">페이지를 불러오고 있습니다.</span><span class="boot-text" lang="en">Loading page.</span><span class="boot-text" lang="ja">ページを読み込んでいます。</span></div>
+  <div id="boot-loading" role="status" class="fixed inset-0 z-50 flex flex-col items-center justify-center gap-5 bg-base-navy px-6 text-foreground">
+    <div class="boot-row flex items-center gap-3 text-sm"><span aria-hidden="true" class="boot-spinner h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-primary border-t-transparent"></span><span class="boot-wait"><span class="boot-text" lang="ko">페이지를 불러오고 있습니다.</span><span class="boot-text" lang="en">Loading page.</span><span class="boot-text" lang="ja">ページを読み込んでいます。</span></span><span class="boot-late max-w-sm text-balance break-keep leading-6"><span class="boot-text" lang="ko">페이지를 아직 불러오지 못했습니다. 인터넷 연결을 확인한 후 새로고침해 주세요.</span><span class="boot-text" lang="en">The page hasn't loaded yet. Check your internet connection, then refresh.</span><span class="boot-text" lang="ja">ページをまだ読み込めていません。インターネット接続を確認して、再読み込みしてください。</span></span></div>
+    <button type="button" id="boot-reload" class="boot-late workbench-button" style="border-color:currentColor"><span class="boot-text" lang="ko">새로고침</span><span class="boot-text" lang="en">Refresh</span><span class="boot-text" lang="ja">再読み込み</span></button>
   </div>
   <script type="module" src="/src/main.tsx"></script>
 </body>
