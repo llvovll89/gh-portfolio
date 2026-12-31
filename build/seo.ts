@@ -232,7 +232,8 @@ export function seoPages(): Plugin {
                     + (page.pathname === "/projects" ? featuredImagePreload() : "");
                 html = html.replace('</head>', preloads + '<link rel="canonical" href="' + escapeHtml(url) + '"><meta name="robots" content="' + (preview ? 'noindex, nofollow' : 'index, follow') + '"><script id="seo-schema" type="application/ld+json" data-url="' + escapeHtml(url) + '">' + json(schema) + '</script></head>');
                 // #root 밖(형제)에 두어 createRoot가 지우지 않게 함 → 첫 라우트 커밋 시 App에서 제거 (index.html에서 시각적으로 숨김)
-                html = html.replace('<div id="root"></div>', '<main id="seo-content">' + nav + page.content + '</main><div id="root"></div>');
+                // 앱을 받지 못했을 때 화면에 안 보이는 링크보다 새로고침 버튼(#boot-reload)에 키보드가 먼저 닿도록 맨 뒤에 둠
+                html = html.replace('</body>', () => '<main id="seo-content">' + nav + page.content + '</main></body>');
                 const dir = page.pathname === "/" ? outDir : path.join(outDir, decodeURIComponent(page.pathname));
                 fs.mkdirSync(dir, { recursive: true });
                 fs.writeFileSync(path.join(dir, "index.html"), html);

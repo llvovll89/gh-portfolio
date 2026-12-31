@@ -24,7 +24,7 @@ for (const url of urls) {
     assert.ok(html.includes('id="seo-content"'), url + ": static content");
     const schema = JSON.parse(html.match(/<script id="seo-schema" type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)[1]);
     assert.equal(schema["@context"], "https://schema.org");
-    assert.ok(/<main id="seo-content"[\s\S]*?<\/main><div id="root"><\/div>/.test(html), url + ": prerendered content must sit outside #root");
+    assert.ok(/<div id="root"><\/div>[\s\S]*id="boot-reload"[\s\S]*<main id="seo-content"[\s\S]*<\/main><\/body>/.test(html), url + ": prerendered content must sit outside #root, after the refresh button");
     if (!pathname.startsWith("/blog/") && !pathname.startsWith("/projects/")) {
         assert.ok(html.includes('property="og:image" content="' + root + '/og/default.png"'), url + ": default OG image");
     }
