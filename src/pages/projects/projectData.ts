@@ -12,6 +12,8 @@ export interface Project {
     link: {
         repositoryUrl: string;
         projectUrl: string;
+        /** Vercel 한도로 막혀 Cloudflare로 옮기는 동안 링크를 닫아 둠. 옮기면 주소를 바꾸고 지운다. */
+        linkPaused?: boolean;
     };
     skills: string[];
     projectMembers: string[];
@@ -38,7 +40,7 @@ export const projects = [
         image: "/assets/images/projects/coding-playground.png",
         link: {
             repositoryUrl: "https://github.com/llvovll89/coding-playground",
-            projectUrl: "https://coding-playground-teal.vercel.app/",
+            projectUrl: "https://coding-playground.kimgeonho.workers.dev/",
         },
         description: "초등학교 입학 무렵의 아이가 글자를 입력하지 않고 그림 카드로 코딩을 처음 배우는 놀이 앱입니다.",
         detailedDescription: "그림 카드를 순서대로 놓으면 지렁이가 그대로 움직여 별을 먹으러 가는 코딩 놀이입니다. 순서에서 시작해 디버깅, 반복, 조건, 함수, 길 찾기 알고리즘까지 12단계 96문제로 이어지고, 푼 카드는 파이썬 코드로 바꿔 볼 수 있습니다. 코드를 읽고 푸는 문제, 색칠 놀이, 둘이서 풀기, 종이 활동지도 있습니다. 어른 화면에서는 진도와 쉬는 시간을 관리하고, 기록은 서버로 보내지 않고 기기에만 저장합니다.",
@@ -71,6 +73,7 @@ export const projects = [
         link: {
             repositoryUrl: "https://github.com/llvovll89/glance_project",
             projectUrl: "https://glanceproject.vercel.app/",
+            linkPaused: true,
         },
         description: "컴퓨터가 낯선 사람이 증상을 고르면, 확인한 결과에 따라 다음 점검을 알려 주는 PC 문제 해결·학습 앱입니다.",
         detailedDescription: "화면이 안 나오거나 인터넷이 끊기는 것 같은 30가지 증상을 골라 한 단계씩 점검하는 한국어 가이드입니다. 점검 이력과 메모를 저장해 이어서 하거나 다시 볼 수 있고, 39가지 개념 설명과 용어 사전, 24문제 퀴즈로 기초를 익힙니다. Windows·macOS·Linux에서 내 PC 사양을 가져와 점검 기록에 붙일 수 있고, 실제 파일을 건드리지 않는 명령어 연습장도 제공합니다.",
@@ -103,6 +106,7 @@ export const projects = [
         link: {
             repositoryUrl: "https://github.com/llvovll89/Language-Study-Room",
             projectUrl: "https://language-study-room.vercel.app/",
+            linkPaused: true,
         },
         description: "한 문장을 한국어·日本語·中文·English로 나란히 익히는, 모든 외국어 문장에 한글 발음을 붙인 공부노트입니다.",
         detailedDescription: "한국어만 아는 학습자를 위해 같은 문장을 일본어·중국어·영어로 나란히 비교하고, 모든 외국어 문장에 한글 발음과 높낮이·속도 표기를 붙인 공부노트입니다. 기본·중급·심화 3단계마다 문법 개념을 먼저 익힌 뒤 단어와 회화로 넘어가며, 여행 탭의 '보여 주기 카드', TOEIC 탭, 자동 생성 문제와 랜덤 시험, 오답 노트, 발음 듣기와 4개 언어 검색을 제공합니다. React Router prerender 웹앱(PWA 오프라인)과 JS 없이도 열리는 단일 HTML 두 결과물이 같은 콘텐츠 원본을 공유합니다.",
@@ -133,7 +137,7 @@ export const projects = [
         image: "/assets/images/projects/variety-gaming-platform.png",
         link: {
             repositoryUrl: "https://github.com/llvovll89/Variety_Gaming_Platform",
-            projectUrl: "https://variety-gaming-platform.vercel.app/",
+            projectUrl: "https://variety-gaming-platform.kimgeonho.workers.dev/",
         },
         description: "덱빌딩·3D 격투·퍼즐·전술 RPG부터 아이용 게임까지, 브라우저에서 바로 플레이하는 웹 게임 플랫폼입니다.",
         detailedDescription: "별빛 야간열차(덱빌딩 로그라이크), 밥상 대격돌(3D 격투), 유령 이삿짐센터(3D 퍼즐), 삼국지 패업 PK(육각 턴제 전략) 등 다양한 장르의 게임을 브라우저에서 바로 즐길 수 있는 웹 게임 플랫폼입니다. 쉬는 시간에 맞춰 게임을 골라 주는 '지금 한 판', 매일 바뀌는 '오늘의 도전', 기록·업적을 제공하며, 모든 게임이 공통 키트(스토어·대화상자·플레이 기록 훅)를 공유하도록 설계했습니다.",
@@ -163,6 +167,7 @@ export const projects = [
         link: {
             repositoryUrl: "https://github.com/llvovll89/hovie",
             projectUrl: "https://hovie.vercel.app/",
+            linkPaused: true,
         },
         description:
             "영화·TV 시리즈를 탐색하고, 어디서 보는지 확인하고, 감상 기록과 리뷰를 남기는 개인 영화 플랫폼입니다.",
@@ -199,6 +204,7 @@ export const projects = [
         link: {
             repositoryUrl: "https://github.com/llvovll89/Run-River",
             projectUrl: "https://run-river.vercel.app/",
+            linkPaused: true,
         },
         description: "GPS로 러닝·하이킹을 기록하고, 인터넷이 끊겨도 오프라인 지도로 이어서 쓸 수 있는 모바일 운동 앱입니다.",
         detailedDescription: "목표 거리·시간을 정하고 GPS로 경로와 페이스를 기록하는 러닝·하이킹 앱입니다. MapLibre GL 기반 공통 지도(OpenFreeMap)와 PMTiles 오프라인 지도 저장으로 신호가 약한 산길에서도 기록을 이어 가며, KMZ 코스 불러오기와 GPX 내보내기를 지원합니다. Next.js PWA와 Capacitor로 iOS·Android 네이티브 앱(백그라운드 GPS, 기기 저장·복구)까지 하나의 코드로 제공합니다.",
@@ -228,7 +234,7 @@ export const projects = [
         featuredOrder: 3,
         link: {
             repositoryUrl: "https://github.com/llvovll89/gh-portfolio",
-            projectUrl: "https://kimgeonho.vercel.app/",
+            projectUrl: "https://gh-portfolio.kimgeonho.workers.dev/",
         },
         description:
             "VS Code UI 컨셉을 적용한 인터랙티브 포트폴리오 웹사이트입니다.",
@@ -263,6 +269,7 @@ export const projects = [
         link: {
             repositoryUrl: "https://github.com/llvovll89/MealLog",
             projectUrl: "https://meallog-dev.vercel.app/",
+            linkPaused: true,
         },
         description:
             "오늘 먹을 메뉴를 빠르게 정하고 바로 기록하는 식단 관리 웹 앱입니다.",
@@ -293,6 +300,7 @@ export const projects = [
         link: {
             repositoryUrl: "https://github.com/llvovll89/wedding-plan",
             projectUrl: "https://wedding-plan-gh.vercel.app/",
+            linkPaused: true,
         },
         description:
             "결혼식 준비를 돕는 웨딩 플랜 웹 애플리케이션입니다.",
@@ -310,6 +318,7 @@ export const projects = [
         link: {
             repositoryUrl: "https://github.com/llvovll89/household_account_book",
             projectUrl: "https://balance-plan.vercel.app/",
+            linkPaused: true,
         },
         description: "수입·지출·예산에 계좌 잔고와 대출·구독까지 한곳에서 관리하는 개인 재무 PWA입니다.",
         detailedDescription: "수입/지출 기록, 카테고리별 예산, 정기 내역 자동 반영, 월별·연간 분석을 제공하는 개인 재무 관리 PWA입니다. 기준일 잔액으로 실제 계좌 잔고를 추적하고, 대출 상환에 따른 남은 원금·완납 예정월과 순자산 추이, 구독(연간·달러 요금 포함), 계좌 간 이체·카드 대금 기록, 납부·예산 알림 센터를 지원합니다. 비로그인 시 기기에 저장하고, 로그인하면 Firebase로 동기화합니다.",

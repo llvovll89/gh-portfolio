@@ -93,6 +93,7 @@ body, #root { background: var(--surface); color: var(--text-primary); }
 .workbench-button-primary:hover { background: var(--accent); border-color: var(--accent); filter: brightness(1.08); }
 .workbench-button:active { transform: translateY(1px); }
 .workbench-button:disabled { opacity: .65; cursor: wait; }
+.workbench-button-paused, .workbench-button-paused:hover { opacity: .65; cursor: not-allowed; background: transparent; border-color: var(--line); }
 /* Real mobile screens remain fully visible; desktop previews keep their wide composition. */
 .project-preview { position: absolute; inset: 0; overflow: hidden; background: var(--surface-panel); }
 .project-preview img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }

@@ -123,6 +123,7 @@
             "viewDetails": "View Details",
             "close": "Close",
             "viewProject": "View Project",
+            "linkPaused": "Moving off Vercel (limit reached)",
             "viewRepository": "GitHub Repository",
             "projectIntro": "Project Overview",
             "techStack": "Tech Stack",

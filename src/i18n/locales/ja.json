@@ -123,6 +123,7 @@
             "viewDetails": "詳細を見る",
             "close": "閉じる",
             "viewProject": "プロジェクトを見る",
+            "linkPaused": "Vercel上限のため移行中",
             "viewRepository": "GitHubリポジトリ",
             "projectIntro": "プロジェクト概要",
             "techStack": "技術スタック",

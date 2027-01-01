@@ -65,7 +65,9 @@ export const ProjectDetail = () => {
                     <p className="mb-3 text-sm text-muted" role="status">{copyState !== "idle" ? t(`pages.projects.${copyState === "copied" ? "linkCopied" : "copyError"}`) : ""}</p>
                     <div className="mb-6 flex flex-wrap gap-3">
                         <a href={project.link.repositoryUrl} className="workbench-button" target="_blank" rel="noreferrer"><SiGithub aria-hidden="true" />{t("pages.projects.viewRepository")}</a>
-                        {project.link.projectUrl && <a href={project.link.projectUrl} className="workbench-button workbench-button-primary" target="_blank" rel="noreferrer">{t("pages.projects.viewProject")}<LuArrowUpRight aria-hidden="true" /></a>}
+                        {project.link.linkPaused
+                            ? <span className="workbench-button workbench-button-paused" aria-disabled="true">{t("pages.projects.linkPaused")}</span>
+                            : project.link.projectUrl && <a href={project.link.projectUrl} className="workbench-button workbench-button-primary" target="_blank" rel="noreferrer">{t("pages.projects.viewProject")}<LuArrowUpRight aria-hidden="true" /></a>}
                     </div>
                     {/* 목록 카드와 이어지는 스크린샷을 먼저, 데스크톱 전체 화면이 따로 있으면 함께 보여줌 */}
                     <div className="project-gallery">
