@@ -123,6 +123,7 @@
             "viewDetails": "상세보기",
             "close": "닫기",
             "viewProject": "프로젝트 보기",
+            "linkPaused": "Vercel 한도로 이전 중",
             "viewRepository": "깃허브 저장소",
             "projectIntro": "프로젝트 소개",
             "techStack": "기술 스택",
