@@ -27,3 +27,6 @@ dist-ssr
 .env
 # Claude Code local settings
 .claude/settings.local.json
+
+# wrangler dev 로컬 상태
+.wrangler/
