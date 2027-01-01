@@ -8,7 +8,7 @@ interface ShareButtonProps {
     url?: string;
 }
 
-const BASE_URL = "https://kimgeonho.vercel.app";
+const BASE_URL = "https://gh-portfolio.kimgeonho.workers.dev";
 
 export const ShareButton = ({ title, summary, url }: ShareButtonProps) => {
     const uiText = useUiText();

@@ -82,7 +82,7 @@ async function renderOgImage(post: BlogPost, file: string) {
         footer = meta ? await text('<span foreground="#a4aab3">' + pangoText(meta) + '</span>', "Medium", 28, 720) : undefined;
         if (!footer || footer.height <= 48) break;
     }
-    const site = await text('<span foreground="#75b8e8">kimgeonho.vercel.app</span>', "Medium", 28, 400);
+    const site = await text('<span foreground="#75b8e8">gh-portfolio.kimgeonho.workers.dev</span>', "Medium", 28, 400);
     const label = await text('<span foreground="#75b8e8">GH · Tech Blog</span>', "Bold", 26, 400);
     const background = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#181b20"/><stop offset="1" stop-color="#0c0b10"/></linearGradient></defs><rect width="1200" height="630" fill="url(#g)"/><rect x="0" y="0" width="12" height="630" fill="#75b8e8"/><rect x="80" y="500" width="1040" height="1" fill="#ffffff" fill-opacity=".15"/></svg>');
     await sharp(background).composite([
@@ -104,7 +104,7 @@ async function renderDefaultOgImage(file: string) {
     const name = await text('<span foreground="#f3f6fa">김건호</span><span foreground="#a4aab3">  Geonho Kim</span>', "Bold", 84, 1040);
     const role = await text('<span foreground="#dfe4ea">Full-stack Web Developer</span>', "Medium", 40, 1040);
     const stack = await text('<span foreground="#a4aab3">React · TypeScript · Spring Boot · PostgreSQL</span>', "Medium", 30, 1040);
-    const site = await text('<span foreground="#75b8e8">kimgeonho.vercel.app</span>', "Medium", 28, 400);
+    const site = await text('<span foreground="#75b8e8">gh-portfolio.kimgeonho.workers.dev</span>', "Medium", 28, 400);
     const background = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#181b20"/><stop offset="1" stop-color="#0c0b10"/></linearGradient></defs><rect width="1200" height="630" fill="url(#g)"/><rect x="0" y="0" width="12" height="630" fill="#75b8e8"/><rect x="80" y="500" width="1040" height="1" fill="#ffffff" fill-opacity=".15"/></svg>');
     await sharp(background).composite([
         { input: label.data, left: 80, top: 72 },

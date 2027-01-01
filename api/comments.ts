@@ -1,4 +1,4 @@
-import { FieldValue } from 'firebase-admin/firestore'
+import { FieldValue } from './_lib/firestore.js'
 import { parseCommentAction } from './_lib/commentInput.js'
 import { hashCommentPassword, verifyCommentPassword } from './_lib/commentPassword.js'
 import { getAdminDb } from './_lib/firebaseAdmin.js'

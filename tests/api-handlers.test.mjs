@@ -91,7 +91,7 @@ function commentsHandler(db) {
     return loadHandler("api/comments.ts", {
         "./_lib/firebaseAdmin.js": { getAdminDb: () => db },
         "./_lib/postSlugs.js": { isKnownPostSlug: async slug => slug === SLUG },
-        "firebase-admin/firestore": fieldValue,
+        "./_lib/firestore.js": fieldValue,
     });
 }
 
