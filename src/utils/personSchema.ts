@@ -1,5 +1,5 @@
 // 구조화 데이터(JSON-LD)의 Person — 빌드 프리렌더(build/seo.ts)와 클라이언트(useSeoMeta)가 같은 값을 쓰도록 단일 원본으로 관리
-export const SITE_URL = "https://kimgeonho.vercel.app";
+export const SITE_URL = "https://gh-portfolio.kimgeonho.workers.dev";
 
 export const personSchema = {
     "@type": "Person",

@@ -1,0 +1,21 @@
+{
+  "name": "gh-portfolio",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  // node:crypto(scrypt)와 process.env(vars·secrets)를 api/ 핸들러에서 그대로 쓰기 위함
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // 모든 페이지가 프리렌더돼 있으므로 없는 주소는 soft 404 대신 dist/404.html + 404
+    "not_found_handling": "404-page",
+    // canonical 주소(슬래시 없음)로 리다이렉트 없이 200
+    "html_handling": "drop-trailing-slash",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "SITE_URL": "https://gh-portfolio.kimgeonho.workers.dev",
+    "GITHUB_OWNER": "llvovll89"
+  }
+  // secrets(대시보드 또는 `wrangler secret put`): GITHUB_TOKEN, FIREBASE_SERVICE_ACCOUNT
+}

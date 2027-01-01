@@ -259,7 +259,7 @@ export default defineConfig(({ mode }) => {
         build: {
             // 'hidden': .map 은 만들되 번들에 sourceMappingURL 주석을 남기지 않음 (업로드 후 삭제)
             sourcemap: SENTRY_AUTH_TOKEN ? "hidden" : false,
-            // 해시 산출물은 /static 으로 분리 → vercel.json 에서 immutable 캐시 적용
+            // 해시 산출물은 /static 으로 분리 → public/_headers 에서 immutable 캐시 적용
             assetsDir: "static",
             rolldownOptions: {
                 output: {

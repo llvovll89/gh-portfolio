@@ -8,7 +8,7 @@
 ## 🌐 Live Demo
 
 🔗 **배포 주소**
-👉 [https://kimgeonho.vercel.app/](https://kimgeonho.vercel.app/)
+👉 [https://gh-portfolio.kimgeonho.workers.dev/](https://gh-portfolio.kimgeonho.workers.dev/)
 
 ---
 
@@ -70,14 +70,14 @@
 | Styling | Tailwind CSS v4 |
 | Routing | React Router DOM v7 |
 | Backend | Java, Spring Boot, PostgreSQL, Oracle |
-| BaaS | Firebase v12 (Firestore), firebase-admin (서버 함수) |
-| Serverless | Vercel Functions (`api/`) |
+| BaaS | Firebase v12 (Firestore), Firestore REST (서버 함수) |
+| Serverless | Cloudflare Worker (`worker/` → `api/` 핸들러) |
 | Monitoring | Sentry (에러 수집, 지연 로드), web-vitals → GA4 (LCP·INP·CLS) |
 | GitHub API | REST/GraphQL 프록시 (`api/github`, `api/contributions`) |
 | i18n | i18next, react-i18next |
 | Markdown | react-markdown, remark-gfm, react-syntax-highlighter |
 | Icons | react-icons |
-| Deploy | Vercel |
+| Deploy | Cloudflare Workers (`wrangler.jsonc`) |
 
 ---
 
@@ -116,7 +116,7 @@ src/
 - `npm run optimize:images`: 원본 PNG에서 WebP와 반응형 크기 변형을 만들고 `src/generated/images.json` 갱신
 - `build/seo.ts`: 주요 페이지와 모든 글·프로젝트의 정적 HTML, canonical, JSON-LD, sitemap.xml, robots.txt, RSS, 404.html 생성
 - Pretendard Variable은 npm 패키지의 공식 글자 범위별 서브셋을 Vite로 자체 호스팅합니다. 폰트와 글 본문은 PWA가 전체 사전 다운로드하지 않습니다.
-- Vercel은 생성된 정적 경로를 제공하고, 알 수 없는 경로는 404로 처리합니다. 새 글과 프로젝트는 빌드 시 자동 반영됩니다.
+- Cloudflare는 생성된 정적 경로를 제공하고, 알 수 없는 경로는 404로 처리합니다. 새 글과 프로젝트는 빌드 시 자동 반영됩니다.
 - 공통 오류 화면은 홈·목록·재시도를 제공하고, 대화상자는 포커스 제한과 복원을 지원합니다. UI 문구는 `useUiText()` 또는 i18next 키로 한국어·영어·일본어를 지원합니다. 블로그 본문은 원문 언어를 유지합니다.
 - `npm run smoke`: `vite preview`로 띄운 사이트를 시스템 Chrome/Edge로 열어 모든 라우트(라이트·다크)의 콘솔 에러와 axe(WCAG 2.2 AA) 위반을 점검합니다. CI에서도 실행됩니다.
 - 블로그 글 frontmatter의 `category`(Frontend/Backend/AI/CS/DevOps/Notes)와 `featured: true`로 분류·대표 글을 관리합니다. `Notes`는 기본 목록에서 숨겨지고 카테고리 선택·검색 시에만 노출됩니다.
@@ -126,14 +126,14 @@ src/
 
 | 이름 | 위치 | 용도 |
 | --- | --- | --- |
-| `VITE_FIREBASE_*` (6개) | Vercel, GitHub Secrets | Firestore 조회수·댓글 (없으면 해당 기능만 비활성화) |
-| `VITE_GA_ID` | Vercel | Google Analytics 4 |
-| `VITE_GIT_HUB_APP_ADMIN` | Vercel, GitHub Secrets | GitHub 활동 표시 대상 계정 (서버 프록시가 이 계정만 허용) |
-| `GITHUB_TOKEN` | Vercel (서버 전용) | GitHub API 프록시 인증 |
-| `FIREBASE_SERVICE_ACCOUNT` | Vercel (서버 전용) | 댓글 생성·수정·삭제 API의 Admin SDK 서비스 계정 JSON |
-| `VITE_SENTRY_DSN` | Vercel (선택) | Sentry 에러 수집 DSN (공개 값). 없으면 에러 수집 비활성, 운영·preview 빌드에서만 동작 |
-| `SENTRY_AUTH_TOKEN` | Vercel (선택, Secret) | 빌드 시 소스맵을 Sentry 에 업로드 (`@sentry/vite-plugin`). 업로드 후 배포물에서 `.map` 삭제 |
-| `SITE_URL` | Vercel (선택) | 댓글 API가 실제 글인지 확인할 때 읽는 `sitemap.xml`의 출처 (기본: 운영 도메인) |
+| `VITE_FIREBASE_*` (6개) | Cloudflare 빌드 변수, GitHub Secrets | Firestore 조회수·댓글 (없으면 해당 기능만 비활성화) |
+| `VITE_GA_ID` | Cloudflare 빌드 변수 | Google Analytics 4 |
+| `VITE_GIT_HUB_APP_ADMIN` | Cloudflare 빌드 변수, GitHub Secrets | GitHub 활동 표시 대상 계정 (서버 프록시가 이 계정만 허용) |
+| `GITHUB_TOKEN` | Cloudflare Secret (서버 전용) | GitHub API 프록시 인증 |
+| `FIREBASE_SERVICE_ACCOUNT` | Cloudflare Secret (서버 전용) | 댓글 생성·수정·삭제 API의 Firestore 서비스 계정 JSON |
+| `VITE_SENTRY_DSN` | Cloudflare 빌드 변수 (선택) | Sentry 에러 수집 DSN (공개 값). 없으면 에러 수집 비활성, 운영·preview 빌드에서만 동작 |
+| `SENTRY_AUTH_TOKEN` | Cloudflare 빌드 변수 (선택, Secret) | 빌드 시 소스맵을 Sentry 에 업로드 (`@sentry/vite-plugin`). 업로드 후 배포물에서 `.map` 삭제 |
+| `SITE_URL` | `wrangler.jsonc` vars | 댓글 API가 실제 글인지 확인할 때 읽는 `sitemap.xml`의 출처 (기본: 운영 도메인) |
 
 ## Firestore 규칙
 
@@ -143,6 +143,6 @@ src/
 
 ## 댓글 보안 구조 배포 순서
 
-1. Vercel에 `FIREBASE_SERVICE_ACCOUNT`, `ANTHROPIC_API_KEY`를 등록한 뒤 앱 배포
+1. Cloudflare Secret에 `FIREBASE_SERVICE_ACCOUNT`, `ANTHROPIC_API_KEY`를 등록한 뒤 앱 배포
 2. `firebase deploy --only firestore:rules` — 클라이언트 쓰기를 막는 규칙 배포 (반드시 앱 배포 후)
 3. `node scripts/migrate-comment-secrets.mjs --dry-run`(환경변수 `FIREBASE_SERVICE_ACCOUNT` 필요)으로 대상을 확인한 뒤 플래그 없이 실행 — 공개 문서에 남은 레거시 비밀번호 해시를 비공개 컬렉션으로 이관
