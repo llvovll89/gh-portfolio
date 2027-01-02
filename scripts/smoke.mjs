@@ -19,6 +19,8 @@ const routes = [
     "/blog/" + encodeURIComponent("2026-05-04-WebSocket 완벽 정리"),
     "/resume",
     "/uses",
+    "/now",
+    "/changelog",
     "/contact",
     "/does-not-exist",
 ];

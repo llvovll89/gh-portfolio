@@ -265,6 +265,34 @@ html:is([data-sidebar-dragging], [data-sidebar-instant]) :is(.desktop-sidebar, .
 .uses-item > svg:last-child { color: var(--text-muted); }
 .uses-item:hover strong, .uses-item:hover > svg:last-child { color: var(--accent); }
 .uses-note { margin-top: 40px; font-size: 13px; line-height: 1.8; color: var(--text-muted); }
+.uses-note a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+/* /now: 설명이 긴 행이라 한 열로 */
+.now-list { grid-template-columns: 1fr; }
+.now-page .uses-group > p[aria-busy] { margin-top: 12px; }
+.now-more { display: inline-flex; margin-top: 12px; font-size: 13px; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+/* 변경 기록: 왼쪽 세로줄 + 종류별 색 점 (git 그래프) */
+.changelog-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+.changelog-filters button { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--text-muted); font-size: 13px; cursor: pointer; transition: color 150ms ease, border-color 150ms ease; }
+.changelog-filters button span { font-size: 12px; font-variant-numeric: tabular-nums; }
+.changelog-filters button:hover { color: var(--text-primary); border-color: var(--text-muted); }
+.changelog-filters button[aria-pressed="true"] { color: var(--text-primary); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.changelog-status { font-size: 14px; color: var(--text-muted); }
+.changelog-status a { color: var(--accent); text-decoration: underline; }
+.changelog-month + .changelog-month { margin-top: 40px; }
+.changelog-month > h2 { margin-bottom: 8px; font-size: var(--fs-section); font-weight: 600; }
+.changelog-list { margin-left: 5px; border-left: 1px solid var(--line); }
+.changelog-list li { position: relative; --dot: var(--text-muted); }
+.changelog-list li[data-type="feat"] { --dot: var(--accent); }
+.changelog-list li[data-type="fix"] { --dot: var(--error); }
+.changelog-list li[data-type="perf"] { --dot: var(--success); }
+.changelog-list li[data-type="content"] { --dot: var(--text-primary); }
+.changelog-list li::before { content: ""; position: absolute; left: -5px; top: 20px; width: 9px; height: 9px; border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 3px var(--surface); }
+.changelog-list a { display: grid; grid-template-columns: 52px 76px minmax(0, 1fr) auto; align-items: baseline; gap: 12px; padding: 12px 8px 12px 24px; border-bottom: 1px solid var(--line); }
+.changelog-list time, .changelog-number { font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.changelog-type { font-size: 12px; color: var(--text-muted); }
+.changelog-subject { min-width: 0; font-size: 15px; transition: color 150ms ease; }
+.changelog-scope { margin-left: 8px; font-size: 12px; color: var(--text-muted); }
+.changelog-list a:hover .changelog-subject { color: var(--accent); }
 /* 모바일에서는 헤더 안에 놓이는 테마 버튼 */
 .theme-picker-inline { position: relative; height: 100%; }
 .theme-picker-inline .theme-trigger { width: 44px; height: 100%; border: 0; border-left: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--text-muted); }
@@ -316,6 +344,9 @@ html:is([data-sidebar-dragging], [data-sidebar-instant]) :is(.desktop-sidebar, .
     .project-archive-row svg { grid-column: 2; grid-row: 1 / span 2; }
     .project-pager { grid-template-columns: 1fr; }
     .uses-list { grid-template-columns: 1fr; }
+    .changelog-list a { grid-template-columns: auto auto minmax(0, 1fr); gap: 4px 10px; padding-left: 20px; }
+    .changelog-subject { grid-column: 1 / -1; grid-row: 2; }
+    .changelog-number { justify-self: end; }
     .profile-links a { min-height: 44px; }
     .profile-work-link { min-height: 44px; }
     .skill-groups, .profile-education { grid-template-columns: 1fr; gap: 24px; }

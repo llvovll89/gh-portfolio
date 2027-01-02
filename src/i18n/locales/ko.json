@@ -271,6 +271,36 @@
             "title": "사용 도구",
             "description": "제가 일상적으로 사용하는 개발 도구, 기술 스택, 협업 도구들을 소개합니다."
         },
+        "now": {
+            "title": "지금",
+            "description": "요즘 하고 있는 일을 한곳에 모았습니다. 새 프로젝트나 글, 사이트 변경이 생기면 이 페이지도 따라 바뀝니다.",
+            "work": "하는 일",
+            "building": "최근 만든 것",
+            "writing": "최근 쓴 글",
+            "site": "최근 사이트 변경",
+            "allChanges": "전체 변경 기록 보기",
+            "inspiredBy": "지금 하는 일을 보여 주는 /now 페이지는 다음에서 착안했습니다:",
+            "paletteLabel": "페이지 이동: Now",
+            "paletteDescription": "요즘 하고 있는 일을 모은 페이지로 이동합니다"
+        },
+        "changelog": {
+            "title": "변경 기록",
+            "description": "이 사이트가 어떻게 바뀌어 왔는지 merge된 PR 기준으로 보여 줍니다.",
+            "viewOnGithub": "GitHub에서 보기",
+            "filterLabel": "변경 종류로 거르기",
+            "loading": "변경 기록을 불러오는 중입니다.",
+            "error": "GitHub에서 변경 기록을 불러오지 못했습니다.",
+            "types": {
+                "all": "전체",
+                "feat": "기능",
+                "fix": "수정",
+                "perf": "성능",
+                "content": "콘텐츠",
+                "other": "기타"
+            },
+            "paletteLabel": "페이지 이동: Changelog",
+            "paletteDescription": "사이트 변경 기록 페이지로 이동합니다"
+        },
         "home": {
             "badge": "Web Developer",
             "headlineLine1": "사용 흐름과",
@@ -300,7 +330,9 @@
         "contact": "연락처",
         "notFound": "페이지 없음",
         "home": "홈",
-        "projectDetail": "프로젝트 상세"
+        "projectDetail": "프로젝트 상세",
+        "now": "지금",
+        "changelog": "변경 기록"
     },
     "common": {
         "add": "추가",
@@ -490,8 +522,8 @@
     },
     "feedback": {
         "loading": "페이지를 불러오고 있습니다.",
-    "loadingLate": "페이지를 아직 불러오지 못했습니다. 인터넷 연결을 확인한 후 새로고침해 주세요.",
-    "refresh": "새로고침",
+        "loadingLate": "페이지를 아직 불러오지 못했습니다. 인터넷 연결을 확인한 후 새로고침해 주세요.",
+        "refresh": "새로고침",
         "imageUnavailable": "이미지를 불러올 수 없습니다.",
         "overlayLoadError": "화면 구성 요소를 불러오지 못했습니다. 인터넷 연결을 확인한 후 다시 시도해 주세요.",
         "languageLoadError": "언어 파일을 불러오지 못했습니다. 인터넷 연결을 확인한 후 다시 시도해 주세요.",
