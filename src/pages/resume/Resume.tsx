@@ -47,7 +47,16 @@ export const Resume = () => {
             // 프로필과 같은 careerData를 사용해 두 페이지의 경력 표기가 어긋나지 않게 함
             items: careers.map(career => ({
                 label: career.period,
-                value: `${t(`pages.profile.personalHistory.${career.company}`)}, ${career.position}`,
+                value: (
+                    <>
+                        {t(`pages.profile.personalHistory.${career.company}`)}, {career.position}
+                        {career.highlights.length > 0 && (
+                            <ul className="career-highlights">
+                                {career.highlights.map(key => <li key={key}>{t(`pages.profile.personalHistory.highlights.${key}`)}</li>)}
+                            </ul>
+                        )}
+                    </>
+                ),
             })),
         },
         {

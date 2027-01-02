@@ -9,7 +9,11 @@ export const PersonalHistory = () => {
             {careers.map(career => <li key={career.company}>
                 <p className="career-period">{career.period}{career.active && <span>{t("pages.profile.personalHistory.currentlyEmployed")}</span>}</p>
                 <div><h3>{t(`pages.profile.personalHistory.${career.company}`)}</h3><p>{career.position}</p>
-                    {!career.active && <p className="career-description">{t("pages.profile.personalHistory.description")}</p>}
+                    {career.highlights.length > 0 ? (
+                        <ul className="career-highlights">
+                            {career.highlights.map(key => <li key={key}>{t(`pages.profile.personalHistory.highlights.${key}`)}</li>)}
+                        </ul>
+                    ) : <p className="career-description">{t("pages.profile.personalHistory.description")}</p>}
                 </div>
             </li>)}
         </ol>

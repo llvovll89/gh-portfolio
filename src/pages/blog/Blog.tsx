@@ -124,7 +124,7 @@ export const Blog = () => {
             <Contents>
                 <div data-blog-theme={blogTheme} style={{ colorScheme: blogTheme }} className="blog-page flex flex-col min-h-0 flex-1 sm:py-4 py-1 md:px-0 px-2">
                     <div className="flex-none mb-6">
-                        <PageHeader title={t("pages.blog.posts")} />
+                        <PageHeader title={t("pages.blog.posts")} description={t("pages.blog.intro")} />
 
                         <BlogFilterBar
                             searchQuery={searchQuery}

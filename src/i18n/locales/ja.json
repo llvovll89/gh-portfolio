@@ -93,7 +93,11 @@
                 "title": "職歴",
                 "company": "IGIS",
                 "description": "Webアプリケーション開発・保守",
-                "currentlyEmployed": "在職中"
+                "currentlyEmployed": "在職中",
+                "highlights": {
+                    "dfosStation": "DFOS-STATION のバックオフィスを構築",
+                    "dronicop": "드로니캅 のWeb管理者サービスを開発"
+                }
             },
             "photoAlt": "キム・ゴンホのプロフィール写真",
             "skillEvidence": {
@@ -200,6 +204,7 @@
         "blog": {
             "title": "Blog",
             "posts": "ブログ",
+            "intro": "React、TypeScript、バックエンド、開発ツール、実務で使う概念を記録しています。",
             "postCount_one": "{{count}}件",
             "postCount_other": "{{count}}件",
             "noPosts": "まだ記事がありません。",

@@ -155,6 +155,10 @@ body, #root { background: var(--surface); color: var(--text-primary); }
 .profile-careers h3, .skill-group h3 { font-size: 17px; font-weight: 600; }
 .profile-careers li > div > p { margin-top: 4px; font-size: 14px; color: var(--text-muted); }
 .profile-careers .career-description { margin-top: 10px; }
+.career-highlights { margin-top: 10px; padding-left: 18px; list-style: disc; font-size: 14px; line-height: 1.7; color: var(--text-primary); }
+/* .profile-careers li 의 grid 가 안쪽 목록까지 적용되지 않게 되돌림 */
+.career-highlights li { display: list-item; }
+.career-highlights li::marker { color: var(--text-muted); }
 .skill-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
 .skill-group { padding-left: 18px; border-left: 2px solid var(--line); }
 .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }

@@ -93,7 +93,11 @@
                 "title": "경력사항",
                 "company": "아이지아이에스",
                 "description": "웹 애플리케이션 개발 및 유지보수",
-                "currentlyEmployed": "재직중"
+                "currentlyEmployed": "재직중",
+                "highlights": {
+                    "dfosStation": "DFOS-STATION 백오피스 구축",
+                    "dronicop": "드로니캅 웹 관리자 서비스 개발"
+                }
             },
             "photoAlt": "김건호 프로필 사진",
             "skillEvidence": {
@@ -200,6 +204,7 @@
         "blog": {
             "title": "Blog",
             "posts": "블로그",
+            "intro": "React, TypeScript, 백엔드, 개발 도구와 실무 개념을 기록합니다.",
             "postCount_one": "{{count}}개 글",
             "postCount_other": "{{count}}개 글",
             "noPosts": "아직 글이 없습니다.",
