@@ -3,7 +3,8 @@ import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { postOgImagePath } from "../utils/postMetadata";
 import { safeDecode } from "../utils/safeDecode";
-import { SITE_URL, personSchema } from "../utils/personSchema";
+import { personSchema } from "../utils/personSchema";
+import { SITE_URL } from "../constants/site";
 import { useUiText } from "./useUiText";
 
 const DEFAULT_IMAGE = SITE_URL + "/og/default.png";

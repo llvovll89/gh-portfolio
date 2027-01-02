@@ -1,7 +1,7 @@
-export const FALLBACK_SITE = 'https://gh-portfolio.kimgeonho.workers.dev'
+import { SITE_URL } from '../../src/constants/site.js'
 
-// Host 헤더는 위조될 수 있으므로 사이트 출처는 환경변수로만 결정
-export const siteOrigin = (env: Record<string, string | undefined> = process.env) => env.SITE_URL ?? FALLBACK_SITE
+// Host 헤더는 위조될 수 있으므로 사이트 출처는 코드의 SITE_URL 로 결정 (환경변수는 덮어쓸 때만)
+export const siteOrigin = (env: Record<string, string | undefined> = process.env) => env.SITE_URL ?? SITE_URL
 
 type Fetcher = (url: string, init?: RequestInit) => Promise<Response>
 

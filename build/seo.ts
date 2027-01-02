@@ -12,7 +12,10 @@ import images from "../src/generated/images.json";
 import { careers } from "../src/pages/profile/careerData";
 import { parseMarkdownPost, parseHtmlPost, plainSummary, postOgImagePath, type BlogPost } from "../src/utils/postMetadata";
 import { slugifyHeading } from "../src/utils/parseToc";
-import { SITE_URL, personSchema } from "../src/utils/personSchema";
+import { personSchema } from "../src/utils/personSchema";
+import { getSeries } from "../src/utils/series";
+import { getRelatedPosts } from "../src/utils/relatedPosts";
+import { SITE_URL, SITE_HOST } from "../src/constants/site";
 
 export { SITE_URL };
 export const escapeHtml = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -82,7 +85,7 @@ async function renderOgImage(post: BlogPost, file: string) {
         footer = meta ? await text('<span foreground="#a4aab3">' + pangoText(meta) + '</span>', "Medium", 28, 720) : undefined;
         if (!footer || footer.height <= 48) break;
     }
-    const site = await text('<span foreground="#75b8e8">gh-portfolio.kimgeonho.workers.dev</span>', "Medium", 28, 400);
+    const site = await text('<span foreground="#75b8e8">' + SITE_HOST + '</span>', "Medium", 28, 400);
     const label = await text('<span foreground="#75b8e8">GH · Tech Blog</span>', "Bold", 26, 400);
     const background = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#181b20"/><stop offset="1" stop-color="#0c0b10"/></linearGradient></defs><rect width="1200" height="630" fill="url(#g)"/><rect x="0" y="0" width="12" height="630" fill="#75b8e8"/><rect x="80" y="500" width="1040" height="1" fill="#ffffff" fill-opacity=".15"/></svg>');
     await sharp(background).composite([
@@ -104,7 +107,7 @@ async function renderDefaultOgImage(file: string) {
     const name = await text('<span foreground="#f3f6fa">김건호</span><span foreground="#a4aab3">  Geonho Kim</span>', "Bold", 84, 1040);
     const role = await text('<span foreground="#dfe4ea">Full-stack Web Developer</span>', "Medium", 40, 1040);
     const stack = await text('<span foreground="#a4aab3">React · TypeScript · Spring Boot · PostgreSQL</span>', "Medium", 30, 1040);
-    const site = await text('<span foreground="#75b8e8">gh-portfolio.kimgeonho.workers.dev</span>', "Medium", 28, 400);
+    const site = await text('<span foreground="#75b8e8">' + SITE_HOST + '</span>', "Medium", 28, 400);
     const background = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#181b20"/><stop offset="1" stop-color="#0c0b10"/></linearGradient></defs><rect width="1200" height="630" fill="url(#g)"/><rect x="0" y="0" width="12" height="630" fill="#75b8e8"/><rect x="80" y="500" width="1040" height="1" fill="#ffffff" fill-opacity=".15"/></svg>');
     await sharp(background).composite([
         { input: label.data, left: 80, top: 72 },
@@ -161,10 +164,20 @@ function featuredImagePreload() {
     return '<link rel="preload" as="image" fetchpriority="low" imagesrcset="' + escapeHtml(asset.srcSet) + '" imagesizes="' + escapeHtml(sizes) + '">';
 }
 
+/** 글 상세 화면과 같은 시리즈·관련 글 링크 — 크롤러가 글에서 글로 이어 갈 수 있게 정적 HTML 에도 넣음. <nav> 는 본문 검색 색인(pagefind --exclude-selectors nav)에서 빠짐 */
+function postNavigation(post: BlogPost, posts: BlogPost[]) {
+    const list = (label: string, items: BlogPost[]) => items.length
+        ? '<nav aria-label="' + label + '"><h2>' + label + '</h2><ul>' + items.map(item => '<li><a href="/blog/' + encodeURIComponent(item.slug) + '">' + escapeHtml(item.title) + '</a></li>').join("") + '</ul></nav>'
+        : "";
+    const inSeries = (getSeries(post, posts)?.posts ?? []).filter(item => item.slug !== post.slug);
+    return list("시리즈", inSeries) + list("관련 글", getRelatedPosts(post, posts.filter(item => !inSeries.includes(item))));
+}
+
 export function seoPages(): Plugin {
     return {
         name: "static-search-pages",
         apply: "build",
+        transformIndexHtml: html => html.replaceAll("__SITE_URL__", SITE_URL),
         async writeBundle(_options, bundle) {
             const outDir = path.resolve("dist");
             const template = fs.readFileSync(path.join(outDir, "index.html"), "utf8");
@@ -202,7 +215,7 @@ export function seoPages(): Plugin {
             for (const post of posts) {
                 const pathname = "/blog/" + encodeURIComponent(post.slug);
                 const body = post.type === "html" ? '<p>' + escapeHtml(plainSummary(post.body, 1000000)) + '</p>' : renderToStaticMarkup(createElement(ReactMarkdown, { remarkPlugins: [remarkGfm], components: headingIdComponents(), children: post.body }));
-                pages.push({ pathname, title: post.title + " | 김건호", description: post.summary ?? post.title, article: post, lastmod: postModified(post), content: '<article><h1>' + escapeHtml(post.title) + '</h1><time datetime="' + escapeHtml(post.date) + '">' + escapeHtml(post.date) + '</time>' + body + '</article>', schema: { "@type": "BlogPosting", headline: post.title, description: post.summary, datePublished: post.date || undefined, dateModified: postModified(post), author, publisher: author, inLanguage: "ko", image: absolute(postOgImagePath(post.slug)), mainEntityOfPage: absolute(pathname), url: absolute(pathname) } });
+                pages.push({ pathname, title: post.title + " | 김건호", description: post.summary ?? post.title, article: post, lastmod: postModified(post), content: '<article><h1>' + escapeHtml(post.title) + '</h1><time datetime="' + escapeHtml(post.date) + '">' + escapeHtml(post.date) + '</time>' + body + '</article>' + postNavigation(post, posts), schema: { "@type": "BlogPosting", headline: post.title, description: post.summary, datePublished: post.date || undefined, dateModified: postModified(post), author, publisher: author, inLanguage: "ko", image: absolute(postOgImagePath(post.slug)), mainEntityOfPage: absolute(pathname), url: absolute(pathname) } });
             }
             const nav = '<nav aria-label="주요 메뉴">' + pages.filter(page => page.pathname.split("/").length <= 2).map(page => '<a href="' + page.pathname + '">' + escapeHtml(page.title.split(" |")[0]) + '</a>').join(' · ') + '</nav>';
             const preview = process.env.VERCEL_ENV === "preview";
@@ -245,7 +258,7 @@ export function seoPages(): Plugin {
             const sitemap = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + pages.map(page => '<url><loc>' + escapeHtml(absolute(page.pathname)) + '</loc>' + (page.lastmod ? '<lastmod>' + escapeHtml(page.lastmod) + '</lastmod>' : '') + '</url>').join('') + '</urlset>';
             fs.writeFileSync(path.join(outDir, "sitemap.xml"), sitemap);
             fs.writeFileSync(path.join(outDir, "robots.txt"), preview ? 'User-agent: *\nDisallow: /\n' : 'User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ' + SITE_URL + '/sitemap.xml\n');
-            const rss = '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>김건호 기술 블로그</title><link>' + SITE_URL + '/blog</link><description>김건호의 개발 기록</description><language>ko</language>' + posts.map(post => '<item><title>' + escapeHtml(post.title) + '</title><link>' + escapeHtml(absolute('/blog/' + encodeURIComponent(post.slug))) + '</link><guid>' + escapeHtml(absolute('/blog/' + encodeURIComponent(post.slug))) + '</guid><description>' + escapeHtml(post.summary ?? post.title) + '</description>' + (post.date ? '<pubDate>' + new Date(post.date).toUTCString() + '</pubDate>' : '') + '</item>').join('') + '</channel></rss>';
+            const rss = '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>김건호 기술 블로그</title><link>' + SITE_URL + '/blog</link><description>김건호의 개발 기록</description><language>ko</language><atom:link href="' + SITE_URL + '/rss.xml" rel="self" type="application/rss+xml"/>' + posts.map(post => '<item><title>' + escapeHtml(post.title) + '</title><link>' + escapeHtml(absolute('/blog/' + encodeURIComponent(post.slug))) + '</link><guid>' + escapeHtml(absolute('/blog/' + encodeURIComponent(post.slug))) + '</guid><description>' + escapeHtml(post.summary ?? post.title) + '</description>' + (post.category ? '<category>' + escapeHtml(post.category) + '</category>' : '') + (post.date ? '<pubDate>' + new Date(post.date).toUTCString() + '</pubDate>' : '') + '</item>').join('') + '</channel></rss>';
             fs.writeFileSync(path.join(outDir, "rss.xml"), rss);
             // llmstxt.org 형식: H1 → 요약 blockquote → H2 섹션별 링크 목록
             const link = (title: string, pathname: string, description?: string) => '- [' + title.replace(/[[\]]/g, "") + '](' + absolute(pathname) + ')' + (description ? ': ' + description.replace(/\s+/g, " ").trim() : '');

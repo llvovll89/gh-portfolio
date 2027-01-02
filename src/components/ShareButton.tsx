@@ -1,14 +1,13 @@
 import { useUiText } from "../hooks/useUiText";
 import { useState, useRef, useEffect, type KeyboardEvent } from "react";
 import { LuShare2, LuLink, LuCheck, LuTwitter } from "react-icons/lu";
+import { SITE_URL } from "../constants/site";
 
 interface ShareButtonProps {
     title: string;
     summary?: string;
     url?: string;
 }
-
-const BASE_URL = "https://gh-portfolio.kimgeonho.workers.dev";
 
 export const ShareButton = ({ title, summary, url }: ShareButtonProps) => {
     const uiText = useUiText();
@@ -19,7 +18,7 @@ export const ShareButton = ({ title, summary, url }: ShareButtonProps) => {
     const menuRef = useRef<HTMLDivElement>(null);
 
     // URL 생성자로 공백·한글 slug를 percent-encoding (이미 인코딩된 pathname은 그대로 유지)
-    const fullUrl = new URL(url ?? window.location.pathname, BASE_URL).href;
+    const fullUrl = new URL(url ?? window.location.pathname, SITE_URL).href;
     const text = summary ? `${title}\n${summary}` : title;
 
     // 외부 클릭 시 닫기

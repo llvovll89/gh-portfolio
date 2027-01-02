@@ -60,6 +60,17 @@ test("all published articles retain metadata and searchable content without ship
     assert.ok(slugs.size > 60);
 });
 
+test("the same tag is always written the same way so the blog filter does not split it", () => {
+    const spellings = new Map();
+    for (const file of readdirSync("src/content/posts").filter(file => file.endsWith(".md"))) {
+        for (const tag of parseMarkdownPost(file, readFileSync("src/content/posts/" + file, "utf8")).tags ?? []) {
+            const key = tag.toLowerCase().replace(/[\s\-_.]/g, "");
+            assert.equal(tag, spellings.get(key) ?? tag, file);
+            spellings.set(key, tag);
+        }
+    }
+});
+
 test("missing summaries become short plain text, including HTML documents with metadata in either order", () => {
     const md = parseMarkdownPost("2026-01-01-example.md", "---\ntitle: Example\ndate: 2026-01-01\n---\n# Heading\n**Useful** [link](https://example.com) " + "content ".repeat(100));
     assert.ok(md.summary.length <= 160);
