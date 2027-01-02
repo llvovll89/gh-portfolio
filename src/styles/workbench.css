@@ -101,7 +101,7 @@ body, #root { background: var(--surface); color: var(--text-primary); }
 .project-preview-mobile img { width: 100%; height: 100%; object-fit: contain; }
 .project-card { border-radius: 10px; background: var(--surface-panel); border-color: var(--line); color: var(--text-primary); }
 .project-card:not(.project-card-featured) { grid-template-rows: auto 1fr; }
-.project-card-featured > div:first-child { min-height: 340px; }
+.project-card-featured > div:first-child { min-height: 300px; }
 .project-dialog-backdrop { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 24px; background: #0c1018cc; opacity: 0; transition: opacity 150ms ease; }
 .project-dialog-backdrop.is-visible { opacity: 1; }
 .project-dialog { width: 100%; max-width: 900px; max-height: calc(100dvh - 48px); overflow-y: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text-primary); font-size: 14px; line-height: 1.75; }
@@ -184,7 +184,7 @@ body, #root { background: var(--surface); color: var(--text-primary); }
 .blog-page [role="radio"][aria-checked="true"] { background: var(--accent); color: var(--on-accent); }
 .blog-page input[type="checkbox"] { accent-color: var(--accent); }
 .contact-layout { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 48px; padding-bottom: 32px; }
-.contact-channels, .contact-form { min-width: 0; padding: 24px 0; border-top: 1px solid var(--line); }
+.contact-channels, .contact-form { min-width: 0; }
 .contact-layout h2 { font-size: 21px; font-weight: 600; }
 .contact-layout header > p { color: var(--text-muted); font-size: 14px; margin-top: 8px; line-height: 1.8; }
 .contact-email { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; margin-top: 24px; }
@@ -281,7 +281,7 @@ html:is([data-sidebar-dragging], [data-sidebar-instant]) :is(.desktop-sidebar, .
 .uses-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; margin-top: 16px; border-top: 1px solid var(--line); }
 .uses-item { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 14px; min-height: 60px; padding: 10px 4px; border-bottom: 1px solid var(--line); }
 .uses-item > svg:first-child { width: 22px; height: 22px; justify-self: center; color: var(--text-primary); }
-.uses-item strong { display: block; font-size: 15px; font-weight: 600; }
+.uses-item strong { display: block; font-size: 15px; font-weight: 600; color: var(--text-primary); }
 .uses-item span { display: block; font-size: 13px; color: var(--text-muted); }
 .uses-item > svg:last-child { color: var(--text-muted); }
 .uses-item:hover strong, .uses-item:hover > svg:last-child { color: var(--accent); }
@@ -330,7 +330,10 @@ html:is([data-sidebar-dragging], [data-sidebar-instant]) :is(.desktop-sidebar, .
     .home-split > .home-section + .home-section { margin-top: 48px; }
 }
 @media (min-width: 1280px) { .project-archive-grid .project-card-body { padding: 18px; } }
-@media (max-width: 1023px) { .contact-layout { grid-template-columns: 1fr; gap: 12px; } }
+@media (max-width: 1023px) {
+    .contact-layout { grid-template-columns: 1fr; gap: 36px; }
+    .contact-form { padding-top: 32px; border-top: 1px solid var(--line); }
+}
 @media (max-width: 767px) {
     #main-content { padding-top: 20px; }
     .portfolio-home, .profile-page { padding: 10px 14px 32px; }
@@ -358,7 +361,7 @@ html:is([data-sidebar-dragging], [data-sidebar-instant]) :is(.desktop-sidebar, .
     .page-header-actions, .page-header-actions > * { width: 100%; }
     /* 카드 이미지가 aspect-ratio + min-height 조합으로 열 너비를 밀어내던 문제 방지 */
     .project-card { grid-template-columns: minmax(0, 1fr); }
-    .project-card-featured > div:first-child { min-height: 0; aspect-ratio: 4 / 3; }
+    .project-card-featured > div:first-child { min-height: 0; aspect-ratio: 16 / 9; }
     .project-featured-grid { grid-template-columns: 1fr; gap: 16px; }
     .project-archive-row { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; }
     .project-archive-row span { grid-column: 1; grid-row: 2; }

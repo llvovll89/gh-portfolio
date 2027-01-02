@@ -12,6 +12,10 @@ type FirestoreDoc = { name: string; fields?: { count?: CountField } };
 type FirestoreListResponse = { documents?: FirestoreDoc[]; nextPageToken?: string };
 type BatchGetItem = { found?: FirestoreDoc; missing?: string };
 
+/** 마지막으로 받은 조회수 — 목록에 다시 들어왔을 때 첫 렌더부터 써서, 늦게 채워진 조회수가 복원한 스크롤 위치를 밀지 않게 함 */
+let latest: Map<string, number> | null = null;
+export const peekListViewCounts = () => latest;
+
 let cache: { promise: Promise<Map<string, number>>; fetchedAt: number } | null = null;
 
 const databasePath = () => `projects/${encodeURIComponent(PROJECT_ID ?? "")}/databases/(default)/documents`;
@@ -81,7 +85,7 @@ export function getListViewCounts(): Promise<Map<string, number>> {
         const promise = fetchAllCounts();
         cache = { promise, fetchedAt: Date.now() };
         // 실패한 요청은 캐시하지 않음 (그사이 교체된 새 요청의 캐시는 유지)
-        promise.catch(() => { if (cache?.promise === promise) cache = null; });
+        promise.then(counts => { latest = counts; }, () => { if (cache?.promise === promise) cache = null; });
     }
     return cache.promise;
 }

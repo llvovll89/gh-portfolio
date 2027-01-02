@@ -55,7 +55,7 @@ export const ProjectDetail = () => {
         <Header />
         <Aside />
         <Contents>
-            <article className="project-detail-page mx-auto w-full max-w-4xl pb-10">
+            <article className="project-detail-page mx-auto w-full max-w-4xl px-2 pb-10 md:px-0">
                 <Link to="/projects" className="workbench-button mb-6"><LuArrowLeft aria-hidden="true" />{t("pages.projects.backToProjects")}</Link>
                 {project ? <>
                     <header className="mb-6 flex flex-wrap items-start justify-between gap-4">

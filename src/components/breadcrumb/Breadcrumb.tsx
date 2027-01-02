@@ -19,7 +19,7 @@ export const Breadcrumb = () => {
 
     if (!matchedRoute) return null;
 
-    const {Icon, colorClass} = getFileIcon(matchedRoute.path);
+    const {Icon, colorClass, extension} = getFileIcon(matchedRoute.path);
 
     // 모바일: 현재 페이지 이름만 간소화 표시
     if (isMobileSize) {
@@ -51,7 +51,7 @@ export const Breadcrumb = () => {
             <span>pages</span>
             <span className="text-muted">›</span>
             <Icon aria-hidden="true" className={`w-3 h-3 shrink-0 ${colorClass}`} />
-            <span className="text-muted">{fileName}.tsx</span>
+            <span className="text-muted">{fileName}{extension}</span>
         </div>
     );
 };

@@ -31,10 +31,10 @@ const ProjectCard = ({ project, featured = false }: { project: Project; featured
                 </div>
                 <LuArrowUpRight className="h-5 w-5 shrink-0 text-muted transition-colors group-hover:text-primary" aria-hidden="true" />
             </div>
-            <p className="mt-3 min-h-18 line-clamp-3 text-sm leading-6 text-muted">{project.description}</p>
+            <p className={`mt-3 line-clamp-3 text-sm leading-6 text-muted ${featured ? "" : "md:min-h-12"}`}>{project.description}</p>
             {/* 큰 카드는 남는 공간에 결과 문장을 보여 줌 */}
             {featured && project.outcome && <p className="mt-2 text-[15px] leading-7 text-foreground">{project.outcome}</p>}
-            <div className="mt-3 min-h-11">{project.role && <p className="line-clamp-2 border-l-2 border-primary/55 pl-3 text-[13px] leading-5 text-foreground"><span className="text-muted">{t("pages.projects.role")} </span>{project.role}</p>}</div>
+            <div className="mt-3">{project.role && <p className="line-clamp-2 border-l-2 border-primary/55 pl-3 text-[13px] leading-5 text-foreground"><span className="text-muted">{t("pages.projects.role")} </span>{project.role}</p>}</div>
             <div className="mt-auto flex flex-wrap gap-1.5 pt-3">
                 {project.skills.slice(0, featured ? 5 : 4).map((skill) => (
                     <span key={skill} className="rounded-md border border-foreground/9 bg-foreground/4 px-2 py-1 text-xs font-medium text-muted">{skill}</span>

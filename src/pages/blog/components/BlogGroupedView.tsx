@@ -45,7 +45,7 @@ export const BlogGroupedView = ({ posts }: BlogGroupedViewProps) => {
 
                     <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                         {groupPosts.map((post) => (
-                            <BlogCard key={post.slug} p={post} />
+                            <BlogCard key={post.slug} p={post} stacked />
                         ))}
                     </ul>
                 </section>

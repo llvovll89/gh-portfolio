@@ -47,6 +47,13 @@ test("TOC ignores headings inside fenced code blocks and numbers duplicates like
     assert.equal(slugifyHeading("  React 19 — 새 훅!  "), "react-19-새-훅");
 });
 
+test("TOC shows headings without inline markdown marks", () => {
+    const [code] = parseToc("## 의존성 (`build.gradle`)");
+    const [link] = parseToc("### [공식 **문서**](https://example.com/a)");
+    assert.deepEqual([code.text, link.text], ["의존성 (build.gradle)", "공식 문서"]);
+    assert.equal(code.id, "의존성-buildgradle");
+});
+
 test("every post's TOC ids are unique", () => {
     for (const file of require("node:fs").readdirSync("src/content/posts")) {
         const raw = readFileSync("src/content/posts/" + file, "utf8").replace(/\r\n/g, "\n");

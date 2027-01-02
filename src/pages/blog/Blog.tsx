@@ -123,8 +123,8 @@ export const Blog = () => {
             <Header />
             <Aside />
             <Contents>
-                <div data-blog-theme={blogTheme} style={{ colorScheme: blogTheme }} className="blog-page flex flex-col min-h-0 flex-1 sm:py-4 py-1 md:px-0 px-2">
-                    <div className="flex-none mb-6">
+                <div data-blog-theme={blogTheme} style={{ colorScheme: blogTheme }} className="blog-page mx-auto w-full max-w-7xl px-2 pb-8 md:px-6">
+                    <div className="mb-6">
                         <PageHeader title={t("pages.blog.posts")} description={t("pages.blog.intro")} />
 
                         <BlogFilterBar
@@ -148,7 +148,7 @@ export const Blog = () => {
                         />
                     </div>
 
-                    <div className="flex-1 overflow-y-auto pr-2 scrolls" aria-busy={fullText.loading}>
+                    <div aria-busy={fullText.loading}>
                         {fullText.loading && <p className="mb-3 text-sm text-muted" role="status">{t("pages.blog.searching")}</p>}
                         {fullText.error && <p className="mb-3 text-sm text-muted" role="alert">{t("pages.blog.searchError")} <button type="button" className="underline" onClick={fullText.retry}>{t("pages.blog.retry")}</button></p>}
                         {allPosts.length === 0 ? (
@@ -190,19 +190,20 @@ export const Blog = () => {
                             {featuredPosts.length > 0 && (
                                 <section aria-labelledby="blog-featured-title" className="mb-6">
                                     <h2 id="blog-featured-title" className="mb-3 text-xl font-semibold text-foreground">{t("pages.blog.featured")}</h2>
-                                    <ul className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-                                        {featuredPosts.map((p, i) => <BlogCard key={p.slug} p={p} searchQuery="" index={i} />)}
+                                    <ul className="grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-3">
+                                        {featuredPosts.map((p, i) => <BlogCard key={p.slug} p={p} searchQuery="" index={i} stacked />)}
                                     </ul>
                                 </section>
                             )}
                             {isDefaultView && viewMode !== "grouped" && <PopularPosts posts={allPosts} />}
+                            {featuredPosts.length > 0 && <h2 className="mb-1 text-xl font-semibold text-foreground">{t("pages.blog.allPosts")}</h2>}
                             {viewMode === "list" ? (
                             <ul className="flex flex-col gap-3 pb-4">
                                 {sortedPosts.map((p, i) => <BlogCard key={p.slug} p={p} searchQuery={debouncedQuery} index={i} />)}
                             </ul>
                         ) : viewMode === "grid" ? (
                             <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pb-4">
-                                {sortedPosts.map((p, i) => <BlogCard key={p.slug} p={p} searchQuery={debouncedQuery} index={i} />)}
+                                {sortedPosts.map((p, i) => <BlogCard key={p.slug} p={p} searchQuery={debouncedQuery} index={i} stacked />)}
                             </ul>
                         ) : (
                             <div className="pb-4">

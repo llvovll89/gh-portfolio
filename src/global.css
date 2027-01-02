@@ -71,6 +71,9 @@
     html {
         font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP", sans-serif;
     }
+
+    /* 한국어는 단어 중간("구현하/기")이 아니라 띄어쓰기에서 줄바꿈. 긴 영문·URL 은 넘칠 때만 끊음 */
+    html:lang(ko), [lang="ko"] { word-break: keep-all; overflow-wrap: break-word; }
 }
 
 html,

@@ -197,7 +197,8 @@ export const Detail = () => {
     }, [prevPost, nextPost, navigate]);
 
     // Contents 와 같은 위치·크기(헤더 아래, 사이드바 오른쪽)의 자체 스크롤 컨테이너 — 로딩 화면과 본문이 공유
-    const detailSectionClass = `absolute right-0 overflow-y-auto scrolls flex flex-col p-4 sm:p-6 md:py-10 md:px-15 bg-base-navy
+    // 1400px(87.5rem — md 와 단위가 같아야 뒤에 정렬됨) 부터 오른쪽에 고정되는 미니맵(80px) 자리를 비워 목차·공유 버튼이 그 밑에 깔리지 않게 함
+    const detailSectionClass = `absolute right-0 overflow-y-auto scrolls flex flex-col p-4 sm:p-6 md:py-10 md:px-15 min-[87.5rem]:pr-27 bg-base-navy
                     ${isMobileSize ? "top-[69px] h-[calc(var(--app-height)-69px)] pb-[calc(var(--mobile-nav-height)+2.5rem)]" : "top-[68px] h-[calc(var(--app-height)-92px)]"}`;
     const detailSectionStyle = {width: `calc(100% - ${isMobileSize ? 0 : layoutState.resizeSidebarWidth}px)`};
 
@@ -514,7 +515,7 @@ export const Detail = () => {
                         <button
                             onClick={goBack}
                             style={floatingStyle("left")}
-                            className="fixed z-40 flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-panel text-foreground shadow-lg hover:bg-panel transition-all duration-300 ease-in-out opacity-90 hover:opacity-100"
+                            className="fixed z-40 flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-line bg-panel text-foreground shadow-lg hover:bg-panel transition-all duration-300 ease-in-out opacity-90 hover:opacity-100"
                             aria-label={uiText("뒤로가기")}
                         >
                             <svg aria-hidden="true"
@@ -536,7 +537,7 @@ export const Detail = () => {
                         <button
                             onClick={scrollToTop}
                             style={floatingStyle("right")}
-                            className="fixed z-40 flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-panel text-foreground shadow-lg hover:bg-panel transition-all duration-300 ease-in-out opacity-90 hover:opacity-100"
+                            className="fixed z-40 flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-line bg-panel text-foreground shadow-lg hover:bg-panel transition-all duration-300 ease-in-out opacity-90 hover:opacity-100"
                             aria-label={uiText("위로가기")}
                         >
                             <svg aria-hidden="true"
