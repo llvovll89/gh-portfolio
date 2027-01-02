@@ -7,7 +7,7 @@ import remarkGfm from "remark-gfm";
 import sharp from "sharp";
 import type { Plugin, Rolldown } from "vite";
 import { projects } from "../src/pages/projects/projectData";
-import { previewImage } from "../src/pages/projects/common/previewImage";
+import { previewImage, showcaseImage } from "../src/pages/projects/common/previewImage";
 import images from "../src/generated/images.json";
 import koLocale from "../src/i18n/locales/ko.json";
 import enLocale from "../src/i18n/locales/en.json";
@@ -177,9 +177,9 @@ function modulePreloads(bundle: Rolldown.OutputBundle, modules: string[], templa
 }
 
 /** 프로젝트 목록 첫 화면의 대표 이미지 — 글꼴 뒤로 밀리지 않게 HTML 에서 미리 받음 (대표 선정은 ProjectContentsCards 와 같은 규칙) */
-function featuredImagePreload() {
+function featuredImagePreload(image: typeof previewImage) {
     const [featured] = projects.filter(project => project.featured).sort((a, b) => (a.featuredOrder ?? 99) - (b.featuredOrder ?? 99));
-    const { src, sizes } = previewImage(featured);
+    const { src, sizes } = image(featured);
     const asset = images[src as keyof typeof images];
     return '<link rel="preload" as="image" fetchpriority="low" imagesrcset="' + escapeHtml(asset.srcSet) + '" imagesizes="' + escapeHtml(sizes) + '">';
 }
@@ -299,7 +299,7 @@ export function seoPages(): Plugin {
                     meta('property="og:image:height"', "630");
                 }
                 const preloads = modulePreloads(bundle, [routeModule(page.pathname), ...(page.article ? [postSources.get(page.article.slug)!] : [])], template)
-                    + (page.pathname === "/projects" ? featuredImagePreload() : "");
+                    + (page.pathname === "/" ? featuredImagePreload(showcaseImage) : page.pathname === "/projects" ? featuredImagePreload(previewImage) : "");
                 html = html.replace('</head>', preloads + '<link rel="canonical" href="' + escapeHtml(url) + '"><meta name="robots" content="' + (preview ? 'noindex, nofollow' : 'index, follow') + '"><script id="seo-schema" type="application/ld+json" data-url="' + escapeHtml(url) + '">' + json(schema) + '</script></head>');
                 // #root 밖(형제)에 두어 createRoot가 지우지 않게 함 → 첫 라우트 커밋 시 App에서 제거 (index.html에서 시각적으로 숨김)
                 // 앱을 받지 못했을 때 화면에 안 보이는 링크보다 새로고침 버튼(#boot-reload)에 키보드가 먼저 닿도록 맨 뒤에 둠

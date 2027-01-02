@@ -8,7 +8,8 @@
         "settings": "設定"
     },
     "folder": {
-        "title": "エクスプローラー"
+        "title": "エクスプローラー",
+        "more": "その他"
     },
     "search": {
         "title": "検索",
@@ -315,20 +316,17 @@
             "paletteDescription": "サイトの変更履歴ページに移動します"
         },
         "home": {
-            "badge": "Full-stack Web Developer",
-            "headlineLine1": "使いやすい導線と",
-            "headlineLine2": "保守性を設計します。",
+            "headlineLine1": "文字を​習いはじめた​子どもにも、",
+            "headlineLine2": "電波の届かない​山でも​使えるものを。",
             "summary": "ReactとTypeScriptを中心に、速く一貫したWeb体験を作り、安定した運用まで担うフルスタックWeb開発者、キム・ゴンホです。",
-            "status": "現在 {{company}} に在籍中 · コラボレーションやキャリアのご相談を歓迎します",
-            "terminalPreview": "開発者情報のターミナルプレビュー",
+            "status": "現在 {{company}} に在籍中。コラボレーションやキャリアのご相談を歓迎します",
             "viewProjects": "プロジェクトを見る",
             "getInTouch": "お問い合わせ",
+            "viewResume": "履歴書を見る",
             "featured": "代表プロジェクト",
             "moreWork": "その他のプロジェクト",
             "recentPosts": "最近の記事",
-            "allPosts": "ブログをすべて見る",
-            "viewProfile": "プロフィールを見る",
-            "codeLabel": "キム・ゴンホのプロフィールをコードで表したプレビュー"
+            "allPosts": "ブログをすべて見る"
         }
     },
     "routes": {
