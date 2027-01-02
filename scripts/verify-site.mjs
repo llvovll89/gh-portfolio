@@ -2,8 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
 import sharp from "sharp";
+import { SITE_URL as root } from "../src/constants/site.ts";
 
-const root = "https://gh-portfolio.kimgeonho.workers.dev";
 const xml = fs.readFileSync("dist/sitemap.xml", "utf8");
 const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1].replace(/&amp;/g, "&"));
 assert.equal(new Set(urls).size, urls.length, "duplicate sitemap URLs");
@@ -22,6 +22,7 @@ for (const url of urls) {
     assert.match(html, /<meta name="description" content="[^"]+"/, url + ": description");
     assert.match(html, /<h1[^>]*>[^<]+/, url + ": visible static heading");
     assert.ok(html.includes('id="seo-content"'), url + ": static content");
+    assert.ok(!html.includes("__SITE_URL__"), url + ": SITE_URL placeholder");
     const schema = JSON.parse(html.match(/<script id="seo-schema" type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)[1]);
     assert.equal(schema["@context"], "https://schema.org");
     assert.ok(/<div id="root"><\/div>[\s\S]*id="boot-reload"[\s\S]*<main id="seo-content"[\s\S]*<\/main><\/body>/.test(html), url + ": prerendered content must sit outside #root, after the refresh button");
@@ -45,7 +46,7 @@ assert.match(llms, /^# .+\n\n> .+/, "llms.txt header");
 for (const section of ["## 프로젝트", "## 최신 블로그 글"]) assert.ok(llms.includes(section), "llms.txt " + section);
 assert.ok(llms.includes("](" + root + "/blog/"), "llms.txt post links");
 assert.ok(fs.existsSync("dist/pagefind/pagefind.js") && fs.readdirSync("dist/pagefind/index").length > 0, "blog search index (npm run build:search)");
-assert.match(fs.readFileSync("dist/robots.txt", "utf8"), /Sitemap: https:\/\/gh-portfolio\.kimgeonho\.workers\.dev\/sitemap\.xml/);
+assert.ok(fs.readFileSync("dist/robots.txt", "utf8").includes("Sitemap: " + root + "/sitemap.xml"), "robots.txt sitemap");
 assert.ok(fs.readFileSync("dist/404.html", "utf8").includes('content="noindex, follow"'));
 const { assets } = JSON.parse(fs.readFileSync("wrangler.jsonc", "utf8").replace(/^\s*\/\/.*$/gm, ""));
 assert.equal(assets.html_handling, "drop-trailing-slash", "canonical URLs (no trailing slash) must not redirect");

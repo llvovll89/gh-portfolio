@@ -135,7 +135,9 @@ src/
 | `FIREBASE_SERVICE_ACCOUNT` | Cloudflare Secret (서버 전용) | 댓글 생성·수정·삭제 API의 Firestore 서비스 계정 JSON |
 | `VITE_SENTRY_DSN` | Cloudflare 빌드 변수 (선택) | Sentry 에러 수집 DSN (공개 값). 없으면 에러 수집 비활성, 운영·preview 빌드에서만 동작 |
 | `SENTRY_AUTH_TOKEN` | Cloudflare 빌드 변수 (선택, Secret) | 빌드 시 소스맵을 Sentry 에 업로드 (`@sentry/vite-plugin`). 업로드 후 배포물에서 `.map` 삭제 |
-| `SITE_URL` | `wrangler.jsonc` vars | 댓글 API가 실제 글인지 확인할 때 읽는 `sitemap.xml`의 출처 (기본: 운영 도메인) |
+| `SITE_URL` | 서버 환경변수 (선택) | 댓글 API가 읽는 `sitemap.xml`의 출처를 바꿀 때만 사용 (기본: `src/constants/site.ts`) |
+
+사이트 주소는 `src/constants/site.ts`의 `SITE_URL` 한 곳에서 관리합니다. 바꾼 뒤 `node scripts/build-resume.mjs`로 이력서 PDF를 다시 만들고, 이 문서 위쪽의 배포 주소 링크를 고칩니다.
 
 ## Firestore 규칙
 
@@ -145,6 +147,6 @@ src/
 
 ## 댓글 보안 구조 배포 순서
 
-1. Cloudflare Secret에 `FIREBASE_SERVICE_ACCOUNT`, `ANTHROPIC_API_KEY`를 등록한 뒤 앱 배포
+1. Cloudflare Secret에 `FIREBASE_SERVICE_ACCOUNT`를 등록한 뒤 앱 배포
 2. `firebase deploy --only firestore:rules` — 클라이언트 쓰기를 막는 규칙 배포 (반드시 앱 배포 후)
 3. `node scripts/migrate-comment-secrets.mjs --dry-run`(환경변수 `FIREBASE_SERVICE_ACCOUNT` 필요)으로 대상을 확인한 뒤 플래그 없이 실행 — 공개 문서에 남은 레거시 비밀번호 해시를 비공개 컬렉션으로 이관

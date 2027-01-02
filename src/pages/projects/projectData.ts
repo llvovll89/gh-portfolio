@@ -1,3 +1,5 @@
+import { SITE_URL } from "../../constants/site";
+
 export interface Project {
     id: number;
     slug: string;
@@ -235,7 +237,7 @@ export const projects = [
         image: "/assets/images/projects/kimgeonho.png",
         link: {
             repositoryUrl: "https://github.com/llvovll89/gh-portfolio",
-            projectUrl: "https://gh-portfolio.kimgeonho.workers.dev/",
+            projectUrl: SITE_URL + "/",
         },
         description:
             "VS Code UI 컨셉을 적용한 인터랙티브 포트폴리오 웹사이트입니다.",
