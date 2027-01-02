@@ -14,6 +14,14 @@ export function slugifyHeading(text: string): string {
         .replace(/^-|-$/g, "");
 }
 
+/** 목차에는 렌더된 제목처럼 보이도록 인라인 마크다운 기호(`코드`, **굵게**, [링크](주소))를 걷어 냄 */
+function plainHeading(text: string): string {
+    return text.trim()
+        .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+        .replace(/\*\*([^*]+)\*\*/g, "$1")
+        .replace(/`([^`]+)`/g, "$1");
+}
+
 export function parseToc(markdown: string): TocItem[] {
     const lines = markdown.split("\n");
     const items: TocItem[] = [];
@@ -34,7 +42,7 @@ export function parseToc(markdown: string): TocItem[] {
         // h3 먼저 체크 (## 패턴이 ### 에도 매칭되므로)
         const h3Match = line.match(/^###\s+(.+)/);
         if (h3Match) {
-            const text = h3Match[1].trim();
+            const text = plainHeading(h3Match[1]);
             const baseId = slugifyHeading(text);
             const count = (idCounts.get(baseId) ?? 0) + 1;
             idCounts.set(baseId, count);
@@ -45,7 +53,7 @@ export function parseToc(markdown: string): TocItem[] {
 
         const h2Match = line.match(/^##\s+(.+)/);
         if (h2Match) {
-            const text = h2Match[1].trim();
+            const text = plainHeading(h2Match[1]);
             const baseId = slugifyHeading(text);
             const count = (idCounts.get(baseId) ?? 0) + 1;
             idCounts.set(baseId, count);

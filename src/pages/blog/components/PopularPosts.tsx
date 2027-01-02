@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { LuEye } from "react-icons/lu";
 import type { BlogPost } from "../../../utils/loadPosts";
 import { topPostsByViews } from "../../../utils/popularPosts";
-import { getListViewCounts } from "../../../utils/viewCounts";
+import { getListViewCounts, peekListViewCounts } from "../../../utils/viewCounts";
 
 // 조회수가 몇 편에만 쌓였을 때는 순위가 의미 없으므로 숨김
 const MIN_RANKED = 3;
@@ -12,7 +12,10 @@ const MIN_RANKED = 3;
 /** 실제 조회수 기준 많이 읽은 글 — 처음 온 방문자에게 검증된 글부터 보여 줌 */
 export const PopularPosts = ({ posts }: { posts: BlogPost[] }) => {
     const { t } = useTranslation();
-    const [ranked, setRanked] = useState<{ post: BlogPost; views: number }[]>([]);
+    const [ranked, setRanked] = useState<{ post: BlogPost; views: number }[]>(() => {
+        const counts = peekListViewCounts();
+        return counts ? topPostsByViews(posts, counts) : [];
+    });
 
     useEffect(() => {
         let active = true;

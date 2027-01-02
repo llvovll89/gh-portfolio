@@ -18,7 +18,7 @@ export const Contact = () => {
             <Header />
             <Aside />
             <Contents>
-                <section className="contact-page relative w-full max-w-6xl mx-auto overflow-auto scrolls px-2 md:px-6">
+                <section className="contact-page relative w-full max-w-6xl mx-auto px-2 md:px-6">
                     <PageHeader title={t("pages.contact.title")} description={t("pages.contact.subtitle")} />
 
                     <div className="contact-layout">

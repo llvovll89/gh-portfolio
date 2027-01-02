@@ -252,6 +252,7 @@
             "readingMinutes": "{{count}}분 읽기",
             "moreTags": "태그 {{count}}개 더",
             "featured": "대표 글",
+            "allPosts": "전체 글",
             "popular": "많이 읽은 글",
             "viewsLabel": "조회수",
             "series": {

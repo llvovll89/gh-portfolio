@@ -19,7 +19,9 @@ export type InstallState =
     | { status: "installed" };
 
 const DISMISSED_KEY = "pwa-install-dismissed";
-const DISMISSED_DURATION = 1000 * 60 * 60 * 24 * 7; // 7일
+const DISMISSED_DURATION = 1000 * 60 * 60 * 24 * 90; // 90일
+const FIRST_SEEN_KEY = "pwa-first-seen";
+const RETURNING_AFTER = 1000 * 60 * 60 * 24; // 하루
 
 function isIos() {
     return /iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -51,9 +53,27 @@ function isDismissed() {
     }
 }
 
+/** 처음 온 사람에게는 화면을 가리는 설치 안내를 띄우지 않고, 하루 뒤에도 다시 찾은 사람에게만 권함 */
+function isReturningVisitor() {
+    try {
+        const firstSeen = Number(localStorage.getItem(FIRST_SEEN_KEY));
+        return firstSeen > 0 && Date.now() - firstSeen >= RETURNING_AFTER;
+    } catch {
+        return false;
+    }
+}
+
+function rememberFirstVisit() {
+    try {
+        if (!localStorage.getItem(FIRST_SEEN_KEY)) localStorage.setItem(FIRST_SEEN_KEY, String(Date.now()));
+    } catch {
+        // 저장소 차단 환경에서는 안내를 띄우지 않음
+    }
+}
+
 function computeInitialStatus(): InstallState {
     if (isInStandaloneMode()) return { status: "installed" };
-    if (isDismissed()) return { status: "idle" };
+    if (isDismissed() || !isReturningVisitor()) return { status: "idle" };
     if (isIos()) {
         if (isIosSafari()) return { status: "ios-safari" };
         if (isIosChrome()) return { status: "ios-chrome" };
@@ -74,15 +94,20 @@ export function usePWAInstall() {
         setState({ status: "idle" });
     }
 
+    useEffect(rememberFirstVisit, []);
+
     useEffect(() => {
         // 설치됨/닫음/iOS 여부는 초기 상태 계산에서 이미 반영됨 - android 네이티브 프롬프트 대기만 남음
         if (isInStandaloneMode() || isDismissed() || isIos()) return;
 
         // Android/Chrome/Edge/Samsung Internet: 네이티브 프롬프트 대기
         let fired = false;
+        const returning = isReturningVisitor();
         const handler = (e: Event) => {
             fired = true;
+            // 브라우저 기본 설치 바도 첫 방문에는 막음
             e.preventDefault();
+            if (!returning) return;
             const deferredPrompt = e as BeforeInstallPromptEvent;
             setState({
                 status: "android",
@@ -104,7 +129,7 @@ export function usePWAInstall() {
 
         // 이벤트가 발생하지 않는 브라우저(Firefox 등) → 3초 후 수동 안내
         const fallbackTimer = setTimeout(() => {
-            if (!fired && !isInStandaloneMode()) {
+            if (!fired && returning && !isInStandaloneMode()) {
                 setState({ status: "android-manual" });
             }
         }, 3000);

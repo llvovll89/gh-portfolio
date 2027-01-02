@@ -56,6 +56,9 @@ for (const [themeName, { mode, viewport, colorScheme }] of Object.entries(themes
         await page.goto(baseUrl + path, { waitUntil: "networkidle" });
         const mounted = await page.waitForSelector("#main-content, #detail-content", { timeout: 15000 }).then(() => true, () => false);
         if (!mounted) errors.push("main content did not become visible");
+        // 언어를 안 적은 코드 블록이 인라인 코드로 그려지면 줄바꿈이 사라져 읽을 수 없음
+        const collapsedCode = await page.evaluate(() => [...globalThis.document.querySelectorAll("article code")].filter(code => !code.closest("pre") && /\n/.test(code.textContent.trim())).length);
+        if (collapsedCode) errors.push(collapsedCode + " code blocks rendered inline");
         // 프리렌더 콘텐츠가 앱으로 교체되었는지 확인
         const prerenderLeft = await page.locator("#seo-content").count();
         await page.waitForTimeout(400);

@@ -1,5 +1,5 @@
 import { useUiText } from "../../../hooks/useUiText";
-import { memo, startTransition, Suspense, useEffect, useRef, useState, type ComponentType, type CSSProperties } from "react";
+import { isValidElement, memo, startTransition, Suspense, useEffect, useRef, useState, type ComponentType, type CSSProperties } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 // 라이트 테마는 토큰 대비가 WCAG AA(4.5:1)를 만족하는 a11y-one-light 사용
@@ -101,7 +101,7 @@ function CodeBlock({ language, codeString }: { language: string; codeString: str
             <button
                 type="button"
                 onClick={handleCopy}
-                className="absolute top-2 right-2 px-2 py-1 rounded text-xs font-mono transition-all opacity-0 group-hover:opacity-100 cursor-pointer"
+                className="absolute top-2 right-2 px-2 py-1 rounded text-xs font-mono transition-all opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 cursor-pointer"
                 style={{
                     background: "var(--surface-panel)",
                     color: copied ? "var(--success)" : "var(--text-muted)",
@@ -205,22 +205,17 @@ export const MarkdownRenderer = memo(({ content }: Props) => {
                     blockquote: (props) => (
                         <blockquote {...domProps(props, "my-4 border-l-4 border-line pl-4 text-foreground text-[clamp(0.95rem,1.5vw,1.1rem)] italic")} />
                     ),
-                    pre: ({ children }) => <>{children}</>,
-                    code: ({ className, children }) => {
-                        const isBlock = Boolean(className); // ```ts 같은 경우 className에 language-xxx 들어옴
-                        if (isBlock) {
-                            const match = /language-(\w+)/.exec(className ?? "");
-                            const language = match?.[1] ?? "text";
-                            const codeString = extractText(children).replace(/\n$/, "");
-                            return <CodeBlock language={language} codeString={codeString} />;
-                        }
-
-                        return (
-                            <code className="rounded bg-inset px-1.5 py-0.5 text-foreground text-[clamp(0.9rem,1.5vw,1rem)]">
-                                {children}
-                            </code>
-                        );
+                    // 코드 블록은 항상 <pre><code> 로 오므로 여기서 판단 — code 의 className 으로 구분하면 언어를 안 적은 블록이 인라인 코드가 되어 줄바꿈이 사라짐
+                    pre: ({ children }) => {
+                        const className = isValidElement<{ className?: string }>(children) ? children.props.className : undefined;
+                        const language = /language-(\w+)/.exec(className ?? "")?.[1] ?? "text";
+                        return <CodeBlock language={language} codeString={extractText(children).replace(/\n$/, "")} />;
                     },
+                    code: ({ children }) => (
+                        <code className="rounded bg-inset px-1.5 py-0.5 text-foreground text-[clamp(0.9rem,1.5vw,1rem)]">
+                            {children}
+                        </code>
+                    ),
                     hr: (props) => <hr {...domProps(props, "my-6 border-line")} />,
                     img: (props) => (
                         <img loading="lazy" {...domProps(props, "max-w-full h-auto rounded-lg my-4")} alt={props.alt ?? ""} />

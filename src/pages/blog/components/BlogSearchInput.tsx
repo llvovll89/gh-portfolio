@@ -92,7 +92,7 @@ export const BlogSearchInput = ({
             {!value && (
                 <kbd
                     aria-hidden="true"
-                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded border border-line bg-inset px-1.5 py-0.5 font-mono text-2xs text-muted peer-focus:hidden"
+                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded border border-line bg-inset px-1.5 py-0.5 font-mono text-2xs text-muted peer-focus:hidden pointer-coarse:hidden"
                 >
                     /
                 </kbd>

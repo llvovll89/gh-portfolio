@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { useState, useEffect, useMemo } from "react";
 import { LuEye } from "react-icons/lu";
 import type { BlogPost } from "../../../utils/loadPosts";
-import { getListViewCount } from "../../../utils/viewCounts";
+import { getListViewCount, peekListViewCounts } from "../../../utils/viewCounts";
 import { getBodySnippet } from "../../../utils/fuseSearch";
 import { HighlightedText } from "../../../components/aside/contents/search/HighlightedText";
 
@@ -14,11 +14,13 @@ interface BlogCardProps {
     p: BlogPost;
     searchQuery?: string;
     index?: number;
+    /** 여러 열로 놓을 때 — 메타 정보를 제목 위에 한 줄로 두고, 같은 행의 카드끼리 높이를 맞춤 */
+    stacked?: boolean;
 }
 
-export const BlogCard = ({ p, searchQuery = "", index = 0 }: BlogCardProps) => {
+export const BlogCard = ({ p, searchQuery = "", index = 0, stacked = false }: BlogCardProps) => {
     const { t } = useTranslation();
-    const [viewCount, setViewCount] = useState<number | null>(null);
+    const [viewCount, setViewCount] = useState<number | null>(() => peekListViewCounts()?.get(p.slug) ?? null);
 
     const prefersReducedMotion = useMemo(
         () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -43,11 +45,12 @@ export const BlogCard = ({ p, searchQuery = "", index = 0 }: BlogCardProps) => {
     const bodySnippet = useMemo(() => (keywords.length ? getBodySnippet(p, keywords) : null), [p, keywords]);
 
     return (
-        <li className={`list-none${animatesIn ? " animate-fade-in-up" : ""}`} style={animStyle}>
+        <li className={`list-none min-w-0${animatesIn ? " animate-fade-in-up" : ""}`} style={animStyle}>
             <Link
                 to={`/blog/${p.slug}`}
                 className={[
-                    "blog-entry group relative flex flex-col sm:flex-row sm:items-center overflow-hidden",
+                    "blog-entry group relative flex h-full flex-col overflow-hidden",
+                    stacked ? "" : "sm:flex-row sm:items-center",
                     "border-line blog-dark:border-line",
                     "px-4 py-4 sm:px-6 sm:py-5 transition-all duration-300",
                     "hover:border-primary/50",
@@ -56,7 +59,7 @@ export const BlogCard = ({ p, searchQuery = "", index = 0 }: BlogCardProps) => {
             >
                 {/* 왼쪽 메타데이터 섹션 */}
                 {/* 모바일은 메타 정보를 한 줄로 흘려 제목이 첫 화면에 빨리 보이게 함 */}
-                <div className="flex flex-row flex-wrap items-center gap-x-3 gap-y-1.5 sm:flex-col sm:items-start sm:gap-2 sm:min-w-35 pb-2 sm:pb-0 sm:pr-6 sm:border-r border-line blog-dark:border-line">
+                <div className={`flex flex-row flex-wrap items-center gap-x-3 gap-y-1.5 pb-2 border-line blog-dark:border-line${stacked ? "" : " sm:w-48 sm:shrink-0 sm:flex-col sm:items-start sm:gap-2 sm:pb-0 sm:pr-6 sm:border-r"}`}>
                     <time className="font-mono text-xs text-muted blog-dark:text-muted">
                         {p.date || "No Date"}
                     </time>
@@ -96,7 +99,7 @@ export const BlogCard = ({ p, searchQuery = "", index = 0 }: BlogCardProps) => {
                 </div>
 
                 {/* 오른쪽 콘텐츠 섹션 — 글 제목·요약은 UI 언어와 무관하게 한국어 (스크린리더 발음용 lang) */}
-                <div lang="ko" className="flex-1 pt-1 sm:pt-0 sm:pl-6 min-w-0">
+                <div lang="ko" className={`flex-1 pt-1 min-w-0${stacked ? "" : " sm:pt-0 sm:pl-6"}`}>
                     <h3 className="text-[17px] sm:text-xl font-semibold leading-snug text-foreground mb-2 group-hover:text-primary transition-colors">
                         <HighlightedText text={p.title} keywords={keywords} />
                     </h3>
@@ -115,7 +118,7 @@ export const BlogCard = ({ p, searchQuery = "", index = 0 }: BlogCardProps) => {
                 </div>
 
                 {/* 호버 시 화살표 아이콘 */}
-                <div className="hidden sm:block ml-4 opacity-0 -translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0">
+                {!stacked && <div className="hidden sm:block ml-4 opacity-0 -translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0">
                     <svg aria-hidden="true"
                         className="w-5 h-5 text-primary"
                         fill="none"
@@ -124,7 +127,7 @@ export const BlogCard = ({ p, searchQuery = "", index = 0 }: BlogCardProps) => {
                     >
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                     </svg>
-                </div>
+                </div>}
             </Link>
         </li>
     );

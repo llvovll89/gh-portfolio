@@ -252,6 +252,7 @@
             "readingMinutes": "{{count}} min read",
             "moreTags": "+{{count}} more tags",
             "featured": "Featured posts",
+            "allPosts": "All posts",
             "popular": "Most read",
             "viewsLabel": "Views",
             "series": {

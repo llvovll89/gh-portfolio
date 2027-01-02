@@ -252,6 +252,7 @@
             "readingMinutes": "約{{count}}分で読めます",
             "moreTags": "タグ他{{count}}件",
             "featured": "注目の記事",
+            "allPosts": "すべての記事",
             "popular": "よく読まれている記事",
             "viewsLabel": "閲覧数",
             "series": {

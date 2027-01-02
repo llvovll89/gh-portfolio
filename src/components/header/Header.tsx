@@ -115,7 +115,7 @@ export const Header = () => {
 
     // 탭이 많아져 가로 스크롤이 생겨도 현재 탭이 항상 보이도록 이동
     useEffect(() => {
-        document.querySelector('#header-tabs [aria-current="page"]')?.scrollIntoView({ block: "nearest", inline: "nearest" });
+        document.querySelector('#header-tabs li:has([aria-current="page"])')?.scrollIntoView({ block: "nearest", inline: "nearest" });
     }, [selectedPathState.state]);
 
     const selectedStyle = (path: string) => {
@@ -229,9 +229,9 @@ export const Header = () => {
                     ).map((path) => {
                         const matched = routesPath.find((r) => r.path !== "*" && matchPath({ path: r.path, end: true }, path));
                         const route = matched ? { ...matched, path, name: matched.path.includes(":") ? (pathFileName(path) || matched.name) : matched.name } : undefined;
-                        if (!route) return null;
+                        if (!matched || !route) return null;
                         const isPinned = pinnedTabs.includes(route.path);
-                        const { Icon, colorClass } = getFileIcon(route.path);
+                        const { Icon, colorClass, extension } = getFileIcon(matched.path);
                         return (
                             <li
                                 key={route.path}
@@ -241,7 +241,7 @@ export const Header = () => {
                                 <Icon aria-hidden="true" className={`w-3.5 h-3.5 shrink-0 ${colorClass}`} />
                                 <Link to={route.path} title={route.name} aria-current={selectedPathState.state === route.path ? "page" : undefined} className="h-full min-w-0 flex-1 focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-[-2px]">
                                     <span className="h-full flex items-center whitespace-nowrap overflow-hidden text-ellipsis">
-                                        {route.name}.tsx
+                                        {route.name}{extension}
                                     </span>
                                 </Link>
 
