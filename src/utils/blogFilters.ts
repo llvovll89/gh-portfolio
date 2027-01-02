@@ -226,3 +226,15 @@ export function getTagCounts(posts: BlogPost[]): Record<string, number> {
 
     return counts;
 }
+
+/** 날짜순으로 정렬된 글을 월('YYYY-MM')별로 묶음 (입력 순서 유지) */
+export function groupPostsByMonth(posts: BlogPost[]): { month: string; posts: BlogPost[] }[] {
+    const groups: { month: string; posts: BlogPost[] }[] = [];
+    for (const post of posts) {
+        const month = post.date.slice(0, 7);
+        const last = groups.at(-1);
+        if (last?.month === month) last.posts.push(post);
+        else groups.push({ month, posts: [post] });
+    }
+    return groups;
+}

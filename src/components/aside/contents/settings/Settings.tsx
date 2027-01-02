@@ -2,6 +2,8 @@ import { useUiText } from "../../../../hooks/useUiText";
 import { useState } from "react";
 import { useThemeStyle } from "../../../../hooks/useThemeStyle";
 import { useChangeLanguage } from "../../../../hooks/useChangeLanguage";
+import { useGeneralSettings } from "../../../../hooks/useGeneralSettings";
+import { updateGeneralSettings } from "../../../../utils/generalSettings";
 import { VscSettingsGear, VscKey, VscRefresh } from "react-icons/vsc";
 import { useTranslation } from "react-i18next";
 import { useKeyboardShortcuts } from "../../../../hooks/useKeyboardShortcuts";
@@ -34,6 +36,7 @@ export const Settings = () => {
     const { backgroundStyle, backgroundClass } = useThemeStyle();
     const { t, i18n } = useTranslation();
     const changeLanguage = useChangeLanguage();
+    const { minimap } = useGeneralSettings();
     const { shortcuts, updateShortcut, resetShortcut, resetAllShortcuts, isCustomized } =
         useKeyboardShortcuts();
     const [activeTab, setActiveTab] = useState<"shortcuts" | "general">(
@@ -138,6 +141,16 @@ export const Settings = () => {
                                 <option value="ja">日本語</option>
                             </select>
                         </div>
+
+                        <label className="flex min-h-9 cursor-pointer items-center gap-2 text-xs text-foreground">
+                            <input
+                                type="checkbox"
+                                checked={minimap}
+                                onChange={(e) => updateGeneralSettings({ minimap: e.target.checked })}
+                                className="h-4 w-4 accent-(--accent)"
+                            />
+                            {t("settings.minimap")}
+                        </label>
 
                         <div className="pt-3 border-t border-sub-gary/30">
                             <p className="text-2xs text-muted">

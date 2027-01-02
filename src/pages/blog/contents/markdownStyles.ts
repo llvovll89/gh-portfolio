@@ -6,29 +6,29 @@ const text = "text-[clamp(0.95rem,1.5vw,1.1rem)]";
 const wrap = "max-w-full break-words";
 
 export const MARKDOWN_CLASS = {
-    article: "w-full h-full flex flex-col bg-panel text-foreground md:p-4 p-3 rounded-[5px]",
-    h1: `mt-6 mb-4 text-3xl font-bold ${wrap} text-[clamp(1.5rem,2.5vw,2.5rem)]`,
-    h2: `mt-6 mb-3 text-2xl font-bold ${wrap} text-[clamp(1.25rem,2vw,2rem)]`,
-    h3: `mt-5 mb-2 text-xl font-semibold ${wrap} text-[clamp(1.1rem,1.5vw,1.5rem)]`,
-    p: `my-3 leading-7 text-foreground ${text}`,
+    article: "w-full h-full flex flex-col text-foreground [&>:first-child]:mt-0",
+    h1: `mt-12 mb-4 text-3xl font-bold ${wrap} text-[clamp(1.5rem,2.5vw,2.5rem)]`,
+    h2: `mt-12 mb-4 text-2xl font-bold ${wrap} text-[clamp(1.25rem,2vw,2rem)]`,
+    h3: `mt-8 mb-2 text-xl font-semibold ${wrap} text-[clamp(1.1rem,1.5vw,1.5rem)]`,
+    p: `my-3 leading-[1.75] text-foreground ${text}`,
     a: `text-primary underline underline-offset-4 ${text}`,
-    ul: "my-3 list-disc pl-6",
-    ol: "my-3 list-decimal pl-6",
+    ul: `my-3 list-disc pl-6 leading-[1.75] ${text}`,
+    ol: `my-3 list-decimal pl-6 leading-[1.75] ${text}`,
     li: "my-1",
-    blockquote: `my-4 border-l-4 border-line pl-4 text-foreground ${text} italic`,
-    codeBlock: "relative group my-4 max-w-full overflow-hidden rounded-lg",
-    code: "rounded bg-inset px-1.5 py-0.5 text-foreground text-[clamp(0.9rem,1.5vw,1rem)]",
-    hr: "my-6 border-line",
+    blockquote: `my-4 border-l-4 border-line pl-4 text-muted ${text}`,
+    codeBlock: "relative group my-4 max-w-full overflow-hidden rounded-lg border border-line",
+    code: "rounded border border-line bg-panel px-1.5 py-0.5 text-foreground text-[clamp(0.9rem,1.5vw,1rem)]",
+    hr: "mt-10 -mb-2 border-line",
     img: "max-w-full h-auto rounded-lg my-4",
     tableWrap: "my-4 max-w-full overflow-x-auto scrolls",
     table: "w-full border-collapse text-[clamp(0.85rem,1.5vw,1rem)]",
-    th: "border border-line bg-inset text-foreground px-3 py-2 text-left font-semibold whitespace-nowrap",
+    th: "border border-line bg-panel text-foreground px-3 py-2 text-left font-semibold whitespace-nowrap",
     td: "border border-line px-3 py-2 align-top text-foreground",
 } as const;
 
 /** 글 머리(제목·날짜·태그·요약)와 본문 열 */
 export const ARTICLE_CLASS = {
-    section: "overflow-y-auto scrolls flex flex-col p-4 sm:p-6 md:py-10 md:px-15 min-[87.5rem]:pr-27 bg-base-navy",
+    section: "overflow-y-auto scrolls flex flex-col p-4 sm:p-6 md:py-10 md:px-15 bg-base-navy",
     back: "mb-4 mx-auto w-full max-w-275",
     header: "mb-6 mx-auto w-full max-w-275",
     titleRow: "flex items-start justify-between gap-3 sm:gap-4",

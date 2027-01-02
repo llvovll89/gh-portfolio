@@ -22,6 +22,25 @@ function plainHeading(text: string): string {
         .replace(/`([^`]+)`/g, "$1");
 }
 
+/**
+ * 글에 직접 쓴 '목차' 목록은 화면의 목차와 겹치므로 본문에서 뺌 (원본 마크다운은 그대로 둠).
+ * 목차 제목부터 다음 제목 또는 구분선까지가 범위이고, 뒤따르는 구분선도 함께 제거
+ */
+export function stripManualToc(markdown: string): string {
+    const lines = markdown.split("\n");
+    let inFence = false;
+    const start = lines.findIndex(line => {
+        if (/^\s{0,3}(`{3,}|~{3,})/.test(line)) inFence = !inFence;
+        return !inFence && /^#{1,3}\s+(목차|table of contents|contents)\s*$/i.test(line);
+    });
+    if (start < 0) return markdown;
+    const isRule = (line: string) => /^-{3,}\s*$/.test(line);
+    let end = start + 1;
+    while (end < lines.length && !/^#{1,6}\s/.test(lines[end]) && !isRule(lines[end])) end++;
+    if (end < lines.length && isRule(lines[end])) end++;
+    return [...lines.slice(0, start), ...lines.slice(end)].join("\n");
+}
+
 export function parseToc(markdown: string): TocItem[] {
     const lines = markdown.split("\n");
     const items: TocItem[] = [];

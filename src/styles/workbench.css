@@ -173,7 +173,10 @@ body, #root { background: var(--surface); color: var(--text-primary); }
 .resume-section h2 { font-size: 16px; font-weight: 600; }
 .blog-entry { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; }
 .blog-entry:hover { box-shadow: none; }
-.blog-entry h3 { font-weight: 600; }
+.blog-month { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 16px; border-top: 1px solid var(--line); }
+.blog-month > h3 { position: sticky; top: 0; align-self: start; padding-top: 18px; font-size: 14px; font-weight: 600; color: var(--text-muted); }
+.blog-month li:last-child .blog-entry { border-bottom: 0; }
+@media (max-width: 767px) { .blog-month { grid-template-columns: 1fr; gap: 0; } .blog-month > h3 { position: static; padding: 20px 4px 4px; } }
 .blog-page select option { background: var(--surface-panel); color: var(--text-primary); }
 .blog-page [role="radio"][aria-checked="true"] { background: var(--accent); color: var(--on-accent); }
 .blog-page input[type="checkbox"] { accent-color: var(--accent); }

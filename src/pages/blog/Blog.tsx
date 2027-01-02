@@ -1,5 +1,5 @@
 import { useUiText } from "../../hooks/useUiText";
-import { Suspense, lazy, useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useSeoMeta } from "../../hooks/useSeoMeta";
 import { useLocalStorage } from "../../hooks/useLocalStorage";
@@ -20,6 +20,7 @@ import {
     extractAllTags,
     filterPosts,
     sortPosts,
+    groupPostsByMonth,
     groupPostsByTag,
     getTagCounts,
 } from "../../utils/blogFilters";
@@ -35,11 +36,18 @@ const NOTES_CATEGORY = "Notes";
 const STORAGE_KEYS = {
     SORT_ORDER: "gh-portfolio:blog-sort-order",
     VIEW_MODE:  "gh-portfolio:blog-view-mode",
+    // 글을 읽고 돌아왔을 때 스크롤 위치를 되살릴 수 있게 펼친 개수를 방문 동안 기억
+    VISIBLE_COUNT: "gh-portfolio:blog-visible-count",
 } as const;
+
+const PAGE_SIZE = 20;
+const readVisibleCount = () => {
+    try { return Math.max(PAGE_SIZE, Number(sessionStorage.getItem(STORAGE_KEYS.VISIBLE_COUNT)) || 0); } catch { return PAGE_SIZE; }
+};
 
 export const Blog = () => {
     const uiText = useUiText();
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const { isDark } = useThemeStyle();
     const blogTheme = isDark ? "dark" : "light";
     const allPosts = ALL_POSTS;
@@ -112,6 +120,20 @@ export const Blog = () => {
             : filteredPosts;
         return sortPosts(visible, sortOrder);
     }, [filteredPosts, sortOrder, debouncedQuery, isDefaultView, featuredPosts]);
+
+    const [visibleCount, setVisibleCount] = useState(readVisibleCount);
+    const listRef = useRef<HTMLDivElement>(null);
+    const visiblePosts = useMemo(() => sortedPosts.slice(0, visibleCount), [sortedPosts, visibleCount]);
+    const remaining = sortedPosts.length - visiblePosts.length;
+    const monthFormat = new Intl.DateTimeFormat(i18n.language, { year: "numeric", month: "long" });
+
+    const showMore = () => {
+        const next = visibleCount + PAGE_SIZE;
+        setVisibleCount(next);
+        try { sessionStorage.setItem(STORAGE_KEYS.VISIBLE_COUNT, String(next)); } catch { /* 저장 불가 환경은 처음 개수로 시작 */ }
+        // 마지막에는 버튼이 사라지므로 키보드 초점을 새로 나온 첫 글로 옮김
+        requestAnimationFrame(() => listRef.current?.querySelectorAll<HTMLElement>(".blog-entry")[visibleCount]?.focus({ preventScroll: true }));
+    };
 
     const groupedPosts = useMemo(
         () => (viewMode === "grouped" ? groupPostsByTag(sortedPosts) : {}),
@@ -191,19 +213,25 @@ export const Blog = () => {
                                 <section aria-labelledby="blog-featured-title" className="mb-6">
                                     <h2 id="blog-featured-title" className="mb-3 text-xl font-semibold text-foreground">{t("pages.blog.featured")}</h2>
                                     <ul className="grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-3">
-                                        {featuredPosts.map((p, i) => <BlogCard key={p.slug} p={p} searchQuery="" index={i} stacked />)}
+                                        {featuredPosts.map((p, i) => <BlogCard key={p.slug} p={p} searchQuery="" index={i} />)}
                                     </ul>
                                 </section>
                             )}
                             {isDefaultView && viewMode !== "grouped" && <PopularPosts posts={allPosts} />}
-                            {featuredPosts.length > 0 && <h2 className="mb-1 text-xl font-semibold text-foreground">{t("pages.blog.allPosts")}</h2>}
-                            {viewMode === "list" ? (
-                            <ul className="flex flex-col gap-3 pb-4">
-                                {sortedPosts.map((p, i) => <BlogCard key={p.slug} p={p} searchQuery={debouncedQuery} index={i} />)}
+                            {featuredPosts.length > 0 && <h2 className="mb-3 text-xl font-semibold text-foreground">{t("pages.blog.allPosts")}</h2>}
+                            <div ref={listRef}>
+                            {viewMode === "list" ? (isDefaultView ? groupPostsByMonth(visiblePosts).map(({ month, posts }) => (
+                                <section key={month} className="blog-month" aria-labelledby={`blog-month-${month}`}>
+                                    <h3 id={`blog-month-${month}`}>{/^\d{4}-\d{2}$/.test(month) ? monthFormat.format(new Date(`${month}-01T00:00:00`)) : uiText("날짜 없음")}</h3>
+                                    <ul>{posts.map(p => <BlogCard key={p.slug} p={p} index={visiblePosts.indexOf(p)} compact />)}</ul>
+                                </section>
+                            )) : (
+                            <ul className="flex flex-col">
+                                {visiblePosts.map((p, i) => <BlogCard key={p.slug} p={p} searchQuery={debouncedQuery} index={i} />)}
                             </ul>
-                        ) : viewMode === "grid" ? (
-                            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pb-4">
-                                {sortedPosts.map((p, i) => <BlogCard key={p.slug} p={p} searchQuery={debouncedQuery} index={i} stacked />)}
+                        )) : viewMode === "grid" ? (
+                            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6">
+                                {visiblePosts.map((p, i) => <BlogCard key={p.slug} p={p} searchQuery={debouncedQuery} index={i} />)}
                             </ul>
                         ) : (
                             <div className="pb-4">
@@ -211,6 +239,12 @@ export const Blog = () => {
                                     <BlogGroupedView posts={groupedPosts} />
                                 </Suspense>
                             </div>
+                            )}
+                            </div>
+                            {viewMode !== "grouped" && remaining > 0 && (
+                                <button type="button" onClick={showMore} className="workbench-button mt-6 w-full">
+                                    {t("pages.blog.showMore", { count: Math.min(PAGE_SIZE, remaining), remaining })}
+                                </button>
                             )}
                             </>
                         )}

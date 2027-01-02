@@ -68,7 +68,8 @@
         "shortcutConflict": "Already used by '{{name}}'.",
         "shortcutSaveFailed": "Couldn't save the setting. It applies to this visit only.",
         "shortcutSaved": "Changed to {{combo}}.",
-        "shortcutsNote": "Shortcuts are saved in this browser. Click change, then press the key combo you want."
+        "shortcutsNote": "Shortcuts are saved in this browser. Click change, then press the key combo you want.",
+        "minimap": "Show minimap beside posts (wide screens)"
     },
     "footer": {
         "terminal": "Terminal"
@@ -260,7 +261,8 @@
                 "title": "Series: {{name}}",
                 "progress": "{{current}} of {{total}}"
             },
-            "seoDescription": "Geonho Kim's tech blog for web development — {{count}} posts in total"
+            "seoDescription": "Geonho Kim's tech blog for web development — {{count}} posts in total",
+            "showMore": "Show {{count}} more ({{remaining}} left)"
         },
         "resume": {
             "title": "Resume",
