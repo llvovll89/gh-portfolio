@@ -10,6 +10,7 @@ import { slugifyHeading } from "../../../utils/parseToc";
 import { scrollToHeading } from "../../../utils/scrollToHeading";
 import { isPlainLeftClick } from "../../../utils/isPlainLeftClick";
 import { DETAIL_SCROLL_ID } from "./Detail";
+import { MARKDOWN_CLASS } from "./markdownStyles";
 import { retryableLazy, useRetryableLazy } from "../../../hooks/useRetryableLazy";
 import { logger } from "../../../utils/logger";
 import type { CodeHighlighterProps } from "./CodeHighlighter";
@@ -76,7 +77,7 @@ function CodeBlock({ language, codeString }: { language: string; codeString: str
     };
 
     return (
-        <div className="relative group my-4 max-w-full overflow-hidden rounded-lg">
+        <div className={MARKDOWN_CLASS.codeBlock}>
             {/* 색이 입혀질 때 본문이 밀리거나 스크롤·포커스가 풀리지 않도록 pre·code 는 그대로 두고 안쪽 글자만 교체 (react-syntax-highlighter 와 같은 스타일) */}
             <pre
                 ref={preRef}
@@ -138,7 +139,6 @@ export const MarkdownRenderer = memo(({ content }: Props) => {
         highlighterFailed = false;
         codeHighlighterLoader.reset();
     }, []);
-    const overflowXStyle = `max-w-full break-words`;
     const idCounts = new Map<string, number>();
     const headingId = (children: unknown) => {
         const baseId = slugifyHeading(extractText(children));
@@ -146,21 +146,20 @@ export const MarkdownRenderer = memo(({ content }: Props) => {
         idCounts.set(baseId, count);
         return (count > 1 ? `${baseId}-${count}` : baseId) || undefined;
     };
-    const linkStyle = "text-primary underline underline-offset-4 text-[clamp(0.95rem,1.5vw,1.1rem)]";
 
     return (
-        <article lang="ko" className="w-full h-full flex flex-col bg-panel text-foreground md:p-4 p-3 rounded-[5px]">
+        <article lang="ko" className={MARKDOWN_CLASS.article}>
             <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
                 components={{
                     // 페이지 h1 은 Detail 의 글 제목 — 본문 `# ` 은 h2 로 내려 문서당 h1 하나 유지 (TOC·id 순번엔 미포함)
                     h1: ({ children, ...props }) => (
-                        <h2 {...domProps(props, `mt-6 mb-4 text-3xl font-bold ${overflowXStyle} text-[clamp(1.5rem,2.5vw,2.5rem)]`)}>{children}</h2>
+                        <h2 {...domProps(props, MARKDOWN_CLASS.h1)}>{children}</h2>
                     ),
                     // footnote 제목처럼 hast 가 id 를 가진 경우 그 id 를 유지
                     h2: ({ children, ...props }) => (
                         <h2
-                            {...domProps(props, `mt-6 mb-3 text-2xl font-bold ${overflowXStyle} text-[clamp(1.25rem,2vw,2rem)]`)}
+                            {...domProps(props, MARKDOWN_CLASS.h2)}
                             id={props.id ?? headingId(children)}
                         >
                             {children}
@@ -168,20 +167,20 @@ export const MarkdownRenderer = memo(({ content }: Props) => {
                     ),
                     h3: ({ children, ...props }) => (
                         <h3
-                            {...domProps(props, `mt-5 mb-2 text-xl font-semibold ${overflowXStyle} text-[clamp(1.1rem,1.5vw,1.5rem)]`)}
+                            {...domProps(props, MARKDOWN_CLASS.h3)}
                             id={props.id ?? headingId(children)}
                         >
                             {children}
                         </h3>
                     ),
                     p: (props) => (
-                        <p {...domProps(props, "my-3 leading-7 text-foreground text-[clamp(0.95rem,1.5vw,1.1rem)]")} />
+                        <p {...domProps(props, MARKDOWN_CLASS.p)} />
                     ),
                     a: ({ href, children, ...props }) => {
                         if (href?.startsWith("#")) {
                             return (
                                 <a
-                                    {...domProps(props, linkStyle)}
+                                    {...domProps(props, MARKDOWN_CLASS.a)}
                                     href={href}
                                     onClick={(e) => {
                                         if (!isPlainLeftClick(e)) return;
@@ -194,16 +193,16 @@ export const MarkdownRenderer = memo(({ content }: Props) => {
                             );
                         }
                         return (
-                            <a {...domProps(props, linkStyle)} href={href} target="_blank" rel="noreferrer">
+                            <a {...domProps(props, MARKDOWN_CLASS.a)} href={href} target="_blank" rel="noreferrer">
                                 {children}
                             </a>
                         );
                     },
-                    ul: (props) => <ul {...domProps(props, "my-3 list-disc pl-6")} />,
-                    ol: (props) => <ol {...domProps(props, "my-3 list-decimal pl-6")} />,
-                    li: (props) => <li {...domProps(props, "my-1")} />,
+                    ul: (props) => <ul {...domProps(props, MARKDOWN_CLASS.ul)} />,
+                    ol: (props) => <ol {...domProps(props, MARKDOWN_CLASS.ol)} />,
+                    li: (props) => <li {...domProps(props, MARKDOWN_CLASS.li)} />,
                     blockquote: (props) => (
-                        <blockquote {...domProps(props, "my-4 border-l-4 border-line pl-4 text-foreground text-[clamp(0.95rem,1.5vw,1.1rem)] italic")} />
+                        <blockquote {...domProps(props, MARKDOWN_CLASS.blockquote)} />
                     ),
                     // 코드 블록은 항상 <pre><code> 로 오므로 여기서 판단 — code 의 className 으로 구분하면 언어를 안 적은 블록이 인라인 코드가 되어 줄바꿈이 사라짐
                     pre: ({ children }) => {
@@ -212,23 +211,23 @@ export const MarkdownRenderer = memo(({ content }: Props) => {
                         return <CodeBlock language={language} codeString={extractText(children).replace(/\n$/, "")} />;
                     },
                     code: ({ children }) => (
-                        <code className="rounded bg-inset px-1.5 py-0.5 text-foreground text-[clamp(0.9rem,1.5vw,1rem)]">
+                        <code className={MARKDOWN_CLASS.code}>
                             {children}
                         </code>
                     ),
-                    hr: (props) => <hr {...domProps(props, "my-6 border-line")} />,
+                    hr: (props) => <hr {...domProps(props, MARKDOWN_CLASS.hr)} />,
                     img: (props) => (
-                        <img loading="lazy" {...domProps(props, "max-w-full h-auto rounded-lg my-4")} alt={props.alt ?? ""} />
+                        <img loading="lazy" {...domProps(props, MARKDOWN_CLASS.img)} alt={props.alt ?? ""} />
                     ),
                     table: (props) => (
-                        <div className="my-4 max-w-full overflow-x-auto scrolls">
-                            <table {...domProps(props, "w-full border-collapse text-[clamp(0.85rem,1.5vw,1rem)]")} />
+                        <div className={MARKDOWN_CLASS.tableWrap}>
+                            <table {...domProps(props, MARKDOWN_CLASS.table)} />
                         </div>
                     ),
                     th: (props) => (
-                        <th {...domProps(props, "border border-line bg-inset text-foreground px-3 py-2 text-left font-semibold whitespace-nowrap")} />
+                        <th {...domProps(props, MARKDOWN_CLASS.th)} />
                     ),
-                    td: (props) => <td {...domProps(props, "border border-line px-3 py-2 align-top text-foreground")} />,
+                    td: (props) => <td {...domProps(props, MARKDOWN_CLASS.td)} />,
                 }}
             >
                 {content}

@@ -1,7 +1,7 @@
 import { useRouteFocus } from "./hooks/useRouteFocus";
 import { useTranslation } from "react-i18next";
 import {Route, Routes, useLocation} from "react-router-dom";
-import {Suspense, useLayoutEffect} from "react";
+import {Suspense, useLayoutEffect, useRef} from "react";
 import {GlobalStateProvider} from "./context/GlobalState.context";
 import {TerminalContext} from "./context/TerminalState";
 import {KeyboardProvider} from "./context/KeyboardState.context";
@@ -20,14 +20,17 @@ import {Toast} from "./components/toast/Toast";
 import {StatusBar} from "./components/statusBar/StatusBar";
 import {useThemeStyle} from "./hooks/useThemeStyle";
 import {useMatchedRoute} from "./hooks/useMatchedRoute";
+import {isShowingPrerenderedArticle, removePrerendered} from "./utils/prerendered";
 
 // Suspense 경계 안에 두어 lazy 라우트가 실제로 커밋된 뒤에만 프리렌더 콘텐츠와 HTML 로딩 표시를 제거 (페인트 전 교체)
 function PrerenderedContentCleanup() {
+    const {pathname} = useLocation();
+    const entryPath = useRef(pathname);
     useLayoutEffect(() => {
-        document.getElementById("seo-content")?.remove();
-        // 이후 오류로 #root 가 비어도 로딩 표시가 다시 화면을 덮지 않게 함
-        document.getElementById("boot-loading")?.remove();
-    }, []);
+        // 이미 보이는 글은 앱이 본문까지 그린 뒤 Detail 이 교체. 그 전에 다른 페이지로 이동하면 여기서 제거
+        if (pathname === entryPath.current && isShowingPrerenderedArticle()) return;
+        removePrerendered();
+    }, [pathname]);
     return null;
 }
 

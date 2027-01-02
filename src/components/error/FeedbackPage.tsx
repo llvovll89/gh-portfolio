@@ -1,9 +1,13 @@
+import { useLayoutEffect } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { LuArrowLeft, LuArrowUpRight, LuHouse, LuRefreshCw } from "react-icons/lu";
+import { removePrerendered } from "../../utils/prerendered";
 
 export function FeedbackPage({ kind, onRetry, onHome, backTo }: { kind: "notFound" | "error" | "loadError"; onRetry?: () => void; onHome?: () => void; backTo?: string }) {
     const { t } = useTranslation();
+    // 글 페이지의 정적 본문이 오류 안내와 다시 시도 버튼을 덮지 않게 함
+    useLayoutEffect(removePrerendered, []);
     return <main id="main-content" tabIndex={-1} className="flex min-h-(--app-height) w-full items-center justify-center bg-base-navy px-5 py-12 text-foreground">
         <section className="w-full max-w-xl rounded-xl border border-line bg-panel p-6 sm:p-10" aria-labelledby="feedback-title">
             <p className="mb-5 font-mono text-sm text-primary">{kind === "notFound" ? "404.tsx" : "recovery.tsx"}</p>

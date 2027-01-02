@@ -16,7 +16,8 @@ const routes = [
     "/projects/kimgeonho-dev",
     "/profile",
     "/blog",
-    "/blog/" + encodeURIComponent("2026-05-04-WebSocket 완벽 정리"),
+    // vite preview 는 끝에 / 가 없으면 홈 HTML 을 돌려주므로, 미리 보이는 글 → 앱 글 교체까지 점검하도록 / 를 붙임
+    "/blog/" + encodeURIComponent("2026-05-04-WebSocket 완벽 정리") + "/",
     "/resume",
     "/uses",
     "/now",

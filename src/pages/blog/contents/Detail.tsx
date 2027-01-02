@@ -1,9 +1,11 @@
 import { useUiText } from "../../../hooks/useUiText";
-import {useMemo, useState, useEffect, useRef, useContext, startTransition, Suspense} from "react";
+import {useMemo, useState, useEffect, useLayoutEffect, useRef, useContext, startTransition, Suspense} from "react";
 import {useParams, Link, useNavigate} from "react-router-dom";
 import {loadAllPosts, loadPost, type BlogPost} from "../../../utils/loadAllPosts";
 import { useTranslation } from "react-i18next";
 import {MarkdownRenderer} from "./MarkdownRender";
+import {ARTICLE_CLASS, MOBILE_TAG_LIMIT} from "./markdownStyles";
+import {replacePrerenderedArticle} from "../../../utils/prerendered";
 import {parseToc} from "../../../utils/parseToc";
 import {getRelatedPosts} from "../../../utils/relatedPosts";
 import {getSeries} from "../../../utils/series";
@@ -30,8 +32,6 @@ import {projectPath, useProjects} from "../../projects/useProjects";
 
 // 빌드 타임에 결정되는 정적 데이터 — slug가 바뀔 때마다 재호출 방지
 const ALL_POSTS = loadAllPosts();
-
-const MOBILE_TAG_LIMIT = 3;
 
 // Detail 페이지 전용 스크롤 컨테이너 ID
 export const DETAIL_SCROLL_ID = "detail-content";
@@ -87,6 +87,12 @@ export const Detail = () => {
         if (!post) return [];
         // 본문에 직접 쓴 '목차' 제목은 사이드 목차와 중복되므로 제외
         return parseToc(post.body).filter(item => !/^(목차|table of contents|contents)$/i.test(item.text.trim()));
+    }, [post]);
+
+    // 정적 HTML 로 먼저 보여 주던 글을 본문이 준비된 순간에 페인트 전 교체 (App 은 글 페이지에서 제거를 여기에 맡김)
+    useLayoutEffect(() => {
+        const container = document.getElementById(DETAIL_SCROLL_ID);
+        if (post && container) replacePrerenderedArticle(container);
     }, [post]);
 
     // detail-content 자체가 스크롤 컨테이너 (h-dvh overflow-y-auto)
@@ -198,7 +204,7 @@ export const Detail = () => {
 
     // Contents 와 같은 위치·크기(헤더 아래, 사이드바 오른쪽)의 자체 스크롤 컨테이너 — 로딩 화면과 본문이 공유
     // 1400px(87.5rem — md 와 단위가 같아야 뒤에 정렬됨) 부터 오른쪽에 고정되는 미니맵(80px) 자리를 비워 목차·공유 버튼이 그 밑에 깔리지 않게 함
-    const detailSectionClass = `absolute right-0 overflow-y-auto scrolls flex flex-col p-4 sm:p-6 md:py-10 md:px-15 min-[87.5rem]:pr-27 bg-base-navy
+    const detailSectionClass = `absolute right-0 ${ARTICLE_CLASS.section}
                     ${isMobileSize ? "top-[69px] h-[calc(var(--app-height)-69px)] pb-[calc(var(--mobile-nav-height)+2.5rem)]" : "top-[68px] h-[calc(var(--app-height)-92px)]"}`;
     const detailSectionStyle = {width: `calc(100% - ${isMobileSize ? 0 : layoutState.resizeSidebarWidth}px)`};
 
@@ -244,15 +250,15 @@ export const Detail = () => {
                 className={detailSectionClass}
                 style={detailSectionStyle}
             >
-                <div className="mb-4 mx-auto w-full max-w-275">
+                <div className={ARTICLE_CLASS.back}>
                     <Link to="/blog" className="workbench-button">
                         <LuArrowLeft aria-hidden="true" />{t("routes.blog")}
                     </Link>
                 </div>
 
-                <header className="mb-6 mx-auto w-full max-w-275">
-                    <div className="flex items-start justify-between gap-3 sm:gap-4">
-                        <h1 lang="ko" className="max-w-[24em] break-keep text-[clamp(1.6rem,5vw,2.25rem)] font-bold leading-tight tracking-tight text-foreground">
+                <header className={ARTICLE_CLASS.header}>
+                    <div className={ARTICLE_CLASS.titleRow}>
+                        <h1 lang="ko" className={ARTICLE_CLASS.title}>
                             {post.title}
                         </h1>
                         <div className="shrink-0 pt-1">
@@ -264,14 +270,14 @@ export const Detail = () => {
                         </div>
                     </div>
 
-                    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm select-none text-muted">
-                        <span className="text-[clamp(0.75rem,1.5vw,0.9rem)]">
+                    <div className={ARTICLE_CLASS.meta}>
+                        <span className={ARTICLE_CLASS.metaText}>
                             {post.date || uiText("날짜 없음")}
                         </span>
                         {post.readingTime && (
                             <>
                                 <span className="text-muted">•</span>
-                                <span className="text-[clamp(0.75rem,1.5vw,0.9rem)]">
+                                <span className={ARTICLE_CLASS.metaText}>
                                     {t("pages.blog.readingMinutes", { count: parseInt(post.readingTime, 10) })}
                                 </span>
                             </>
@@ -285,11 +291,10 @@ export const Detail = () => {
                                 </span>
                             </>
                         )}
-                        {/* 모바일에서 태그가 여러 줄을 차지해 본문이 첫 화면 밖으로 밀리지 않도록 3개까지만 표시 */}
                         {post.tags?.map((tag, index) => (
                             <span
                                 key={tag}
-                                className={`rounded-md border border-line bg-panel text-foreground px-2 py-0.5 text-xs${index >= MOBILE_TAG_LIMIT ? " hidden sm:inline" : ""}`}
+                                className={`${ARTICLE_CLASS.tag}${index >= MOBILE_TAG_LIMIT ? " hidden sm:inline" : ""}`}
                             >
                                 {tag}
                             </span>
@@ -302,7 +307,7 @@ export const Detail = () => {
                     {post.summary ? (
                         <p
                             lang="ko"
-                            className={`mt-3 max-w-[68ch] break-keep text-muted ${post.type === "html" ? "leading-tight" : "leading-7"}`}
+                            className={`${ARTICLE_CLASS.summary} ${post.type === "html" ? "leading-tight" : "leading-7"}`}
                         >
                             {post.summary}
                         </p>
@@ -312,7 +317,7 @@ export const Detail = () => {
                 {series && (
                     <nav aria-labelledby="series-title" className="mb-6 mx-auto w-full max-w-275">
                         {/* 모바일은 본문이 먼저 보이도록 접힌 채 시작 (key 로 화면 크기가 바뀌면 기본 상태를 다시 적용) */}
-                        <details key={String(isMobileSize)} open={!isMobileSize} className="group max-w-190 rounded-[10px] border border-line bg-panel px-4 py-1">
+                        <details key={String(isMobileSize)} open={!isMobileSize} className={`group ${ARTICLE_CLASS.series}`}>
                             <summary className="flex min-h-11 cursor-pointer select-none list-none items-center justify-between gap-3 marker:content-none [&::-webkit-details-marker]:hidden">
                                 <h2 id="series-title" className="flex flex-wrap items-baseline gap-x-2 text-sm font-semibold text-foreground">
                                     <span lang="ko">{t("pages.blog.series.title", { name: series.name })}</span>
@@ -354,7 +359,7 @@ export const Detail = () => {
                 ) : (
                     <>
                         {tocItems.length > 0 && (
-                            <details className="xl:hidden mb-5 mx-auto w-full max-w-275 group rounded-[10px] border border-line bg-panel">
+                            <details className={`group ${ARTICLE_CLASS.toc}`}>
                                 <summary className="cursor-pointer select-none marker:content-none [&::-webkit-details-marker]:hidden px-4 min-h-11 text-sm font-semibold text-muted flex items-center justify-between">
                                     {uiText("목차")}<svg aria-hidden="true"
                                         xmlns="http://www.w3.org/2000/svg"
@@ -398,8 +403,8 @@ export const Detail = () => {
                             </details>
                         )}
                         {/* 본문 줄 길이를 80자 안쪽으로 유지하기 위해 본문 열 최대 폭을 제한 */}
-                        <div className="flex xl:gap-10 items-start mx-auto w-full max-w-275">
-                            <div className="flex-1 min-w-0 max-w-190">
+                        <div className={ARTICLE_CLASS.columns}>
+                            <div className={ARTICLE_CLASS.body}>
                                 <MarkdownRenderer content={post.body} />
                                 {linkedProject && (
                                     <section aria-labelledby="linked-project-title" className="mt-10">
