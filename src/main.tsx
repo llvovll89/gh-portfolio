@@ -28,3 +28,6 @@ const renderApp = () => createRoot(document.getElementById("root")!, {
     </BrowserRouter>
 );
 void i18nReady.then(renderApp, renderApp);
+
+// 글꼴 선언 92개는 첫 화면 표시를 막지 않게 따로 받음 (받기 전에는 기기 글꼴로 보임)
+void import("./styles/font.css");

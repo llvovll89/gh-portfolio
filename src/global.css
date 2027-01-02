@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "./styles/font.css";
 
 /* Blog colors follow the selected portfolio theme, not the OS preference. */
 @custom-variant blog-dark (&:where([data-blog-theme="dark"], [data-blog-theme="dark"] *));
@@ -429,6 +428,8 @@ body {
 .page-enter #main-content > :first-child {
     animation: pageEnter 320ms cubic-bezier(.22, 1, .36, 1) both;
 }
+/* 미리 그린 홈과 같은 자리에서 교체될 때 화면이 들썩이지 않게 함 (data-home 은 다른 페이지로 이동하면 App 이 지움) */
+:root[data-home] .page-enter #main-content > :first-child { animation: none; }
 @keyframes pageEnter {
     from { transform: translateY(8px); }
     to { transform: translateY(0); }

@@ -8,6 +8,8 @@ import sharp from "sharp";
 import type { Plugin, Rolldown } from "vite";
 import { projects } from "../src/pages/projects/projectData";
 import { previewImage, showcaseImage } from "../src/pages/projects/common/previewImage";
+import type { IconType } from "react-icons";
+import { LuArrowUpRight, LuFileText, LuMail } from "react-icons/lu";
 import images from "../src/generated/images.json";
 import koLocale from "../src/i18n/locales/ko.json";
 import enLocale from "../src/i18n/locales/en.json";
@@ -176,10 +178,11 @@ function modulePreloads(bundle: Rolldown.OutputBundle, modules: string[], templa
     return [...files].filter(file => !template.includes('"/' + file + '"')).map(file => '<link rel="modulepreload" fetchpriority="low" crossorigin href="/' + file + '">').join("");
 }
 
+const featuredProjects = projects.filter(project => project.featured).sort((a, b) => (a.featuredOrder ?? 99) - (b.featuredOrder ?? 99));
+
 /** 프로젝트 목록 첫 화면의 대표 이미지 — 글꼴 뒤로 밀리지 않게 HTML 에서 미리 받음 (대표 선정은 ProjectContentsCards 와 같은 규칙) */
-function featuredImagePreload(image: typeof previewImage) {
-    const [featured] = projects.filter(project => project.featured).sort((a, b) => (a.featuredOrder ?? 99) - (b.featuredOrder ?? 99));
-    const { src, sizes } = image(featured);
+function featuredImagePreload() {
+    const { src, sizes } = previewImage(featuredProjects[0]);
     const asset = images[src as keyof typeof images];
     return '<link rel="preload" as="image" fetchpriority="low" imagesrcset="' + escapeHtml(asset.srcSet) + '" imagesizes="' + escapeHtml(sizes) + '">';
 }
@@ -224,6 +227,30 @@ function articleHtml(post: BlogPost, posts: BlogPost[]) {
         + '</article>' + postNavigation(post, posts) + '</div>' + (hasToc ? '<div aria-hidden="true" class="hidden xl:block w-52 shrink-0"></div>' : "") + '</div>';
 }
 
+/**
+ * 홈(MainContents·HomeShowcase)의 첫 화면과 같은 구조 — 앱 JS 를 받는 동안 그대로 보이고, 앱이 준비되면 같은 자리에서 교체됨.
+ * 한국어 화면에서만 보이고(index.html), 다른 언어로 바꾼 방문자에게는 기존 로딩 표시가 나옴
+ */
+function homeHtml(extra: string) {
+    const { home, profile } = koLocale.pages;
+    const photo = images["/assets/images/kimgeonho/증명사진.png"];
+    const career = careers.find(item => item.active);
+    const status = career && home.status.replace("{{company}}", profile.personalHistory[career.company]);
+    const [project] = featuredProjects;
+    const { src, sizes } = showcaseImage(project);
+    const shot = images[src as keyof typeof images];
+    const button = (href: string, icon: IconType, label: string, primary = "") => '<a class="workbench-button' + primary + '" href="' + href + '">' + renderToStaticMarkup(createElement(icon, { "aria-hidden": true })) + ' ' + escapeHtml(label) + '</a>';
+    return '<article class="portfolio-home"><section class="home-intro"><div class="home-byline"><img src="' + escapeHtml(photo.src) + '" alt="" width="40" height="40"><p>Geonho Kim' + (status ? ' <span>' + escapeHtml(status) + '</span>' : '') + '</p></div>'
+        + '<h1>' + escapeHtml(home.headlineLine1) + ' <span>' + escapeHtml(home.headlineLine2) + '</span></h1>'
+        + '<div class="home-lead"><p class="home-summary">' + escapeHtml(home.summary) + '</p><div class="home-actions">' + button("/contact", LuMail, home.getInTouch, " workbench-button-primary") + button("/resume", LuFileText, home.viewResume) + '</div></div></section>'
+        // 탭은 앱이 있어야 바뀌므로 모양만 보여 줌
+        + '<section class="home-window"><div class="home-window-tabs" aria-hidden="true">' + featuredProjects.map((item, index) => '<button type="button" tabindex="-1"' + (index === 0 ? ' aria-selected="true"' : '') + '>' + escapeHtml(item.title) + '</button>').join("") + '</div>'
+        + '<div class="home-window-panel"><div class="home-window-shot"><img src="' + escapeHtml(shot.src) + '" srcset="' + escapeHtml(shot.srcSet) + '" sizes="' + escapeHtml(sizes) + '" alt="" width="' + shot.width + '" height="' + shot.height + '" fetchpriority="high"></div>'
+        + '<div class="home-window-info"><h2><a href="/projects/' + project.slug + '">' + escapeHtml(project.title) + '</a></h2><p>' + escapeHtml(project.description) + '</p>' + (project.outcome ? '<p class="home-window-outcome">' + escapeHtml(project.outcome) + '</p>' : '') + '<p class="home-window-stack">' + escapeHtml(project.skills.slice(0, 4).join(", ")) + '</p>'
+        + '<span class="home-window-more" aria-hidden="true">' + escapeHtml(koLocale.pages.projects.viewDetails) + ' ' + renderToStaticMarkup(createElement(LuArrowUpRight)) + '</span></div></div></section></article>'
+        + '<div class="sr-only">' + extra + '</div>';
+}
+
 export function seoPages(): Plugin {
     return {
         name: "static-search-pages",
@@ -250,7 +277,7 @@ export function seoPages(): Plugin {
             const projectLinks = projects.map(project => '<li><a href="/projects/' + project.slug + '">' + escapeHtml(project.title) + '</a><p>' + escapeHtml(project.description) + '</p></li>').join("");
             const blogLinks = posts.map(post => '<li><a href="/blog/' + encodeURIComponent(post.slug) + '">' + escapeHtml(post.title) + '</a><p>' + escapeHtml(post.summary ?? "") + '</p></li>').join("");
             const pages: Page[] = [
-                { pathname: "/", title: "김건호 | 풀스택 웹 개발자 포트폴리오", description: ko.pages.home.summary, content: '<h1>김건호 · 웹 개발자</h1><p>' + escapeHtml(ko.pages.home.summary) + '</p><h2>프로젝트</h2><ul>' + projectLinks + '</ul>', schema: { "@type": "WebSite", name: "김건호 포트폴리오", url: SITE_URL, author }, lastmod: latestModified },
+                { pathname: "/", title: "김건호 | 풀스택 웹 개발자 포트폴리오", description: ko.pages.home.summary, content: homeHtml('<h2>프로젝트</h2><ul>' + projectLinks + '</ul>'), schema: { "@type": "WebSite", name: "김건호 포트폴리오", url: SITE_URL, author }, lastmod: latestModified },
                 { pathname: "/projects", title: "프로젝트 | 김건호", description: "김건호의 웹 프로젝트와 기술 선택, 담당 역할, 구현 경험을 소개합니다.", content: '<h1>프로젝트</h1><ul>' + projectLinks + '</ul>', schema: { "@type": "CollectionPage", name: "프로젝트", url: absolute("/projects") } },
                 { pathname: "/blog", title: "블로그 | 김건호", description: "React, TypeScript, 백엔드, 개발 도구와 실무 개념을 기록하는 김건호의 기술 블로그입니다.", content: '<h1>기술 블로그</h1><ul>' + blogLinks + '</ul>', schema: { "@type": "Blog", name: "김건호 기술 블로그", url: absolute("/blog"), author }, lastmod: latestModified },
                 { pathname: "/profile", title: "프로필 | 김건호", description: ko.pages.profile.description.intro, content: '<h1>김건호 프로필</h1>' + Object.values(ko.pages.profile.description).map(text => '<p>' + escapeHtml(String(text)) + '</p>').join("") + '<a href="/resume">이력서</a>', schema: { "@type": "ProfilePage", mainEntity: author } },
@@ -300,12 +327,12 @@ export function seoPages(): Plugin {
                     meta('property="og:image:height"', "630");
                 }
                 const preloads = modulePreloads(bundle, [routeModule(page.pathname), ...(page.article ? [postSources.get(page.article.slug)!] : [])], template)
-                    + (page.pathname === "/" ? featuredImagePreload(showcaseImage) : page.pathname === "/projects" ? featuredImagePreload(previewImage) : "");
+                    + (page.pathname === "/projects" ? featuredImagePreload() : "");
                 html = html.replace('</head>', preloads + '<link rel="canonical" href="' + escapeHtml(url) + '"><meta name="robots" content="' + (preview ? 'noindex, nofollow' : 'index, follow') + '"><script id="seo-schema" type="application/ld+json" data-url="' + escapeHtml(url) + '">' + json(schema) + '</script></head>');
                 // #root 밖(형제)에 두어 createRoot가 지우지 않게 함 → 첫 라우트 커밋 시 App에서 제거 (index.html에서 시각적으로 숨김)
                 // 앱을 받지 못했을 때 화면에 안 보이는 링크보다 새로고침 버튼(#boot-reload)에 키보드가 먼저 닿도록 맨 뒤에 둠
-                const visible = page.article && page.article.type !== "html";
-                html = html.replace('</body>', () => '<main id="seo-content"' + (visible ? ' class="boot-article ' + ARTICLE_CLASS.section + '"' : '') + '>' + (visible ? page.content + nav.replace('<nav ', '<nav class="sr-only" ') : nav + page.content) + '</main></body>');
+                const visible = page.pathname === "/" ? "boot-page boot-home scrolls" : page.article && page.article.type !== "html" ? "boot-page boot-article " + ARTICLE_CLASS.section : "";
+                html = html.replace('</body>', () => '<main id="seo-content"' + (visible ? ' class="' + visible + '"' : '') + '>' + (visible ? page.content + nav.replace('<nav ', '<nav class="sr-only" ') : nav + page.content) + '</main></body>');
                 const dir = page.pathname === "/" ? outDir : path.join(outDir, decodeURIComponent(page.pathname));
                 fs.mkdirSync(dir, { recursive: true });
                 fs.writeFileSync(path.join(dir, "index.html"), html);
