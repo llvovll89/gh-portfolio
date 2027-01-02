@@ -394,7 +394,11 @@
             "metrics": [
                 "Korean font display cut from 10.3s to 1.1s on a slow connection (1.6 Mbps) with 6x CPU throttling",
                 "91 unit tests covering puzzle solutions, hints, and missing font glyphs"
-            ]
+            ],
+            "highlight": {
+                "value": "10.3s → 1.1s",
+                "label": "Time to show the Korean font on a slow connection (1.6 Mbps) with 6x CPU throttling"
+            }
         },
         "glance": {
             "title": "Glance PC Guide",
@@ -445,7 +449,11 @@
             "metrics": [
                 "Precache per update reduced from 173 files (5.5MB) to 24 files (895KB)",
                 "JS chunk holding the content data reduced from 202KB to 12KB"
-            ]
+            ],
+            "highlight": {
+                "value": "5.5MB → 895KB",
+                "label": "Precached per update (173 files → 24 files)"
+            }
         },
         "gh-arcade": {
             "scale": "Personal project",
@@ -468,9 +476,13 @@
                 "Make the turn-based strategy AI use the same command functions as the player so combat rules never fork"
             ],
             "metrics": [
-                "19 games on one platform, with gamepad support in the hub and every game",
-                "Artwork downloaded by the Three Kingdoms defense game's menu reduced from 10.4MB to 1.8MB"
-            ]
+                "Artwork downloaded by the Three Kingdoms defense game's menu reduced from 10.4MB to 1.8MB",
+                "19 games on one platform, with gamepad support in the hub and every game"
+            ],
+            "highlight": {
+                "value": "10.4MB → 1.8MB",
+                "label": "Artwork downloaded by the Three Kingdoms defense game's menu"
+            }
         },
         "hovie": {
             "scale": "Personal project",
@@ -493,7 +505,11 @@
             ],
             "metrics": [
                 "0 automated axe accessibility violations across 6 screens, including home, search, detail, and shared lists (October 2026)"
-            ]
+            ],
+            "highlight": {
+                "value": "0 violations",
+                "label": "Automated axe accessibility checks across 6 screens, including home, search, detail, and shared lists (October 2026)"
+            }
         },
         "run-river": {
             "scale": "Personal project",
@@ -537,7 +553,7 @@
             ],
             "decisions": [
                 "Split blog metadata from bodies at build time: listings ship metadata only, and bodies load lazily when a post opens",
-                "Keep the GitHub token in a Vercel function proxy and allowlist paths and query keys to minimize exposure",
+                "Keep the GitHub token in a Cloudflare Workers proxy and allowlist paths and query keys to minimize exposure",
                 "Verify comment passwords on the server with scrypt and store hashes in a collection clients cannot read"
             ],
             "metrics": [
@@ -545,7 +561,11 @@
                 "67 blog posts prerendered statically, each with a generated OG image",
                 "Audited against WCAG 2.2 AA and fixed 20+ issues including a keyboard trap, contrast, and labels",
                 "Available in Korean, English, and Japanese"
-            ]
+            ],
+            "highlight": {
+                "value": "328 → 45 files",
+                "label": "Precached by the PWA (2.1 MB → 1.8 MB)"
+            }
         },
         "meallog": {
             "scale": "Personal project",
@@ -598,7 +618,11 @@
             "metrics": [
                 "Initial JS for the home screen reduced from 408KB to 218KB (gzip, 47% less)",
                 "PWA install precache reduced from 1.8MB to 1.2MB"
-            ]
+            ],
+            "highlight": {
+                "value": "408KB → 218KB",
+                "label": "Initial JS for the home screen (gzip, 47% less)"
+            }
         }
     },
     "feedback": {

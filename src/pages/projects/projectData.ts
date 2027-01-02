@@ -28,6 +28,8 @@ export interface Project {
     decisions?: string[];
     /** 측정 가능한 결과 (수치 근거) */
     metrics?: string[];
+    /** 상세 상단에 크게 보여 줄 대표 수치 — metrics 의 첫 항목을 수치와 설명으로 나눈 것 */
+    highlight?: { value: string; label: string };
     /** 신호가 약한 프로젝트 — 목록 하단에 배치하고 홈에서 제외 */
     archived?: boolean;
     status?: "updating" | "incomplete";
@@ -63,6 +65,7 @@ export const projects = [
             "문제·규칙·힌트를 화면과 분리해, 풀 수 없는 문제나 답이 둘인 문제를 추가하면 테스트가 실패하도록 구성",
             "iPadOS 15.4와 Chrome 104까지 지원하고, 더 오래된 브라우저에는 깨진 화면 대신 업데이트 안내를 표시",
         ],
+        highlight: { value: "10.3초 → 1.1초", label: "느린 통신(1.6Mbps)과 CPU 6배 지연 조건에서 한글 글꼴이 표시되기까지" },
         metrics: [
             "느린 통신(1.6Mbps)과 CPU 6배 지연 조건에서 한글 글꼴 표시 10.3초 → 1.1초",
             "단위 테스트 91개로 문제 풀이와 힌트, 글꼴 누락 검사",
@@ -128,6 +131,7 @@ export const projects = [
             "모든 주제를 미리 받는 대신 앱 뼈대와 목록만 미리 받고, 한 번 연 주제만 저장해 오프라인에서 열리게 함",
             "일본어는 가나만 읽히면 단어 경계를 놓쳐 억양이 어색해지므로, 한자가 섞인 원문으로 읽게 함",
         ],
+        highlight: { value: "5.5MB → 895KB", label: "새 버전을 받을 때 미리 받는 양 (파일 173개 → 24개)" },
         metrics: [
             "새 버전을 받을 때 미리 받는 양 173개 파일 5.5MB → 24개 파일 895KB",
             "데이터가 든 JS 청크 202KB → 12KB",
@@ -156,9 +160,10 @@ export const projects = [
             "게임 규칙은 화면을 모르게 하고 난수를 시드로 주입해, 브라우저 없이 전투 결과와 미로 생성을 테스트",
             "턴제 전략의 AI도 플레이어와 같은 명령 함수를 쓰게 해 전투 규칙이 두 벌로 갈라지지 않게 함",
         ],
+        highlight: { value: "10.4MB → 1.8MB", label: "삼국 진형 디펜스 메뉴에서 받는 그림" },
         metrics: [
-            "19개 게임을 한 플랫폼에서 제공하고, 허브와 모든 게임에서 게임패드 지원",
             "삼국 진형 디펜스 메뉴에서 받는 그림 10.4MB → 1.8MB",
+            "19개 게임을 한 플랫폼에서 제공하고, 허브와 모든 게임에서 게임패드 지원",
         ],
     },
     {
@@ -192,6 +197,7 @@ export const projects = [
             "영화와 TV가 같은 숫자 ID를 쓸 수 있어 종류별로 문서를 나누고, 예전 기록은 원본을 남긴 채 옮김",
             "공유 목록은 계정과 별점을 뺀 고정 사본으로 만들어, 링크로 개인 기록이 드러나지 않게 함",
         ],
+        highlight: { value: "위반 0개", label: "홈·검색·상세·공유 목록 등 6개 화면의 axe 접근성 자동 검사 (2026년 10월)" },
         metrics: [
             "홈·검색·상세·공유 목록 등 6개 화면에서 axe 접근성 자동 검사 위반 0개 (2026년 10월)",
         ],
@@ -243,7 +249,7 @@ export const projects = [
             "VS Code UI 컨셉을 적용한 인터랙티브 포트폴리오 웹사이트입니다.",
         detailedDescription:
             "VS Code의 UI를 모티브로 제작한 포트폴리오 웹사이트입니다. 사이드바, 터미널, 단축키 등 개발 환경의 친숙한 인터페이스를 활용하여 독특한 사용자 경험을 제공합니다. 프로젝트 소개, 블로그 포스팅, GitHub 연동 기능을 포함하고 있으며, 다양한 테마와 키보드 단축키를 지원합니다.",
-        skills: ["React", "TypeScript", "Vite", "Tailwind CSS", "React Router", "Firebase", "i18next", "PWA", "Vercel"],
+        skills: ["React", "TypeScript", "Vite", "Tailwind CSS", "React Router", "Firebase", "i18next", "PWA", "Cloudflare Workers"],
         projectMembers: ["김건호"],
         role: "UX 설계, 프론트엔드, 콘텐츠 운영",
         challenge: "VS Code 콘셉트를 유지하면서 비개발자도 핵심 정보를 쉽게 찾을 수 있어야 했습니다.",
@@ -251,9 +257,10 @@ export const projects = [
         outcome: "개발 도구의 개성을 포트폴리오 탐색 경험으로 확장했습니다.",
         decisions: [
             "블로그 글은 빌드 타임에 메타데이터와 본문을 분리해 목록에는 메타만 싣고, 본문은 글에 진입할 때 지연 로드",
-            "GitHub 토큰은 Vercel 함수 프록시에만 두고 경로·쿼리를 화이트리스트로 검증해 노출 범위를 최소화",
+            "GitHub 토큰은 Cloudflare Workers 프록시에만 두고 경로·쿼리를 화이트리스트로 검증해 노출 범위를 최소화",
             "댓글 비밀번호는 서버에서 scrypt 해시로 검증하고, 해시는 클라이언트가 읽을 수 없는 컬렉션에 분리 저장",
         ],
+        highlight: { value: "328개 → 45개", label: "PWA가 미리 받는 파일 수 (2.1MB → 1.8MB)" },
         metrics: [
             "PWA precache 328개 → 45개 파일, 2.1MB → 1.8MB로 축소",
             "블로그 67편 정적 프리렌더 + 글마다 OG 이미지 자동 생성",
@@ -338,6 +345,7 @@ export const projects = [
             "차트·달력·엑셀 기능은 열 때만 받고, 첫 화면 용량이 정한 예산을 넘으면 빌드 검사가 실패하도록 구성",
             "여러 기기에서 동시에 고치면 덮어쓰지 않고, 항목별 버전을 비교해 충돌을 알림",
         ],
+        highlight: { value: "408KB → 218KB", label: "홈 화면 초기 JS (gzip 기준, 47% 감소)" },
         metrics: [
             "홈 화면 초기 JS 408KB → 218KB (gzip 기준, 47% 감소)",
             "PWA 설치 때 미리 받는 양 1.8MB → 1.2MB",

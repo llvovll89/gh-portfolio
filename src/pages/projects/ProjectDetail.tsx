@@ -51,6 +51,11 @@ export const ProjectDetail = () => {
 
     if (!project) return <FeedbackPage kind="notFound" backTo="/projects" />;
 
+    const { highlight } = project;
+    // "10.3초 → 1.1초" 는 개선 전 값을 흐리게 표시하고, 화살표가 없는 수치는 그대로 강조
+    const [after, before] = highlight?.value.split(" → ").reverse() ?? [];
+    const otherMetrics = project.metrics?.slice(highlight ? 1 : 0) ?? [];
+
     return <>
         <Header />
         <Aside />
@@ -58,22 +63,29 @@ export const ProjectDetail = () => {
             <article className="project-detail-page mx-auto w-full max-w-4xl px-2 pb-10 md:px-0">
                 <Link to="/projects" className="workbench-button mb-6"><LuArrowLeft aria-hidden="true" />{t("pages.projects.backToProjects")}</Link>
                 {project ? <>
-                    <header className="mb-6 flex flex-wrap items-start justify-between gap-4">
-                        <div><p className="mb-2 text-sm text-muted">{project.scale}</p><h1 className="text-3xl font-bold text-foreground">{project.title}</h1><p className="mt-3 max-w-2xl text-sm leading-7 text-muted">{project.description}</p></div>
-                        <button type="button" className="workbench-button" onClick={() => { void copyLink(); }}>{copyState === "copied" ? <LuCheck aria-hidden="true" /> : <LuLink aria-hidden="true" />}{t("pages.projects.copyLink")}</button>
+                    <header className="project-head">
+                        <h1>{project.title}</h1>
+                        <p>{project.description}</p>
                     </header>
-                    <p className="mb-3 text-sm text-muted" role="status">{copyState !== "idle" ? t(`pages.projects.${copyState === "copied" ? "linkCopied" : "copyError"}`) : ""}</p>
-                    <div className="mb-6 flex flex-wrap gap-3">
-                        <a href={project.link.repositoryUrl} className="workbench-button" target="_blank" rel="noreferrer"><SiGithub aria-hidden="true" />{t("pages.projects.viewRepository")}</a>
+                    <div className="flex flex-wrap gap-3">
                         {project.link.linkPaused
                             ? <span className="workbench-button workbench-button-paused" aria-disabled="true">{t("pages.projects.linkPaused")}</span>
                             : project.link.projectUrl && <a href={project.link.projectUrl} className="workbench-button workbench-button-primary" target="_blank" rel="noreferrer">{t("pages.projects.viewProject")}<LuArrowUpRight aria-hidden="true" /></a>}
+                        <a href={project.link.repositoryUrl} className="workbench-button" target="_blank" rel="noreferrer"><SiGithub aria-hidden="true" />{t("pages.projects.viewRepository")}</a>
+                        <button type="button" className="workbench-button" onClick={() => { void copyLink(); }}>{copyState === "copied" ? <LuCheck aria-hidden="true" /> : <LuLink aria-hidden="true" />}{t("pages.projects.copyLink")}</button>
                     </div>
+                    <p className="mt-3 text-sm text-muted empty:hidden" role="status">{copyState !== "idle" ? t(`pages.projects.${copyState === "copied" ? "linkCopied" : "copyError"}`) : ""}</p>
                     {/* 채용 담당자가 스크롤하지 않고도 성과를 보도록 측정 결과를 스크린샷보다 먼저 */}
                     {!!project.metrics?.length && (
                         <section className="project-keyresults" aria-labelledby="project-keyresults-title">
                             <h2 id="project-keyresults-title">{t("pages.projects.metrics")}</h2>
-                            <ul className="project-case-metrics">{project.metrics.map(item => <li key={item}>{item}</li>)}</ul>
+                            {highlight && (
+                                <p className="project-highlight">
+                                    <strong>{before && <><span>{before}</span> <i aria-hidden="true">→</i> </>}{after}</strong>
+                                    {highlight.label}
+                                </p>
+                            )}
+                            {otherMetrics.length > 0 && <ul>{otherMetrics.map(item => <li key={item}>{item}</li>)}</ul>}
                         </section>
                     )}
                     {/* 목록 카드와 이어지는 스크린샷을 먼저, 데스크톱 전체 화면이 따로 있으면 함께 보여줌 */}
