@@ -38,7 +38,9 @@ const BLOCKED = /firestore\.googleapis\.com|firebaseio\.com|googletagmanager\.co
 const IGNORED_CONSOLE = /ERR_FAILED|ERR_BLOCKED|net::|Firestore|firestore|Failed to load resource|BlogComments|GA_ID/;
 
 const channel = process.platform === "win32" ? "msedge" : "chrome";
-const browser = await chromium.launch({ channel, args: ["--no-sandbox"] });
+// SMOKE_BROWSER: 다른 실행 파일 경로 (예: 창을 만들지 않는 chrome-headless-shell)
+const executablePath = process.env.SMOKE_BROWSER;
+const browser = await chromium.launch({ ...(executablePath ? { executablePath } : { channel }), args: ["--no-sandbox"] });
 const results = [];
 
 for (const [themeName, { mode, viewport, colorScheme }] of Object.entries(themes)) {

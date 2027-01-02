@@ -21,16 +21,16 @@
 @font-face { font-family: "Hangul Fallback Noto"; font-weight: 600 900; src: local("Noto Sans KR Bold"), local("Noto Sans CJK KR Bold"), local("NotoSansCJKkr-Bold"); size-adjust: 93.9%; unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7A3; }
 body, #root { background: var(--surface); color: var(--text-primary); }
 .workbench-surface { background: var(--surface); color: var(--text-primary); }
-#main-content, .boot-home { padding-top: 32px; font-size: 14px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+#main-content, .boot-main { padding-top: 32px; font-size: 14px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
 #main-content.editor-content > section { max-width: 1180px; }
-:is(#main-content, .boot-home) h1 { font-weight: 700; letter-spacing: -.04em; }
+:is(#main-content, .boot-main) h1 { font-weight: 700; letter-spacing: -.04em; }
 /* 공통 페이지 헤더 (PageHeader) */
 .page-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
 .page-header-text { min-width: 0; max-width: 64ch; }
 .page-header h1 { font-size: var(--fs-title); line-height: 1.25; color: var(--text-primary); }
 .page-header p { margin-top: 10px; font-size: 15px; line-height: 1.75; color: var(--text-muted); word-break: keep-all; }
 .page-header-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-#main-content h2, #main-content h3 { letter-spacing: -.025em; }
+:is(#main-content, .boot-main) :is(h2, h3) { letter-spacing: -.025em; }
 :where(button, a, input, textarea, select, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 :where(input, textarea, select):focus-visible { outline-offset: 2px; }
 .portfolio-home { container-type: inline-size; width: 100%; max-width: 1240px; margin: 0 auto; padding: 24px 28px 48px; color: var(--text-primary); }
@@ -238,15 +238,15 @@ html:is([data-sidebar-dragging], [data-sidebar-instant]) :is(.desktop-sidebar, .
 @starting-style { .sidebar-sheet { translate: 0 100%; opacity: 0; } }
 /* 로딩 화면(index.html #boot-loading, RouteLoading)의 워크벤치 틀 — 앱이 그릴 자리에 같은 선을 미리 그려 화면이 툭 바뀌지 않게 함.
    선 색은 테마 변수 적용 전에도 보이도록 글자색에서 섞고, 사이드바 너비는 boot.js·RouteLoading 이 --boot-sidebar 로 넘김 */
-/* 앱을 받기 전에 보여 주는 글과 홈 첫 화면(build/seo.ts) — 앱의 #detail-content·#main-content 와 같은 자리. 웹폰트를 앞당겨 받지 않도록 기기에 있는 글꼴만 지정 */
+/* 앱을 받기 전에 보여 주는 글과 홈·프로젝트 상세의 첫 화면(build/seo.ts) — 앱의 #detail-content·#main-content 와 같은 자리. 웹폰트를 앞당겨 받지 않도록 기기에 있는 글꼴만 지정 */
 .boot-page { position: fixed; z-index: 51; top: calc(var(--safe-top) + 68px); right: 0; bottom: 24px; left: var(--boot-sidebar, 300px); font-family: "Pretendard", "Hangul Fallback Malgun", "Hangul Fallback Noto", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP", sans-serif; }
-.boot-home { overflow: hidden auto; padding-inline: 16px; background: var(--surface); color: var(--text-primary); }
+.boot-main { overflow: hidden auto; padding-inline: 16px; background: var(--surface); color: var(--text-primary); }
 .boot-home .home-summary { max-width: 438px; }
 .boot-article :is(pre, code) { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .boot-article :is(h2, h3) { scroll-margin-top: 80px; }
 /* 앱을 못 받았을 때 글은 계속 읽을 수 있게 두고, 안내와 새로고침 버튼만 아래쪽 띠로 보임 */
-:root[data-boot]:is(:has(.boot-article), [data-home]:lang(ko):has(.boot-home)) #boot-loading { inset: auto 0 0; z-index: 52; flex-direction: row; gap: 16px; padding: 12px 16px calc(12px + var(--safe-bottom)); border-top: 1px solid var(--line); }
-:root[data-boot]:is(:has(.boot-article), [data-home]:lang(ko):has(.boot-home)) .boot-chrome { display: none; }
+:root[data-boot]:is(:has(.boot-article), :lang(ko):has(.boot-main:not(.boot-home)), [data-home]:lang(ko):has(.boot-home)) #boot-loading { inset: auto 0 0; z-index: 52; flex-direction: row; gap: 16px; padding: 12px 16px calc(12px + var(--safe-bottom)); border-top: 1px solid var(--line); }
+:root[data-boot]:is(:has(.boot-article), :lang(ko):has(.boot-main:not(.boot-home)), [data-home]:lang(ko):has(.boot-home)) .boot-chrome { display: none; }
 :root[data-boot] #root:empty ~ .boot-page { bottom: calc(100px + var(--safe-bottom)); }
 .boot-layout { padding-left: calc(var(--boot-sidebar, 300px) + 1.5rem); }
 .boot-chrome > span { position: absolute; border: 0 solid color-mix(in srgb, currentColor 16%, transparent); }
@@ -257,8 +257,11 @@ html:is([data-sidebar-dragging], [data-sidebar-instant]) :is(.desktop-sidebar, .
 .boot-bottom { display: none; }
 @media (max-width: 639.98px) {
     .boot-layout { padding-left: 1.5rem; }
-    .boot-page { top: calc(var(--safe-top) + 69px); bottom: var(--mobile-nav-height); left: 0; }
-    .boot-home { padding-inline: 8px; }
+    /* 앱처럼 본문이 하단 메뉴 뒤까지 이어지게 함 — 영역이 다르면 같은 이미지가 교체될 때 더 크게 다시 그려진 것으로 측정됨 */
+    .boot-page { top: calc(var(--safe-top) + 69px); bottom: 0; left: 0; padding-bottom: calc(var(--mobile-nav-height) + 1.5rem); }
+    .boot-page::after { content: ""; position: fixed; inset: auto 0 0; height: var(--mobile-nav-height); border-top: 1px solid var(--line); background: var(--surface); }
+    :root[data-boot] .boot-page::after { display: none; }
+    .boot-main { padding-inline: 8px; }
     .boot-side, .boot-activity, .boot-status { display: none; }
     .boot-tabs { left: 0; height: 45px; }
     .boot-bottom { display: block; left: 0; right: 0; bottom: 0; height: var(--mobile-nav-height); border-top-width: 1px !important; }
@@ -367,7 +370,7 @@ html:is([data-sidebar-dragging], [data-sidebar-instant]) :is(.desktop-sidebar, .
     .contact-form { padding-top: 32px; border-top: 1px solid var(--line); }
 }
 @media (max-width: 767px) {
-    #main-content, .boot-home { padding-top: 20px; }
+    #main-content, .boot-main { padding-top: 20px; }
     .portfolio-home, .profile-page { padding: 10px 14px 32px; }
     .home-byline { margin-bottom: 16px; }
     .home-lead { flex-direction: column; align-items: stretch; margin-top: 16px; }

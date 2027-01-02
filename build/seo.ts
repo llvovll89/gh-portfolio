@@ -6,8 +6,12 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import sharp from "sharp";
 import type { Plugin, Rolldown } from "vite";
-import { projects } from "../src/pages/projects/projectData";
+import { projects, type Project } from "../src/pages/projects/projectData";
 import { featureImage, showcaseImage } from "../src/pages/projects/common/previewImage";
+import i18next from "i18next";
+import { I18nextProvider } from "react-i18next";
+import { StaticRouter } from "react-router-dom";
+import { ProjectHero } from "../src/pages/projects/common/ProjectHero";
 import type { IconType } from "react-icons";
 import { LuArrowUpRight, LuFileText, LuMail } from "react-icons/lu";
 import images from "../src/generated/images.json";
@@ -251,6 +255,18 @@ function homeHtml(extra: string) {
         + '<div class="sr-only">' + extra + '</div>';
 }
 
+const i18n = i18next.createInstance();
+void i18n.init({ lng: "ko", resources: { ko: { translation: koLocale } }, initAsync: false, interpolation: { escapeValue: false } });
+
+/** 프로젝트 상세의 첫 화면 — 앱과 같은 컴포넌트로 그림. 나머지 내용은 검색 엔진·스크린리더용으로만 넣음 */
+function projectHtml(project: Project, extra: string) {
+    const content = (koLocale.projectContent as Record<string, Partial<Project>>)[project.slug];
+    const hero = createElement(ProjectHero, { project: { ...project, ...content } });
+    return '<article class="project-detail-page mx-auto w-full max-w-4xl px-2 pb-10 md:px-0">'
+        + renderToStaticMarkup(createElement(I18nextProvider, { i18n }, createElement(StaticRouter, { location: "/projects/" + project.slug }, hero)))
+        + '</article><div class="sr-only">' + extra + '</div>';
+}
+
 export function seoPages(): Plugin {
     return {
         name: "static-search-pages",
@@ -292,7 +308,7 @@ export function seoPages(): Plugin {
                 { pathname: "/changelog", title: "변경 기록 | 김건호", description: ko.pages.changelog.description, content: '<h1>' + escapeHtml(ko.pages.changelog.title) + '</h1><p>' + escapeHtml(ko.pages.changelog.description) + '</p><a href="https://github.com/llvovll89/gh-portfolio/pulls?q=is%3Apr+is%3Amerged">GitHub PR 목록</a>' },
             ];
             for (const project of projects) {
-                pages.push({ pathname: "/projects/" + project.slug, title: project.title + " | 김건호", description: project.description, content: '<h1>' + escapeHtml(project.title) + '</h1><p>' + escapeHtml(project.detailedDescription) + '</p>' + (project.role ? '<h2>담당 범위</h2><p>' + escapeHtml(project.role) + '</p>' : '') + '<h2>기술 스택</h2><p>' + escapeHtml(project.skills.join(", ")) + '</p><a href="' + escapeHtml(project.link.repositoryUrl) + '">GitHub 저장소</a>' + (project.link.projectUrl ? '<a href="' + escapeHtml(project.link.projectUrl) + '">프로젝트 실행</a>' : ''), schema: { "@type": "CreativeWork", name: project.title, description: project.description, url: absolute("/projects/" + project.slug), image: absolute(project.image), creator: author } });
+                pages.push({ pathname: "/projects/" + project.slug, title: project.title + " | 김건호", description: project.description, content: projectHtml(project, '<p>' + escapeHtml(project.detailedDescription) + '</p>' + (project.role ? '<h2>담당 범위</h2><p>' + escapeHtml(project.role) + '</p>' : '') + '<h2>기술 스택</h2><p>' + escapeHtml(project.skills.join(", ")) + '</p>'), schema: { "@type": "CreativeWork", name: project.title, description: project.description, url: absolute("/projects/" + project.slug), image: absolute(project.image), creator: author } });
             }
             for (const post of posts) {
                 const pathname = "/blog/" + encodeURIComponent(post.slug);
@@ -335,7 +351,7 @@ export function seoPages(): Plugin {
                 html = html.replace('</head>', preloads + '<link rel="canonical" href="' + escapeHtml(url) + '"><meta name="robots" content="' + (preview ? 'noindex, nofollow' : 'index, follow') + '"><script id="seo-schema" type="application/ld+json" data-url="' + escapeHtml(url) + '">' + json(schema) + '</script></head>');
                 // #root 밖(형제)에 두어 createRoot가 지우지 않게 함 → 첫 라우트 커밋 시 App에서 제거 (index.html에서 시각적으로 숨김)
                 // 앱을 받지 못했을 때 화면에 안 보이는 링크보다 새로고침 버튼(#boot-reload)에 키보드가 먼저 닿도록 맨 뒤에 둠
-                const visible = page.pathname === "/" ? "boot-page boot-home scrolls" : page.article && page.article.type !== "html" ? "boot-page boot-article " + ARTICLE_CLASS.section : "";
+                const visible = page.pathname === "/" ? "boot-page boot-main boot-home scrolls" : page.pathname.startsWith("/projects/") ? "boot-page boot-main scrolls" : page.article && page.article.type !== "html" ? "boot-page boot-article " + ARTICLE_CLASS.section : "";
                 html = html.replace('</body>', () => '<main id="seo-content"' + (visible ? ' class="' + visible + '"' : '') + '>' + (visible ? page.content + nav.replace('<nav ', '<nav class="sr-only" ') : nav + page.content) + '</main>' + fontLink + '</body>');
                 const dir = page.pathname === "/" ? outDir : path.join(outDir, decodeURIComponent(page.pathname));
                 fs.mkdirSync(dir, { recursive: true });
