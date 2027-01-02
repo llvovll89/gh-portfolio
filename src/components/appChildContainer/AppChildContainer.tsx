@@ -1,5 +1,7 @@
 import { Suspense, useContext, useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router-dom";
+import { DEFAULT } from "../../routes/route";
 import { KeyboardContext } from "../../context/KeyboardState";
 import { useToast } from "../../context/ToastState";
 import { useKeyboardEvent } from "../../hooks/useKeyboardEvent";
@@ -25,11 +27,13 @@ export const AppChildContainer = () => {
     const commandPalette = useRetryableLazy(commandPaletteLoader);
     useKeyboardEvent();
     const isTouchDevice = useCheckedMobile();
+    const isHome = useLocation().pathname === DEFAULT;
     const uiText = useUiText();
 
     // VS Code 형태의 장치가 많아 첫 방문자가 길을 찾기 어려움 — 키보드 환경에서 한 번만 팔레트를 안내
     useEffect(() => {
-        if (isTouchDevice) return;
+        // 홈은 첫 화면의 프로젝트 창을 가리지 않도록 다음 페이지에서 안내
+        if (isTouchDevice || isHome) return;
         try {
             if (localStorage.getItem(PALETTE_HINT_STORAGE_KEY)) return;
         } catch {
@@ -41,7 +45,7 @@ export const AppChildContainer = () => {
             showToast(uiText("Tip: Ctrl+Shift+P 로 명령 팔레트를 열어 페이지를 빠르게 이동할 수 있어요."), "info");
         }, 2500);
         return () => clearTimeout(timer);
-    }, [isTouchDevice, showToast, uiText]);
+    }, [isTouchDevice, isHome, showToast, uiText]);
 
     useEffect(() => {
         return () => {

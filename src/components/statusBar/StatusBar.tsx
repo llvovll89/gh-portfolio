@@ -5,7 +5,6 @@ import {LayoutContext} from "../../context/LayoutContext";
 import {useCheckedMobileSize} from "../../hooks/useCheckedMobileSize";
 import {useMatchedRoute} from "../../hooks/useMatchedRoute";
 import {getFileIcon} from "../../constants/fileIcons";
-import {VSCODE_DARK} from "../../constants/vscodeTheme";
 import {useGitSummary} from "../../utils/gitSummary";
 
 // fullWidth: 사이드바가 없는 화면(블로그 글, 404)에서는 왼쪽 여백 없이 전체 너비로 표시
@@ -26,14 +25,12 @@ export const StatusBar = ({fullWidth = false}: {fullWidth?: boolean}) => {
         <div
             role="group"
             aria-label={uiText("상태 표시줄")}
-            className="fixed bottom-0 right-0 h-6 z-30 flex items-center justify-between px-3 text-2xs font-mono select-none"
+            className="fixed bottom-0 right-0 h-6 z-30 flex items-center justify-between px-3 border-t border-line bg-panel text-muted text-2xs font-mono select-none"
             style={{
                 // body 의 좌측 safe-area 여백만큼 줄여 사이드바 오른쪽에서 시작하고, 우측 노치 영역은 배경만 채우고 글자는 안쪽에
                 width: fullWidth ? "100%" : `calc(100% - ${layoutState.resizeSidebarWidth}px - env(safe-area-inset-left, 0px))`,
                 paddingRight: "calc(0.75rem + env(safe-area-inset-right, 0px))",
                 ...(fullWidth ? { paddingLeft: "calc(0.75rem + env(safe-area-inset-left, 0px))" } : {}),
-                backgroundColor: "#17659a",
-                color: VSCODE_DARK.statusBarFg,
             }}
         >
             <div className="flex items-center gap-3">
@@ -42,7 +39,7 @@ export const StatusBar = ({fullWidth = false}: {fullWidth?: boolean}) => {
                     main
                 </span>
                 {openCount > 0 && (
-                    <span className="opacity-90">⚠ {openCount} open</span>
+                    <span>⚠ {openCount} open</span>
                 )}
             </div>
             <div className="flex items-center gap-3">

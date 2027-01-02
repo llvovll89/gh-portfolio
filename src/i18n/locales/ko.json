@@ -8,7 +8,8 @@
         "settings": "설정"
     },
     "folder": {
-        "title": "탐색기"
+        "title": "탐색기",
+        "more": "그 외"
     },
     "search": {
         "title": "검색",
@@ -315,20 +316,17 @@
             "paletteDescription": "사이트 변경 기록 페이지로 이동합니다"
         },
         "home": {
-            "badge": "Full-stack Web Developer",
-            "headlineLine1": "사용 흐름과",
-            "headlineLine2": "유지보수성을 설계합니다.",
+            "headlineLine1": "글이 서툰 아이도, 신호 끊긴 산에서도",
+            "headlineLine2": "쓸 수 있게 만듭니다.",
             "summary": "React와 TypeScript를 중심으로 빠르고 일관된 웹 경험을 만들고, 제품을 안정적으로 운영하는 풀스택 웹 개발자 김건호입니다.",
-            "status": "{{company}} 재직 중 · 협업과 커리어 제안은 언제든 환영합니다",
-            "terminalPreview": "개발자 정보 터미널 미리보기",
+            "status": "{{company}} 재직 중, 협업과 커리어 제안은 언제든 환영합니다",
             "viewProjects": "프로젝트 보기",
             "getInTouch": "연락하기",
+            "viewResume": "이력서 보기",
             "featured": "대표 프로젝트",
             "moreWork": "다른 프로젝트",
             "recentPosts": "최근 글",
-            "allPosts": "블로그 전체 보기",
-            "viewProfile": "프로필 보기",
-            "codeLabel": "김건호 프로필을 코드로 표현한 미리보기"
+            "allPosts": "블로그 전체 보기"
         }
     },
     "routes": {

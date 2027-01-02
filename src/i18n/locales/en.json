@@ -8,7 +8,8 @@
         "settings": "Settings"
     },
     "folder": {
-        "title": "Explorer"
+        "title": "Explorer",
+        "more": "More"
     },
     "search": {
         "title": "Search",
@@ -315,20 +316,17 @@
             "paletteDescription": "Open the site changelog"
         },
         "home": {
-            "badge": "Full-stack Web Developer",
-            "headlineLine1": "I design user flows",
-            "headlineLine2": "built to stay maintainable.",
+            "headlineLine1": "Made for kids still learning to read,",
+            "headlineLine2": "and for trails with no signal.",
             "summary": "I'm Geonho Kim, a full-stack web developer building fast, consistent experiences with React and TypeScript, then keeping them reliable in production.",
-            "status": "Currently at {{company}} · Open to collaboration and career conversations",
-            "terminalPreview": "Developer profile terminal preview",
+            "status": "Currently at {{company}}. Open to collaboration and career conversations",
             "viewProjects": "View Projects",
             "getInTouch": "Get in Touch",
+            "viewResume": "View resume",
             "featured": "Featured projects",
             "moreWork": "Other projects",
             "recentPosts": "Recent writing",
-            "allPosts": "All posts",
-            "viewProfile": "View profile",
-            "codeLabel": "Code-style preview of Geonho Kim's profile"
+            "allPosts": "All posts"
         }
     },
     "routes": {

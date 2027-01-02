@@ -10,3 +10,9 @@ export const previewImage = (project: Project) => ({
         ? "(max-width: 639px) 200px, 260px"
         : "(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) 50vw, 520px",
 });
+
+/** 홈 첫 화면의 프로젝트 창 — 가로로 넓은 자리라 카드용 모바일 화면 대신 원본 화면을 사용. 홈 HTML 의 preload 와 공유 */
+export const showcaseImage = (project: Project) => ({
+    src: project.image,
+    sizes: "(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 65vw, 780px",
+});
