@@ -30,6 +30,9 @@ for (const url of urls) {
         assert.ok(html.includes('property="og:image" content="' + root + '/og/default.png"'), url + ": default OG image");
     }
     if (pathname.startsWith("/blog/")) {
+        // 앱 JS 를 받기 전에도 글이 보여야 함 (앱이 iframe 으로 여는 HTML 문서 글은 제외)
+        const isHtmlPost = pathname.startsWith("/blog/html-");
+        assert.equal(/<main id="seo-content" class="boot-article [\s\S]*<h1[\s\S]*<article/.test(html), !isHtmlPost, url + ": article visible before the app loads");
         const article = schema["@graph"].find(item => item["@type"] === "BlogPosting");
         assert.ok(article?.headline && article.author && article.mainEntityOfPage === url && article.dateModified, url + ": article schema");
         const ogImage = html.match(/property="og:image" content="([^"]+)"/)[1];

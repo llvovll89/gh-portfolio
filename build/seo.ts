@@ -9,9 +9,13 @@ import type { Plugin, Rolldown } from "vite";
 import { projects } from "../src/pages/projects/projectData";
 import { previewImage } from "../src/pages/projects/common/previewImage";
 import images from "../src/generated/images.json";
+import koLocale from "../src/i18n/locales/ko.json";
+import enLocale from "../src/i18n/locales/en.json";
+import jaLocale from "../src/i18n/locales/ja.json";
 import { careers } from "../src/pages/profile/careerData";
 import { parseMarkdownPost, parseHtmlPost, plainSummary, postOgImagePath, type BlogPost } from "../src/utils/postMetadata";
-import { slugifyHeading } from "../src/utils/parseToc";
+import { parseToc, slugifyHeading } from "../src/utils/parseToc";
+import { ARTICLE_CLASS, MARKDOWN_CLASS, MOBILE_TAG_LIMIT } from "../src/pages/blog/contents/markdownStyles";
 import { personSchema } from "../src/utils/personSchema";
 import { getSeries } from "../src/utils/series";
 import { getRelatedPosts } from "../src/utils/relatedPosts";
@@ -20,30 +24,46 @@ import { SITE_URL, SITE_HOST } from "../src/constants/site";
 export { SITE_URL };
 export const escapeHtml = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
-type HeadingProps = { node?: unknown; children?: React.ReactNode };
+const LANGUAGES = ["ko", "en", "ja"] as const;
+const locales = { ko: koLocale, en: enLocale, ja: jaLocale };
+type Locale = (typeof locales)[typeof LANGUAGES[number]];
+
+type HeadingProps = { node?: unknown; children?: React.ReactNode; className?: string };
 const headingText = (children: React.ReactNode): string =>
     typeof children === "string" || typeof children === "number" ? String(children)
         : Array.isArray(children) ? children.map(headingText).join("")
             : children && typeof children === "object" && "props" in children ? headingText((children as { props: { children?: React.ReactNode } }).props.children) : "";
 
-/** 클라이언트 MarkdownRender 와 같은 규칙(slugifyHeading + 중복 순번)으로 h2/h3 id 를 붙여 정적 HTML 의 목차 앵커가 동작하게 함 */
-function headingIdComponents() {
+/** 본문을 클라이언트 MarkdownRender 와 같은 모양·같은 heading id(slugifyHeading + 중복 순번)로 그려, 앱을 받기 전에도 같은 글이 보이고 목차 앵커가 동작하게 함 */
+function articleComponents() {
     const counts = new Map<string, number>();
+    const styled = (tag: string, name: keyof typeof MARKDOWN_CLASS) => ({ node, className, ...rest }: HeadingProps) => {
+        void node;
+        return createElement(tag, { ...rest, className: className ? MARKDOWN_CLASS[name] + " " + className : MARKDOWN_CLASS[name] });
+    };
     const heading = (tag: "h2" | "h3") => ({ node, children, ...rest }: HeadingProps) => {
         void node;
         const base = slugifyHeading(headingText(children));
         const count = (counts.get(base) ?? 0) + 1;
         counts.set(base, count);
         const id = (count > 1 ? base + "-" + count : base) || undefined;
-        return createElement(tag, { id, ...rest }, children);
+        return createElement(tag, { id, ...rest, className: MARKDOWN_CLASS[tag] }, children);
     };
     // 글의 수동 목차는 GitHub 식 `--` 앵커를 쓰므로 heading id 와 같은 규칙으로 정규화 (footnote 등 이미 규칙에 맞는 앵커는 그대로)
     const a = ({ node, href, children, ...rest }: HeadingProps & { href?: string }) => {
         void node;
         const anchor = href?.startsWith("#") ? "#" + slugifyHeading(decodeURIComponent(href.slice(1))) : href;
-        return createElement("a", { href: anchor, ...rest }, children);
+        return createElement("a", { href: anchor, ...(anchor?.startsWith("#") ? {} : { target: "_blank", rel: "noreferrer" }), ...rest, className: MARKDOWN_CLASS.a }, children);
     };
-    return { h2: heading("h2"), h3: heading("h3"), a };
+    const pre = ({ children }: HeadingProps) => createElement("div", { className: MARKDOWN_CLASS.codeBlock },
+        // 앱의 코드 상자(CodeBlock)와 같은 여백·글자 크기·줄 높이 — 앱으로 바뀔 때 아래 글이 밀리지 않게 함
+        createElement("pre", { tabIndex: 0, className: "bg-inset p-4 overflow-x-auto text-[clamp(0.85rem,1.5vw,0.95rem)] leading-normal" }, createElement("code", null, headingText(children).replace(/\n$/, ""))));
+    const table = (props: HeadingProps) => createElement("div", { className: MARKDOWN_CLASS.tableWrap }, styled("table", "table")(props));
+    return {
+        h1: styled("h2", "h1"), h2: heading("h2"), h3: heading("h3"), a, pre, table,
+        p: styled("p", "p"), ul: styled("ul", "ul"), ol: styled("ol", "ol"), li: styled("li", "li"), blockquote: styled("blockquote", "blockquote"),
+        code: styled("code", "code"), hr: styled("hr", "hr"), img: styled("img", "img"), th: styled("th", "th"), td: styled("td", "td"),
+    };
 }
 
 const absolute = (pathname: string) => new URL(pathname, SITE_URL).href;
@@ -173,6 +193,36 @@ function postNavigation(post: BlogPost, posts: BlogPost[]) {
     return list("시리즈", inSeries) + list("관련 글", getRelatedPosts(post, posts.filter(item => !inSeries.includes(item))));
 }
 
+/** 화면 언어에 맞는 문구만 보이게 세 언어를 함께 넣음 (index.html 의 .boot-text 규칙) */
+const bootText = (label: (locale: Locale) => string) => LANGUAGES.map(language => '<span class="boot-text" lang="' + language + '">' + escapeHtml(label(locales[language])) + '</span>').join("");
+
+/**
+ * 글 상세 화면(Detail)의 첫 화면과 같은 구조 — 앱 JS 를 받는 동안 이 HTML 이 그대로 보이고, 앱이 준비되면 같은 자리에서 교체됨.
+ * 앱이 있어야 동작하는 시리즈·목차·공유 버튼은 자리만 비워 둠. 머리 부분은 본문 검색 색인에서 제외
+ */
+function articleHtml(post: BlogPost, posts: BlogPost[]) {
+    const tags = post.tags ?? [];
+    const dot = '<span>•</span>';
+    const meta = [
+        '<time class="' + ARTICLE_CLASS.metaText + '" datetime="' + escapeHtml(post.date) + '">' + escapeHtml(post.date) + '</time>',
+        ...(post.readingTime ? [dot, '<span class="' + ARTICLE_CLASS.metaText + '">' + bootText(locale => locale.pages.blog.readingMinutes.replace("{{count}}", String(parseInt(post.readingTime, 10)))) + '</span>'] : []),
+        ...tags.map((tag, index) => '<span class="' + ARTICLE_CLASS.tag + (index >= MOBILE_TAG_LIMIT ? " hidden sm:inline" : "") + '">' + escapeHtml(tag) + '</span>'),
+        ...(tags.length > MOBILE_TAG_LIMIT ? ['<span class="text-xs sm:hidden">' + bootText(locale => locale.pages.blog.moreTags.replace("{{count}}", String(tags.length - MOBILE_TAG_LIMIT))) + '</span>'] : []),
+    ].join("");
+    const series = getSeries(post, posts);
+    const hasToc = parseToc(post.body).length > 0;
+    return '<div data-pagefind-ignore class="' + ARTICLE_CLASS.back + '"><a class="workbench-button" href="/blog"><span aria-hidden="true" class="inline-block w-[1em]">←</span>' + bootText(locale => locale.routes.blog) + '</a></div>'
+        + '<header class="' + ARTICLE_CLASS.header + '"><div class="' + ARTICLE_CLASS.titleRow + '"><h1 lang="ko" class="' + ARTICLE_CLASS.title + '">' + escapeHtml(post.title) + '</h1><span aria-hidden="true" class="w-17 shrink-0"></span></div>'
+        + '<div data-pagefind-ignore class="' + ARTICLE_CLASS.meta + '">' + meta + '</div>'
+        + (post.summary ? '<p data-pagefind-ignore lang="ko" class="' + ARTICLE_CLASS.summary + ' leading-7">' + escapeHtml(post.summary) + '</p>' : "") + '</header>'
+        // 시리즈 상자는 모바일에서 접힌 채(제목 줄 44px), 데스크톱에서 펼친 채(글마다 40px) 시작
+        + (series ? '<div aria-hidden="true" class="mb-6 mx-auto w-full max-w-275"><div class="' + ARTICLE_CLASS.series + '"><div class="h-11"></div><div class="hidden sm:block" style="height:' + (series.posts.length * 40 + 8) + 'px"></div></div></div>' : "")
+        + (hasToc ? '<div aria-hidden="true" class="' + ARTICLE_CLASS.toc + '"><div class="h-11"></div></div>' : "")
+        + '<div class="' + ARTICLE_CLASS.columns + '"><div class="' + ARTICLE_CLASS.body + '"><article lang="ko" class="' + MARKDOWN_CLASS.article + '">'
+        + renderToStaticMarkup(createElement(ReactMarkdown, { remarkPlugins: [remarkGfm], components: articleComponents(), children: post.body }))
+        + '</article>' + postNavigation(post, posts) + '</div>' + (hasToc ? '<div aria-hidden="true" class="hidden xl:block w-52 shrink-0"></div>' : "") + '</div>';
+}
+
 export function seoPages(): Plugin {
     return {
         name: "static-search-pages",
@@ -181,7 +231,7 @@ export function seoPages(): Plugin {
         async writeBundle(_options, bundle) {
             const outDir = path.resolve("dist");
             const template = fs.readFileSync(path.join(outDir, "index.html"), "utf8");
-            const ko = JSON.parse(fs.readFileSync("src/i18n/locales/ko.json", "utf8"));
+            const { ko } = locales;
             const posts: BlogPost[] = [];
             const postSources = new Map<string, string>();
             for (const [dir, extension, parse] of [
@@ -214,8 +264,11 @@ export function seoPages(): Plugin {
             }
             for (const post of posts) {
                 const pathname = "/blog/" + encodeURIComponent(post.slug);
-                const body = post.type === "html" ? '<p>' + escapeHtml(plainSummary(post.body, 1000000)) + '</p>' : renderToStaticMarkup(createElement(ReactMarkdown, { remarkPlugins: [remarkGfm], components: headingIdComponents(), children: post.body }));
-                pages.push({ pathname, title: post.title + " | 김건호", description: post.summary ?? post.title, article: post, lastmod: postModified(post), content: '<article><h1>' + escapeHtml(post.title) + '</h1><time datetime="' + escapeHtml(post.date) + '">' + escapeHtml(post.date) + '</time>' + body + '</article>' + postNavigation(post, posts), schema: { "@type": "BlogPosting", headline: post.title, description: post.summary, datePublished: post.date || undefined, dateModified: postModified(post), author, publisher: author, inLanguage: "ko", image: absolute(postOgImagePath(post.slug)), mainEntityOfPage: absolute(pathname), url: absolute(pathname) } });
+                // HTML 문서 글은 앱이 iframe 으로 보여 주므로 미리 보여 주지 않고 크롤러용 텍스트만 넣음
+                const content = post.type === "html"
+                    ? '<article><h1>' + escapeHtml(post.title) + '</h1><time datetime="' + escapeHtml(post.date) + '">' + escapeHtml(post.date) + '</time><p>' + escapeHtml(plainSummary(post.body, 1000000)) + '</p></article>' + postNavigation(post, posts)
+                    : articleHtml(post, posts);
+                pages.push({ pathname, title: post.title + " | 김건호", description: post.summary ?? post.title, article: post, lastmod: postModified(post), content, schema: { "@type": "BlogPosting", headline: post.title, description: post.summary, datePublished: post.date || undefined, dateModified: postModified(post), author, publisher: author, inLanguage: "ko", image: absolute(postOgImagePath(post.slug)), mainEntityOfPage: absolute(pathname), url: absolute(pathname) } });
             }
             const nav = '<nav aria-label="주요 메뉴">' + pages.filter(page => page.pathname.split("/").length <= 2).map(page => '<a href="' + page.pathname + '">' + escapeHtml(page.title.split(" |")[0]) + '</a>').join(' · ') + '</nav>';
             const preview = process.env.VERCEL_ENV === "preview";
@@ -250,7 +303,8 @@ export function seoPages(): Plugin {
                 html = html.replace('</head>', preloads + '<link rel="canonical" href="' + escapeHtml(url) + '"><meta name="robots" content="' + (preview ? 'noindex, nofollow' : 'index, follow') + '"><script id="seo-schema" type="application/ld+json" data-url="' + escapeHtml(url) + '">' + json(schema) + '</script></head>');
                 // #root 밖(형제)에 두어 createRoot가 지우지 않게 함 → 첫 라우트 커밋 시 App에서 제거 (index.html에서 시각적으로 숨김)
                 // 앱을 받지 못했을 때 화면에 안 보이는 링크보다 새로고침 버튼(#boot-reload)에 키보드가 먼저 닿도록 맨 뒤에 둠
-                html = html.replace('</body>', () => '<main id="seo-content">' + nav + page.content + '</main></body>');
+                const visible = page.article && page.article.type !== "html";
+                html = html.replace('</body>', () => '<main id="seo-content"' + (visible ? ' class="boot-article ' + ARTICLE_CLASS.section + '"' : '') + '>' + (visible ? page.content + nav.replace('<nav ', '<nav class="sr-only" ') : nav + page.content) + '</main></body>');
                 const dir = page.pathname === "/" ? outDir : path.join(outDir, decodeURIComponent(page.pathname));
                 fs.mkdirSync(dir, { recursive: true });
                 fs.writeFileSync(path.join(dir, "index.html"), html);

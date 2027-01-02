@@ -1,17 +1,17 @@
 /* One semantic palette for editor chrome and portfolio content.
    Shape rule: 10px media/panels, 6px controls, round portraits only. */
 :root {
-    --surface: #181b20; --surface-panel: #20242b; --surface-inset: #15181d;
-    --text-primary: #f3f6fa; --text-muted: #a4aab3; --text-inverse: #10151d;
-    --line: #ffffff26; --input-line: #77808c; --accent: #75b8e8; --on-accent: #10151d;
+    --surface: #181b20; --surface-panel: #22252a; --surface-inset: #15191f;
+    --text-primary: #f3f6fa; --text-muted: #adb0b4; --text-inverse: #10151d;
+    --line: #484b50; --input-line: #77808c; --accent: #75b8e8; --on-accent: #10151d;
     --error: #fda4af; --success: #86d9ad; --workbench-muted: var(--text-muted); --workbench-line: var(--line);
     /* Layer order: editor 20, status 30, sheets 50, dialogs/theme 100. */
     /* Type scale: 12 meta / 14 body / 17 item / 20 section / 28-36 page title. Weights: 400, 500, 600, 700. */
     --fs-title: clamp(28px, 2.4vw + 10px, 36px); --fs-section: 20px; --fs-item: 17px;
 }
-/* 앱 실행 전 로딩 표시용 밝은 모드 기본 색 — 앱이 뜨면 ThemeContext 의 인라인 값이 덮음 (themePalette 와 같은 값인지 테스트로 확인) */
+/* 앱 실행 전 화면용 밝은 모드 기본 색 — 앱이 뜨면 ThemeContext 의 인라인 값이 덮음 (themePalette 와 같은 값인지 테스트로 확인) */
 @media (prefers-color-scheme: light) {
-    :root { --surface: #f3f6fa; --text-primary: #10151d; --accent: #17659a; }
+    :root { --surface: #f3f6fa; --surface-panel: #edf0f4; --surface-inset: #f3f6fa; --text-primary: #10151d; --text-muted: #595d64; --line: #c1c5c9; --accent: #17659a; }
 }
 body, #root { background: var(--surface); color: var(--text-primary); }
 .workbench-surface { background: var(--surface); color: var(--text-primary); }
@@ -235,6 +235,14 @@ html:is([data-sidebar-dragging], [data-sidebar-instant]) :is(.desktop-sidebar, .
 @starting-style { .sidebar-sheet { translate: 0 100%; opacity: 0; } }
 /* 로딩 화면(index.html #boot-loading, RouteLoading)의 워크벤치 틀 — 앱이 그릴 자리에 같은 선을 미리 그려 화면이 툭 바뀌지 않게 함.
    선 색은 테마 변수 적용 전에도 보이도록 글자색에서 섞고, 사이드바 너비는 boot.js·RouteLoading 이 --boot-sidebar 로 넘김 */
+/* 앱을 받기 전에 보여 주는 글(build/seo.ts) — 앱의 #detail-content 와 같은 자리. 웹폰트를 앞당겨 받지 않도록 기기에 있는 글꼴만 지정 */
+.boot-article { position: fixed; z-index: 51; top: calc(var(--safe-top) + 68px); right: 0; bottom: 24px; left: var(--boot-sidebar, 300px); font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP", sans-serif; }
+.boot-article :is(pre, code) { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.boot-article :is(h2, h3) { scroll-margin-top: 80px; }
+/* 앱을 못 받았을 때 글은 계속 읽을 수 있게 두고, 안내와 새로고침 버튼만 아래쪽 띠로 보임 */
+:root[data-boot]:has(.boot-article) #boot-loading { inset: auto 0 0; z-index: 52; flex-direction: row; gap: 16px; padding: 12px 16px calc(12px + var(--safe-bottom)); border-top: 1px solid var(--line); }
+:root[data-boot]:has(.boot-article) .boot-chrome { display: none; }
+:root[data-boot] #root:empty ~ .boot-article { bottom: calc(100px + var(--safe-bottom)); }
 .boot-layout { padding-left: calc(var(--boot-sidebar, 300px) + 1.5rem); }
 .boot-chrome > span { position: absolute; border: 0 solid color-mix(in srgb, currentColor 16%, transparent); }
 .boot-side { left: 0; top: 0; bottom: 0; width: var(--boot-sidebar, 300px); border-right-width: 1px !important; }
@@ -244,6 +252,7 @@ html:is([data-sidebar-dragging], [data-sidebar-instant]) :is(.desktop-sidebar, .
 .boot-bottom { display: none; }
 @media (max-width: 639.98px) {
     .boot-layout { padding-left: 1.5rem; }
+    .boot-article { top: calc(var(--safe-top) + 69px); bottom: var(--mobile-nav-height); left: 0; }
     .boot-side, .boot-activity, .boot-status { display: none; }
     .boot-tabs { left: 0; height: 45px; }
     .boot-bottom { display: block; left: 0; right: 0; bottom: 0; height: var(--mobile-nav-height); border-top-width: 1px !important; }

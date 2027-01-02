@@ -34,9 +34,9 @@
 
   <link rel="alternate" type="application/rss+xml" title="김건호 블로그" href="/rss.xml" />
   <title>Geonho Kim</title>
-  <!-- 프리렌더된 #seo-content는 크롤러·스크린리더용 — 스타일 없는 텍스트가 첫 화면에 비치지 않도록 시각적으로만 숨김 (앱 첫 렌더 시 제거).
+  <!-- 글 페이지의 본문(.boot-article, 모양은 workbench.css)은 앱을 받기 전부터 그대로 보여 줌. 그 밖의 프리렌더된 #seo-content는 크롤러·스크린리더용 — 스타일 없는 텍스트가 첫 화면에 비치지 않도록 시각적으로만 숨김 (앱 첫 렌더 시 제거).
        보이지 않는 글이 웹폰트 조각(300KB 이상)을 앱 JS 보다 먼저 받게 하지 않도록 시스템 글꼴을 지정 -->
-  <style>#seo-content{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;font-family:system-ui,sans-serif}</style>
+  <style>#seo-content:not(.boot-article){position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;font-family:system-ui,sans-serif}</style>
   <!-- 앱 JS 를 받는 동안의 로딩 표시 — 앱이 #root 에 무언가 그리면 숨김. 받지 못하거나 늦어지면 boot.js 가 html 에 data-boot 를 붙여 안내와 새로고침 버튼으로 바꿈. 버튼 hover 배경은 앱 실행 전에 테마 색이 다 갖춰지지 않으므로 글자색에서 만듦. 글꼴은 웹폰트(Pretendard Variable)를 앞당겨 받지 않도록 기기에 있는 것만 지정 -->
   <style>#boot-loading{font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif}#root:not(:empty)~#boot-loading,.boot-text{display:none}:root:lang(ko) .boot-text[lang=ko],:root:lang(en) .boot-text[lang=en],:root:lang(ja) .boot-text[lang=ja]{display:inline}:root[data-boot] .boot-row{flex-direction:column;text-align:center}:root[data-boot] .boot-wait,:root:not([data-boot]) .boot-late,:root[data-boot=failed] .boot-spinner{display:none}#boot-reload:hover{background:color-mix(in srgb,currentColor 10%,transparent)}</style>
   <noscript><style>#boot-loading{display:none}</style></noscript>
