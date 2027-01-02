@@ -6,7 +6,8 @@ import { useTranslation } from "react-i18next";
 import {MarkdownRenderer} from "./MarkdownRender";
 import {ARTICLE_CLASS, MOBILE_TAG_LIMIT} from "./markdownStyles";
 import {replacePrerenderedArticle} from "../../../utils/prerendered";
-import {parseToc} from "../../../utils/parseToc";
+import {parseToc, stripManualToc} from "../../../utils/parseToc";
+import {useGeneralSettings} from "../../../hooks/useGeneralSettings";
 import {getRelatedPosts} from "../../../utils/relatedPosts";
 import {getSeries} from "../../../utils/series";
 import {scrollToHeading} from "../../../utils/scrollToHeading";
@@ -38,6 +39,7 @@ export const DETAIL_SCROLL_ID = "detail-content";
 
 export const Detail = () => {
     const uiText = useUiText();
+    const {minimap} = useGeneralSettings();
     const {slug} = useParams<{slug: string}>();
     const navigate = useNavigate();
     const { t } = useTranslation();
@@ -83,11 +85,11 @@ export const Detail = () => {
     const projects = useProjects();
     const linkedProject = metadata?.project ? projects.find(project => project.slug === metadata.project) : undefined;
 
+    const body = useMemo(() => stripManualToc(post?.body ?? ""), [post]);
     const tocItems = useMemo(() => {
         if (!post) return [];
-        // 본문에 직접 쓴 '목차' 제목은 사이드 목차와 중복되므로 제외
-        return parseToc(post.body).filter(item => !/^(목차|table of contents|contents)$/i.test(item.text.trim()));
-    }, [post]);
+        return parseToc(body);
+    }, [post, body]);
 
     // 정적 HTML 로 먼저 보여 주던 글을 본문이 준비된 순간에 페인트 전 교체 (App 은 글 페이지에서 제거를 여기에 맡김)
     useLayoutEffect(() => {
@@ -203,8 +205,8 @@ export const Detail = () => {
     }, [prevPost, nextPost, navigate]);
 
     // Contents 와 같은 위치·크기(헤더 아래, 사이드바 오른쪽)의 자체 스크롤 컨테이너 — 로딩 화면과 본문이 공유
-    // 1400px(87.5rem — md 와 단위가 같아야 뒤에 정렬됨) 부터 오른쪽에 고정되는 미니맵(80px) 자리를 비워 목차·공유 버튼이 그 밑에 깔리지 않게 함
-    const detailSectionClass = `absolute right-0 ${ARTICLE_CLASS.section}
+    // 미니맵을 켰으면 1400px(87.5rem — md 와 단위가 같아야 뒤에 정렬됨) 부터 오른쪽에 고정되는 미니맵(80px) 자리를 비워 목차·공유 버튼이 그 밑에 깔리지 않게 함
+    const detailSectionClass = `absolute right-0 ${ARTICLE_CLASS.section}${minimap ? " min-[87.5rem]:pr-27" : ""}
                     ${isMobileSize ? "top-[69px] h-[calc(var(--app-height)-69px)] pb-[calc(var(--mobile-nav-height)+2.5rem)]" : "top-[68px] h-[calc(var(--app-height)-92px)]"}`;
     const detailSectionStyle = {width: `calc(100% - ${isMobileSize ? 0 : layoutState.resizeSidebarWidth}px)`};
 
@@ -405,7 +407,7 @@ export const Detail = () => {
                         {/* 본문 줄 길이를 80자 안쪽으로 유지하기 위해 본문 열 최대 폭을 제한 */}
                         <div className={ARTICLE_CLASS.columns}>
                             <div className={ARTICLE_CLASS.body}>
-                                <MarkdownRenderer content={post.body} />
+                                <MarkdownRenderer content={body} />
                                 {linkedProject && (
                                     <section aria-labelledby="linked-project-title" className="mt-10">
                                         <h2 id="linked-project-title" className="mb-3 text-base font-bold text-foreground">
@@ -507,10 +509,12 @@ export const Detail = () => {
                                 <TableOfContents items={tocItems} />
                             )}
                         </div>
-                        <Minimap
-                            content={post.body}
-                            scrollContainerId={DETAIL_SCROLL_ID}
-                        />
+                        {minimap && (
+                            <Minimap
+                                content={body}
+                                scrollContainerId={DETAIL_SCROLL_ID}
+                            />
+                        )}
                     </>
                 )}
 

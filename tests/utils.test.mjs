@@ -21,8 +21,8 @@ function loadTypeScript(file) {
     return exports;
 }
 
-const { parseToc, slugifyHeading } = loadTypeScript("src/utils/parseToc.ts");
-const { sortPosts, filterPosts, extractAllCategories, getTagCounts } = loadTypeScript("src/utils/blogFilters.ts");
+const { parseToc, slugifyHeading, stripManualToc } = loadTypeScript("src/utils/parseToc.ts");
+const { sortPosts, filterPosts, extractAllCategories, getTagCounts, groupPostsByMonth } = loadTypeScript("src/utils/blogFilters.ts");
 const { getCliSuggestions, runCliCommand } = loadTypeScript("src/utils/runCliCommand.ts");
 const { parseMarkdownPost, parseHtmlPost, validatePost } = loadTypeScript("src/utils/postMetadata.ts");
 
@@ -140,4 +140,17 @@ test("sidebar search ranks only routes whose name matches the query", () => {
     assert.equal(scoreRoute("blog", ["react"], "react", {}, "/blog"), 0);
     assert.ok(scoreRoute("blog", ["bl"], "bl", {}, "/blog") > 0);
     assert.ok(scoreRoute("projects", ["proj"], "proj", {}, "/projects") > scoreRoute("profile", ["proj"], "proj", {}, "/profile"));
+});
+
+test("the hand-written contents list is hidden without touching the rest of the post", () => {
+    assert.equal(stripManualToc("소개\n\n## 목차\n\n1. [가](#가)\n\n---\n\n## 가\n본문"), "소개\n\n\n## 가\n본문");
+    assert.equal(stripManualToc("## 목차\n- 가\n## 가\n본문"), "## 가\n본문");
+    const code = "```md\n## 목차\n- 가\n```\n## 가";
+    assert.equal(stripManualToc(code), code);
+    assert.equal(stripManualToc("## 목차 만들기\n본문"), "## 목차 만들기\n본문");
+});
+
+test("posts are grouped by month in the given order", () => {
+    const posts = ["2026-07-02", "2026-07-01", "2026-06-18"].map(date => ({ date }));
+    assert.deepEqual(groupPostsByMonth(posts).map(group => [group.month, group.posts.length]), [["2026-07", 2], ["2026-06", 1]]);
 });

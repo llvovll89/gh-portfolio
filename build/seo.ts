@@ -14,7 +14,7 @@ import enLocale from "../src/i18n/locales/en.json";
 import jaLocale from "../src/i18n/locales/ja.json";
 import { careers } from "../src/pages/profile/careerData";
 import { parseMarkdownPost, parseHtmlPost, plainSummary, postOgImagePath, type BlogPost } from "../src/utils/postMetadata";
-import { parseToc, slugifyHeading } from "../src/utils/parseToc";
+import { parseToc, slugifyHeading, stripManualToc } from "../src/utils/parseToc";
 import { ARTICLE_CLASS, MARKDOWN_CLASS, MOBILE_TAG_LIMIT } from "../src/pages/blog/contents/markdownStyles";
 import { personSchema } from "../src/utils/personSchema";
 import { getSeries } from "../src/utils/series";
@@ -210,7 +210,8 @@ function articleHtml(post: BlogPost, posts: BlogPost[]) {
         ...(tags.length > MOBILE_TAG_LIMIT ? ['<span class="text-xs sm:hidden">' + bootText(locale => locale.pages.blog.moreTags.replace("{{count}}", String(tags.length - MOBILE_TAG_LIMIT))) + '</span>'] : []),
     ].join("");
     const series = getSeries(post, posts);
-    const hasToc = parseToc(post.body).length > 0;
+    const body = stripManualToc(post.body);
+    const hasToc = parseToc(body).length > 0;
     return '<div data-pagefind-ignore class="' + ARTICLE_CLASS.back + '"><a class="workbench-button" href="/blog"><span aria-hidden="true" class="inline-block w-[1em]">←</span>' + bootText(locale => locale.routes.blog) + '</a></div>'
         + '<header class="' + ARTICLE_CLASS.header + '"><div class="' + ARTICLE_CLASS.titleRow + '"><h1 lang="ko" class="' + ARTICLE_CLASS.title + '">' + escapeHtml(post.title) + '</h1><span aria-hidden="true" class="w-17 shrink-0"></span></div>'
         + '<div data-pagefind-ignore class="' + ARTICLE_CLASS.meta + '">' + meta + '</div>'
@@ -219,7 +220,7 @@ function articleHtml(post: BlogPost, posts: BlogPost[]) {
         + (series ? '<div aria-hidden="true" class="mb-6 mx-auto w-full max-w-275"><div class="' + ARTICLE_CLASS.series + '"><div class="h-11"></div><div class="hidden sm:block" style="height:' + (series.posts.length * 40 + 8) + 'px"></div></div></div>' : "")
         + (hasToc ? '<div aria-hidden="true" class="' + ARTICLE_CLASS.toc + '"><div class="h-11"></div></div>' : "")
         + '<div class="' + ARTICLE_CLASS.columns + '"><div class="' + ARTICLE_CLASS.body + '"><article lang="ko" class="' + MARKDOWN_CLASS.article + '">'
-        + renderToStaticMarkup(createElement(ReactMarkdown, { remarkPlugins: [remarkGfm], components: articleComponents(), children: post.body }))
+        + renderToStaticMarkup(createElement(ReactMarkdown, { remarkPlugins: [remarkGfm], components: articleComponents(), children: body }))
         + '</article>' + postNavigation(post, posts) + '</div>' + (hasToc ? '<div aria-hidden="true" class="hidden xl:block w-52 shrink-0"></div>' : "") + '</div>';
 }
 

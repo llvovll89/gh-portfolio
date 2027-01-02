@@ -68,7 +68,8 @@
         "shortcutConflict": "すでに「{{name}}」で使われています。",
         "shortcutSaveFailed": "設定を保存できませんでした。今回のアクセスでのみ適用されます。",
         "shortcutSaved": "{{combo}}に変更しました。",
-        "shortcutsNote": "ショートカットはこのブラウザに保存されます。変更を押してから、使いたいキーの組み合わせを押してください。"
+        "shortcutsNote": "ショートカットはこのブラウザに保存されます。変更を押してから、使いたいキーの組み合わせを押してください。",
+        "minimap": "記事の横にミニマップを表示（広い画面）"
     },
     "footer": {
         "terminal": "ターミナル"
@@ -260,7 +261,8 @@
                 "title": "シリーズ: {{name}}",
                 "progress": "{{current}} / {{total}}"
             },
-            "seoDescription": "Web開発者キム・ゴンホの技術ブログ — 全{{count}}件の記事"
+            "seoDescription": "Web開発者キム・ゴンホの技術ブログ — 全{{count}}件の記事",
+            "showMore": "さらに{{count}}件表示（残り{{remaining}}件）"
         },
         "resume": {
             "title": "履歴書",

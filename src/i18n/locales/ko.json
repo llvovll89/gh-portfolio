@@ -68,7 +68,8 @@
         "shortcutConflict": "이미 '{{name}}'에서 사용 중인 단축키예요.",
         "shortcutSaveFailed": "설정을 저장하지 못했어요. 이번 접속에서만 적용됩니다.",
         "shortcutSaved": "{{combo}}(으)로 변경했어요.",
-        "shortcutsNote": "단축키는 이 브라우저에 저장됩니다. '변경'을 누른 뒤 원하는 키 조합을 누르세요."
+        "shortcutsNote": "단축키는 이 브라우저에 저장됩니다. '변경'을 누른 뒤 원하는 키 조합을 누르세요.",
+        "minimap": "글 옆에 미니맵 표시 (넓은 화면)"
     },
     "footer": {
         "terminal": "터미널"
@@ -260,7 +261,8 @@
                 "title": "시리즈: {{name}}",
                 "progress": "{{current}} / {{total}}"
             },
-            "seoDescription": "웹 개발자 김건호의 기술 블로그 — 총 {{count}}개의 포스트"
+            "seoDescription": "웹 개발자 김건호의 기술 블로그 — 총 {{count}}개의 포스트",
+            "showMore": "{{count}}편 더 보기 (남은 글 {{remaining}}편)"
         },
         "resume": {
             "title": "이력서",

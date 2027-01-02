@@ -2,9 +2,11 @@ import { SETTINGS_BADGE_STORAGE_KEY, SETTINGS_STORAGE_KEY, SETTINGS_UPDATED_EVEN
 
 export interface GeneralSettings {
     language: string;
+    /** 글 옆 미니맵 — 목차와 겹쳐 기본은 끔 */
+    minimap: boolean;
 }
 
-const DEFAULT_SETTINGS: GeneralSettings = { language: "ko" };
+const DEFAULT_SETTINGS: GeneralSettings = { language: "ko", minimap: false };
 
 function readRaw(): string | null {
     try {
@@ -21,6 +23,14 @@ function parse(raw: string | null): GeneralSettings {
     } catch {
         return DEFAULT_SETTINGS;
     }
+}
+
+let cached: { raw: string | null; value: GeneralSettings } | null = null;
+/** 저장된 값이 그대로면 같은 객체를 돌려줌 (useSyncExternalStore 용) */
+export function getGeneralSettings(): GeneralSettings {
+    const raw = readRaw();
+    if (!cached || cached.raw !== raw) cached = { raw, value: parse(raw) };
+    return cached.value;
 }
 
 /**
