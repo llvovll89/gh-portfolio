@@ -4,6 +4,8 @@ date: 2026-03-02
 summary: AI Workflow를 정리한 글 입니다.
 tags: [LLM, AI, Agent]
 category: AI
+series: Core Concepts
+seriesOrder: 3
 ---
 
 # AI Workflow Core Concepts

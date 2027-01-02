@@ -246,6 +246,12 @@
             "loadError": "글을 불러오지 못했습니다. 다시 시도해 주세요.",
             "readingMinutes": "{{count}}분 읽기",
             "featured": "대표 글",
+            "popular": "많이 읽은 글",
+            "viewsLabel": "조회수",
+            "series": {
+                "title": "시리즈: {{name}}",
+                "progress": "{{current}} / {{total}}"
+            },
             "seoDescription": "웹 개발자 김건호의 기술 블로그 — 총 {{count}}개의 포스트"
         },
         "resume": {

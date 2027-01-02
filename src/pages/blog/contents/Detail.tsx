@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import {MarkdownRenderer} from "./MarkdownRender";
 import {parseToc} from "../../../utils/parseToc";
 import {getRelatedPosts} from "../../../utils/relatedPosts";
+import {getSeries} from "../../../utils/series";
 import {scrollToHeading} from "../../../utils/scrollToHeading";
 import {isPlainLeftClick} from "../../../utils/isPlainLeftClick";
 import {TableOfContents} from "./TableOfContents";
@@ -70,7 +71,13 @@ export const Detail = () => {
         };
     }, [slug]);
 
-    const relatedPosts = useMemo(() => (metadata ? getRelatedPosts(metadata, ALL_POSTS) : []), [metadata]);
+    const series = useMemo(() => (metadata ? getSeries(metadata, ALL_POSTS) : null), [metadata]);
+    // 시리즈 목차에 이미 나온 글은 관련 글에서 빼 같은 링크가 두 번 보이지 않게 함
+    const relatedPosts = useMemo(() => {
+        if (!metadata) return [];
+        const inSeries = new Set(series?.posts.map(item => item.slug));
+        return getRelatedPosts(metadata, ALL_POSTS.filter(item => !inSeries.has(item.slug) || item.slug === metadata.slug));
+    }, [metadata, series]);
     const projects = useProjects();
     const linkedProject = metadata?.project ? projects.find(project => project.slug === metadata.project) : undefined;
 
@@ -294,6 +301,34 @@ export const Detail = () => {
                         </p>
                     ) : null}
                 </header>
+
+                {series && (
+                    <nav aria-labelledby="series-title" className="mb-6 mx-auto w-full max-w-275">
+                        <div className="max-w-190 rounded-[10px] border border-line bg-panel px-4 py-3">
+                            <h2 id="series-title" className="flex flex-wrap items-baseline gap-x-2 text-sm font-semibold text-foreground">
+                                <span lang="ko">{t("pages.blog.series.title", { name: series.name })}</span>
+                                <span className="font-normal tabular-nums text-muted">{t("pages.blog.series.progress", { current: series.index + 1, total: series.posts.length })}</span>
+                            </h2>
+                            <ol className="mt-1">
+                                {series.posts.map((item, index) => (
+                                    <li key={item.slug}>
+                                        {index === series.index ? (
+                                            <span aria-current="page" className="flex min-h-10 items-center gap-3 text-sm font-semibold text-primary">
+                                                <span aria-hidden="true" className="w-4 shrink-0 tabular-nums">{index + 1}</span>
+                                                <span lang="ko">{item.title}</span>
+                                            </span>
+                                        ) : (
+                                            <Link to={`/blog/${item.slug}`} className="flex min-h-10 items-center gap-3 text-sm text-muted transition-colors hover:text-foreground">
+                                                <span aria-hidden="true" className="w-4 shrink-0 tabular-nums">{index + 1}</span>
+                                                <span lang="ko">{item.title}</span>
+                                            </Link>
+                                        )}
+                                    </li>
+                                ))}
+                            </ol>
+                        </div>
+                    </nav>
+                )}
 
                 {/* 본문 + TOC 사이드바 */}
                 {post.type === "html" ? (
