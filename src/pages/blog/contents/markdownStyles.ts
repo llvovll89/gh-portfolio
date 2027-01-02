@@ -6,7 +6,7 @@ const text = "text-[clamp(0.95rem,1.5vw,1.1rem)]";
 const wrap = "max-w-full break-words";
 
 export const MARKDOWN_CLASS = {
-    article: "w-full h-full flex flex-col text-foreground [&>:first-child]:mt-0",
+    article: "article-blocks w-full h-full flex flex-col text-foreground [&>:first-child]:mt-0",
     h1: `mt-12 mb-4 text-3xl font-bold ${wrap} text-[clamp(1.5rem,2.5vw,2.5rem)]`,
     h2: `mt-12 mb-4 text-2xl font-bold ${wrap} text-[clamp(1.25rem,2vw,2rem)]`,
     h3: `mt-8 mb-2 text-xl font-semibold ${wrap} text-[clamp(1.1rem,1.5vw,1.5rem)]`,
