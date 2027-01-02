@@ -27,7 +27,8 @@ function PrerenderedContentCleanup() {
     const {pathname} = useLocation();
     const entryPath = useRef(pathname);
     useLayoutEffect(() => {
-        if (pathname !== entryPath.current) delete document.documentElement.dataset.home;
+        if (pathname === entryPath.current) document.documentElement.dataset.prerendered = "";
+        else delete document.documentElement.dataset.prerendered;
         // 이미 보이는 글은 앱이 본문까지 그린 뒤 Detail 이 교체. 그 전에 다른 페이지로 이동하면 여기서 제거
         if (pathname === entryPath.current && isShowingPrerenderedArticle()) return;
         removePrerendered();

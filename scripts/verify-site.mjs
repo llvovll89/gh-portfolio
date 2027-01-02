@@ -30,7 +30,8 @@ for (const url of urls) {
         assert.ok(html.includes('property="og:image" content="' + root + '/og/default.png"'), url + ": default OG image");
     }
     assert.match(html, /<\/main><link rel="stylesheet"[^>]*href="\/static\/font-[^"]+\.css"><\/body>/, url + ": font declarations load after the visible content");
-    if (pathname === "/") assert.match(html, /<main id="seo-content" class="boot-page boot-home [\s\S]*<h1[\s\S]*home-window-shot/, "home first screen visible before the app loads");
+    if (pathname === "/") assert.match(html, /<main id="seo-content" class="boot-page boot-main boot-home [\s\S]*<h1[\s\S]*home-window-shot/, "home first screen visible before the app loads");
+    if (pathname.startsWith("/projects/")) assert.match(html, /<main id="seo-content" class="boot-page boot-main scrolls"><article[\s\S]*<h1>[\s\S]*project-gallery-item[\s\S]*srcSet=/i, url + ": project first screen visible before the app loads");
     if (pathname.startsWith("/blog/")) {
         // 앱 JS 를 받기 전에도 글이 보여야 함 (앱이 iframe 으로 여는 HTML 문서 글은 제외)
         const isHtmlPost = pathname.startsWith("/blog/html-");
