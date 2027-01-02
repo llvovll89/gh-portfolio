@@ -16,6 +16,13 @@
   "vars": {
     "SITE_URL": "https://gh-portfolio.kimgeonho.workers.dev",
     "GITHUB_OWNER": "llvovll89"
+  },
+  // PR 브랜치 빌드의 `wrangler preview` 용 — 사이트 주소·GitHub 계정 이름뿐이라 production 값을 그대로 써도 데이터에 영향 없음
+  "previews": {
+    "vars": {
+      "SITE_URL": "https://gh-portfolio.kimgeonho.workers.dev",
+      "GITHUB_OWNER": "llvovll89"
+    }
   }
   // secrets(대시보드 또는 `wrangler secret put`): GITHUB_TOKEN, FIREBASE_SERVICE_ACCOUNT
 }
