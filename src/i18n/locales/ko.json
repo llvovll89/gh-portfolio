@@ -105,10 +105,10 @@
             "skillEvidence": {
                 "frontend": "React와 TypeScript로 화면, 탐색 동선, 반응형 UI를 구현합니다.",
                 "frontendExamples": "구현 사례: Hovie의 콘텐츠 탐색, 포트폴리오의 탭·단축키, GH ARCADE의 게임 검색.",
-                "backend": "Java와 Spring Boot, PostgreSQL과 Oracle을 백엔드 기술 스택으로 사용합니다.",
-                "backendExamples": "경력 및 담당 업무는 이력서 페이지에서 확인할 수 있습니다."
+                "backend": "Java와 Spring Boot, PostgreSQL과 Oracle을 백엔드 기술 스택으로 사용합니다."
             },
-            "downloadResume": "이력서 PDF"
+            "downloadResume": "이력서 PDF",
+            "about": "일하는 방식"
         },
         "projects": {
             "title": "프로젝트",
@@ -118,7 +118,6 @@
             "fewerFilters": "접기",
             "incomplete": "미완성",
             "unavailable": "준비 중",
-            "sortLabel": "프로젝트 정렬",
             "featuredProjects": "대표 프로젝트",
             "archive": "보관한 프로젝트",
             "role": "담당 범위",
@@ -135,8 +134,6 @@
             "techStack": "기술 스택",
             "team": "팀 구성",
             "filterAll": "전체",
-            "sortDefault": "기본순",
-            "sortName": "이름순",
             "noProjects": "해당 기술 스택의 프로젝트가 없습니다",
             "noProjectsHint": "다른 스택을 선택하거나 전체 보기를 눌러주세요",
             "viewAll": "전체 보기",

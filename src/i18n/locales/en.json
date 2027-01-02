@@ -105,10 +105,10 @@
             "skillEvidence": {
                 "frontend": "I build screens, navigation flows, and responsive interfaces with React and TypeScript.",
                 "frontendExamples": "Examples: content discovery in Hovie, tabs and shortcuts in this portfolio, and game search in GH ARCADE.",
-                "backend": "My backend toolkit includes Java, Spring Boot, and relational databases.",
-                "backendExamples": "See my resume for web application development and maintenance experience."
+                "backend": "My backend toolkit includes Java, Spring Boot, and relational databases."
             },
-            "downloadResume": "Resume PDF"
+            "downloadResume": "Resume PDF",
+            "about": "How I work"
         },
         "projects": {
             "title": "Projects",
@@ -118,7 +118,6 @@
             "fewerFilters": "Fewer filters",
             "incomplete": "In progress",
             "unavailable": "Coming soon",
-            "sortLabel": "Sort projects",
             "featuredProjects": "Featured projects",
             "archive": "Archived projects",
             "role": "Role",
@@ -135,8 +134,6 @@
             "techStack": "Tech Stack",
             "team": "Team",
             "filterAll": "All",
-            "sortDefault": "Default",
-            "sortName": "By Name",
             "noProjects": "No projects found for this stack",
             "noProjectsHint": "Try selecting a different stack or view all",
             "viewAll": "View All",

@@ -94,14 +94,6 @@ body, #root { background: var(--surface); color: var(--text-primary); }
 .workbench-button:active { transform: translateY(1px); }
 .workbench-button:disabled { opacity: .65; cursor: wait; }
 .workbench-button-paused, .workbench-button-paused:hover { opacity: .65; cursor: not-allowed; background: transparent; border-color: var(--line); }
-/* Real mobile screens remain fully visible; desktop previews keep their wide composition. */
-.project-preview { position: absolute; inset: 0; overflow: hidden; background: var(--surface-panel); }
-.project-preview img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
-.project-preview-mobile { padding: 12px; background: #e7eef5; }
-.project-preview-mobile img { width: 100%; height: 100%; object-fit: contain; }
-.project-card { border-radius: 10px; background: var(--surface-panel); border-color: var(--line); color: var(--text-primary); }
-.project-card:not(.project-card-featured) { grid-template-rows: auto 1fr; }
-.project-card-featured > div:first-child { min-height: 300px; }
 .project-dialog-backdrop { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 24px; background: #0c1018cc; opacity: 0; transition: opacity 150ms ease; }
 .project-dialog-backdrop.is-visible { opacity: 1; }
 .project-dialog { width: 100%; max-width: 900px; max-height: calc(100dvh - 48px); overflow-y: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text-primary); font-size: 14px; line-height: 1.75; }
@@ -138,9 +130,9 @@ body, #root { background: var(--surface); color: var(--text-primary); }
 .project-keyresults { display: grid; gap: 16px 40px; margin-top: 32px; padding: 24px 0; border-block: 1px solid var(--line); }
 .project-keyresults > h2 { font-size: 14px; font-weight: 600; color: var(--text-muted); }
 .project-highlight { font-size: 14px; line-height: 1.6; color: var(--text-muted); word-break: keep-all; }
-.project-highlight strong { display: block; margin-bottom: 6px; font-size: clamp(28px, 5.4cqw, 46px); font-weight: 700; letter-spacing: -.03em; line-height: 1.2; color: var(--accent); font-variant-numeric: tabular-nums; }
-.project-highlight :is(span, i) { font-style: normal; font-weight: 500; color: var(--text-muted); }
-.project-highlight span { white-space: nowrap; }
+.highlight-value { display: block; font-weight: 700; letter-spacing: -.03em; line-height: 1.25; color: var(--accent); font-variant-numeric: tabular-nums; }
+.highlight-value :is(span, i) { font-style: normal; font-weight: 500; color: var(--text-muted); white-space: nowrap; }
+.project-highlight .highlight-value { margin-bottom: 6px; font-size: clamp(28px, 5.4cqw, 46px); }
 .project-keyresults ul { display: grid; gap: 8px; align-content: end; padding-left: 18px; list-style: disc; font-size: 15px; line-height: 1.65; word-break: keep-all; }
 .project-keyresults li::marker { color: var(--text-muted); }
 @container (min-width: 720px) {
@@ -152,36 +144,31 @@ body, #root { background: var(--surface); color: var(--text-primary); }
 .project-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; padding: 20px 28px; border-top: 1px solid var(--line); }
 .project-dialog-unavailable { color: var(--text-muted); padding: 10px; }
 .profile-page { width: 100%; max-width: 1180px; margin: 0 auto; padding: 24px 28px 48px; }
-.profile-intro { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 28px; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
-.profile-intro > img { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; object-position: center 25%; filter: grayscale(1); }
-.profile-intro h1 { font-size: clamp(28px, 3vw, 36px); line-height: 1.3; }
-.profile-intro h1 span { font-size: 16px; letter-spacing: 0; margin-left: 8px; color: var(--text-muted); font-weight: 400; white-space: nowrap; }
-.profile-role { margin-top: 8px; color: var(--accent); font-size: 14px; }
-.profile-summary { max-width: 64ch; margin-top: 16px; color: var(--text-muted); line-height: 1.85; word-break: keep-all; }
+.profile-intro { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 40px; align-items: center; padding-bottom: 40px; }
+.profile-intro > img { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; object-position: center 25%; filter: grayscale(1); }
+.profile-intro h1 { font-size: clamp(32px, 4vw, 48px); line-height: 1.2; }
+.profile-intro h1 span { font-size: 18px; letter-spacing: 0; margin-left: 8px; color: var(--text-muted); font-weight: 400; white-space: nowrap; }
+.profile-summary { max-width: 40em; margin-top: 14px; font-size: 17px; line-height: 1.7; color: var(--text-muted); word-break: keep-all; }
 .profile-links { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 20px; }
-.profile-links a { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; font-size: 13px; overflow-wrap: anywhere; }
+.profile-links a { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; font-size: 14px; overflow-wrap: anywhere; }
 .profile-links a:hover, .profile-work-link:hover { color: var(--accent); }
-.profile-sections { display: grid; gap: 32px; padding-top: 32px; }
-.profile-section h2 { font-size: 20px; font-weight: 600; margin-bottom: 20px; }
-.profile-careers { display: grid; gap: 24px; }
-.profile-careers li { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; }
-.career-period { color: var(--text-muted); font-size: 13px; }
-.career-period span { display: block; margin-top: 6px; color: var(--accent); }
-.profile-careers h3, .skill-group h3 { font-size: 17px; font-weight: 600; }
+.profile-section { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px 0; padding: 32px 0; border-top: 1px solid var(--line); }
+.profile-section > h2 { font-size: var(--fs-section); font-weight: 600; line-height: 1.4; }
+.profile-about { display: grid; gap: 12px; max-width: 44em; font-size: 16px; line-height: 1.8; word-break: keep-all; }
+.profile-careers { display: grid; gap: 32px; }
+.profile-careers > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; }
+.career-period { order: 1; text-align: right; color: var(--text-muted); font-size: 14px; line-height: 1.7; font-variant-numeric: tabular-nums; }
+.career-period span { display: block; color: var(--accent); }
+.profile-careers h3, .skill-group h3 { font-size: 18px; font-weight: 600; line-height: 1.45; }
 .profile-careers li > div > p { margin-top: 4px; font-size: 14px; color: var(--text-muted); }
 .profile-careers .career-description { margin-top: 10px; }
-.career-highlights { margin-top: 10px; padding-left: 18px; list-style: disc; font-size: 14px; line-height: 1.7; color: var(--text-primary); }
-/* .profile-careers li 의 grid 가 안쪽 목록까지 적용되지 않게 되돌림 */
-.career-highlights li { display: list-item; }
+.career-highlights { margin-top: 10px; padding-left: 18px; list-style: disc; font-size: 15px; line-height: 1.7; color: var(--text-primary); }
 .career-highlights li::marker { color: var(--text-muted); }
-.skill-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
-.skill-group { padding-left: 18px; border-left: 2px solid var(--line); }
-.skill-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.skill-tags li { padding: 4px 9px; border: 1px solid var(--line); border-radius: 6px; color: var(--text-primary); font-size: 12px; }
-.skill-group > p { max-width: 54ch; margin-top: 14px; line-height: 1.8; color: var(--text-muted); font-size: 14px; word-break: keep-all; }
+.skill-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; }
+.skill-group > p { max-width: 54ch; margin-top: 8px; line-height: 1.7; color: var(--text-muted); font-size: 14px; word-break: keep-all; }
 .skill-group .skill-evidence { color: var(--text-primary); font-size: 13px; }
-.profile-work-link { display: inline-flex; align-items: center; margin-top: 20px; min-height: 44px; min-width: 44px; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; font-size: 13px; cursor: pointer; }
-.profile-evidence-links { display: flex; gap: 24px; }
+.skill-group > .skill-items { margin-top: 4px; font-size: 16px; color: var(--text-primary); }
+.profile-work-link { display: inline-flex; grid-column: 1; align-items: center; min-height: 44px; min-width: 44px; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; font-size: 14px; cursor: pointer; }
 .profile-education { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
 .profile-education dt { font-size: 15px; font-weight: 600; }
 .profile-education dd { margin-top: 6px; color: var(--text-muted); font-size: 13px; }
@@ -277,18 +264,40 @@ html:is([data-sidebar-dragging], [data-sidebar-instant]) :is(.desktop-sidebar, .
     .boot-bottom { display: block; left: 0; right: 0; bottom: 0; height: var(--mobile-nav-height); border-top-width: 1px !important; }
 }
 /* 링크 hover 에 맞춰 색이 바뀌는 자식 요소 (링크 자체의 전환은 global.css base 에서 지정) */
-.home-row > svg, .home-row-title, .project-archive-row :is(strong, svg), .project-pager strong, .uses-item strong, .uses-item > svg:last-child { transition: color 150ms ease, border-color 150ms ease; }
+.home-row > svg, .home-row-title, .project-row :is(strong, svg), .project-pager strong, .uses-item strong, .uses-item > svg:last-child { transition: color 150ms ease, border-color 150ms ease; }
 /* 프로젝트 목록: 대표 / 다른 / 보관 3단 구분 */
 .project-tier + .project-tier { margin-top: 48px; }
 .project-tier > h2 { margin-bottom: 16px; font-size: var(--fs-section); font-weight: 600; }
-.project-tier > h2 + p { margin: -8px 0 16px; font-size: 13px; color: var(--text-muted); }
-.project-featured-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.project-featured-grid > :first-child { grid-column: 1 / -1; }
-.project-archive-list { border-top: 1px solid var(--line); }
-.project-archive-row { display: grid; grid-template-columns: 180px minmax(0, 1fr) auto; align-items: center; gap: 16px; min-height: 56px; padding: 10px 4px; border-bottom: 1px solid var(--line); color: var(--text-muted); }
-.project-archive-row strong { font-size: 15px; font-weight: 600; color: var(--text-primary); }
-.project-archive-row span { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.project-archive-row:hover strong, .project-archive-row:hover svg { color: var(--accent); }
+.project-features { display: grid; gap: 40px; }
+.project-feature { position: relative; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 32px; align-items: center; }
+.project-feature-shot { aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-inset); transition: border-color 150ms ease; }
+.project-feature-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.project-feature:hover .project-feature-shot { border-color: var(--text-muted); }
+.project-feature-info { word-break: keep-all; }
+.project-feature-info h3 { font-size: 26px; font-weight: 700; letter-spacing: -.03em; line-height: 1.3; }
+.project-feature:hover h3 { color: var(--accent); }
+/* 링크는 제목 하나만 두고 이미지까지 누를 수 있게 넓힘 */
+.project-feature h3 a::after { content: ""; position: absolute; inset: 0; }
+.project-feature h3 a:focus-visible { outline: none; }
+.project-feature h3 a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 10px; }
+.project-feature-info p { margin-top: 10px; font-size: 15px; line-height: 1.7; }
+.project-feature-info .project-feature-result { margin-top: 18px; font-size: 14px; color: var(--text-muted); }
+.project-feature-result .highlight-value { margin-bottom: 2px; font-size: 26px; }
+.project-feature-info .project-feature-stack { margin-top: 18px; font-size: 13px; color: var(--text-muted); }
+.project-rows { border-top: 1px solid var(--line); }
+.project-row { display: grid; grid-template-columns: 144px minmax(0, 1fr) 240px 16px; align-items: center; gap: 24px; padding: 14px 4px; border-bottom: 1px solid var(--line); word-break: keep-all; }
+.project-row > img { width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 6px; object-fit: cover; object-position: top; }
+.project-row-text strong { display: block; font-size: var(--fs-item); font-weight: 600; }
+.project-row-text > span { display: block; margin-top: 4px; font-size: 14px; line-height: 1.6; color: var(--text-muted); }
+.project-row-result { font-size: 12px; line-height: 1.5; color: var(--text-muted); }
+.project-row-result .highlight-value { font-size: 17px; }
+.project-row > svg { grid-column: 4; color: var(--text-muted); }
+.project-row:hover :is(.project-row-text strong, svg) { color: var(--accent); }
+@media (max-width: 1100px) {
+    .project-row { grid-template-columns: 120px minmax(0, 1fr) 16px; gap: 6px 20px; align-items: start; }
+    .project-row-result { grid-column: 2; }
+    .project-row > svg { grid-area: 1 / 3; }
+}
 /* 프로젝트 상세: 갤러리, 이전/다음 */
 .project-gallery { display: grid; margin-top: 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; }
 .project-gallery-item { display: grid; place-items: center; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-panel); }
@@ -321,11 +330,12 @@ html:is([data-sidebar-dragging], [data-sidebar-instant]) :is(.desktop-sidebar, .
 .now-page .uses-group > p[aria-busy] { margin-top: 12px; }
 .now-more { display: inline-flex; margin-top: 12px; font-size: 13px; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 /* 변경 기록: 왼쪽 세로줄 + 종류별 색 점 (git 그래프) */
-.changelog-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
-.changelog-filters button { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--text-muted); font-size: 13px; cursor: pointer; transition: color 150ms ease, border-color 150ms ease; }
-.changelog-filters button span { font-size: 12px; font-variant-numeric: tabular-nums; }
-.changelog-filters button:hover { color: var(--text-primary); border-color: var(--text-muted); }
-.changelog-filters button[aria-pressed="true"] { color: var(--text-primary); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+/* 변경 기록·프로젝트 목록의 필터 */
+.filter-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+.filter-chips button { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--text-muted); font-size: 13px; cursor: pointer; transition: color 150ms ease, border-color 150ms ease; }
+.filter-chips button span { font-size: 12px; font-variant-numeric: tabular-nums; }
+.filter-chips button:hover { color: var(--text-primary); border-color: var(--text-muted); }
+.filter-chips button[aria-pressed="true"] { color: var(--text-primary); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
 .changelog-status { font-size: 14px; color: var(--text-muted); }
 .changelog-status a { color: var(--accent); text-decoration: underline; }
 .changelog-month + .changelog-month { margin-top: 40px; }
@@ -352,7 +362,6 @@ html:is([data-sidebar-dragging], [data-sidebar-instant]) :is(.desktop-sidebar, .
     .home-split { grid-template-columns: 1fr; gap: 0; }
     .home-split > .home-section + .home-section { margin-top: 48px; }
 }
-@media (min-width: 1280px) { .project-archive-grid .project-card-body { padding: 18px; } }
 @media (max-width: 1023px) {
     .contact-layout { grid-template-columns: 1fr; gap: 36px; }
     .contact-form { padding-top: 32px; border-top: 1px solid var(--line); }
@@ -379,24 +388,26 @@ html:is([data-sidebar-dragging], [data-sidebar-instant]) :is(.desktop-sidebar, .
     .page-header p { font-size: 14px; }
     .page-header-actions, .page-header-actions > * { width: 100%; }
     /* 카드 이미지가 aspect-ratio + min-height 조합으로 열 너비를 밀어내던 문제 방지 */
-    .project-card { grid-template-columns: minmax(0, 1fr); }
-    .project-card-featured > div:first-child { min-height: 0; aspect-ratio: 16 / 9; }
-    .project-featured-grid { grid-template-columns: 1fr; gap: 16px; }
-    .project-archive-row { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; }
-    .project-archive-row span { grid-column: 1; grid-row: 2; }
-    .project-archive-row svg { grid-column: 2; grid-row: 1 / span 2; }
     .project-pager { grid-template-columns: 1fr; }
     .uses-list { grid-template-columns: 1fr; }
     .changelog-list a { grid-template-columns: auto auto minmax(0, 1fr); gap: 4px 10px; padding-left: 20px; }
     .changelog-subject { grid-column: 1 / -1; grid-row: 2; }
     .changelog-number { justify-self: end; }
+    .profile-links { gap: 0 20px; }
     .profile-links a { min-height: 44px; }
     .profile-work-link { min-height: 44px; }
     .skill-groups, .profile-education { grid-template-columns: 1fr; gap: 24px; }
-    .profile-intro { grid-template-columns: 1fr; gap: 20px; }
-    .profile-intro > img { width: 80px; height: 80px; }
+    .profile-intro { grid-template-columns: 1fr; gap: 20px; padding-bottom: 28px; }
+    .profile-section { grid-template-columns: 1fr; padding: 24px 0; }
+    .project-features { gap: 36px; }
+    .project-feature { grid-template-columns: 1fr; gap: 16px; }
+    .project-row { grid-template-columns: 96px minmax(0, 1fr); gap: 4px 16px; align-items: start; }
+    .project-row > svg { display: none; }
+    .profile-intro > img { width: 96px; height: 96px; }
     .profile-intro h1 span { display: block; margin: 8px 0 0; }
-    .profile-careers li, .resume-section { grid-template-columns: 1fr; gap: 10px; }
+    .profile-careers > li { grid-template-columns: 1fr; gap: 4px; }
+    .career-period { order: 0; text-align: left; }
+    .resume-section { grid-template-columns: 1fr; gap: 10px; }
     .career-period span { display: inline; margin-left: 12px; }
     .contact-field :is(input, textarea) { font-size: 16px; }
     .contact-form-actions .workbench-button { flex: 1; }
