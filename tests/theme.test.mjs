@@ -131,6 +131,9 @@ test("boot script applies the saved theme and language and survives bad storage"
         const styles = {};
         const root = { lang: "ko", dataset: {}, style: { setProperty: (name, value) => { styles[name] = value; } } };
         runBoot(root, stored);
+        // 사이드바 너비 변수는 아래 테스트에서 따로 확인
+        delete styles["--boot-sidebar"];
+        delete styles["--boot-activity"];
         return { lang: root.lang, styles };
     };
     const bootColors = getBootColors(getThemePalette(ThemeMode.SUB_PINK));
@@ -138,4 +141,18 @@ test("boot script applies the saved theme and language and survives bad storage"
     assert.deepEqual(run({ "portfolio-theme-settings": JSON.stringify({ mode: ThemeMode.SYSTEM, bootColors }) }), { lang: "ko", styles: {} });
     assert.deepEqual(run({ "portfolio-theme-settings": JSON.stringify({ mode: ThemeMode.DARK }) }), { lang: "ko", styles: {} });
     assert.deepEqual(run({ "portfolio-theme-settings": "{broken", "portfolio-settings": "null" }), { lang: "ko", styles: {} });
+});
+
+test("boot script sizes the loading skeleton like the sidebar the app will draw", () => {
+    const sidebar = (stored) => {
+        const styles = {};
+        runBoot({ lang: "ko", dataset: {}, style: { setProperty: (name, value) => { styles[name] = value; } } }, stored);
+        return [styles["--boot-sidebar"], styles["--boot-activity"]];
+    };
+    assert.deepEqual(sidebar({}), ["300px", "40px"]);
+    assert.deepEqual(sidebar({ "portfolio-layout-state": JSON.stringify({ resizeSidebarWidth: 420 }) }), ["420px", "40px"]);
+    assert.deepEqual(sidebar({ "portfolio-layout-state": JSON.stringify({ resizeSidebarWidth: 40, expandedSidebarWidth: 360 }) }), ["360px", "40px"]);
+    assert.deepEqual(sidebar({ "portfolio-selected-nav": "null", "portfolio-layout-state": JSON.stringify({ resizeSidebarWidth: 420 }) }), ["40px", "40px"]);
+    assert.deepEqual(sidebar({ "portfolio-layout-state": JSON.stringify({ resizeSidebarWidth: 420, sidebarHidden: true }) }), ["0px", "0px"]);
+    assert.deepEqual(sidebar({ "portfolio-layout-state": "{broken" }), [undefined, undefined]);
 });

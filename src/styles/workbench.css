@@ -233,6 +233,21 @@ body, #root { background: var(--surface); color: var(--text-primary); }
 /* 드래그 중이거나 단축키로 여닫을 때는 즉시 반영 */
 html:is([data-sidebar-dragging], [data-sidebar-instant]) :is(.desktop-sidebar, .editor-content) { transition: none; }
 @starting-style { .sidebar-sheet { translate: 0 100%; opacity: 0; } }
+/* 로딩 화면(index.html #boot-loading, RouteLoading)의 워크벤치 틀 — 앱이 그릴 자리에 같은 선을 미리 그려 화면이 툭 바뀌지 않게 함.
+   선 색은 테마 변수 적용 전에도 보이도록 글자색에서 섞고, 사이드바 너비는 boot.js·RouteLoading 이 --boot-sidebar 로 넘김 */
+.boot-layout { padding-left: calc(var(--boot-sidebar, 300px) + 1.5rem); }
+.boot-chrome > span { position: absolute; border: 0 solid color-mix(in srgb, currentColor 16%, transparent); }
+.boot-side { left: 0; top: 0; bottom: 0; width: var(--boot-sidebar, 300px); border-right-width: 1px !important; }
+.boot-activity { left: 0; top: 0; bottom: 0; width: var(--boot-activity, 40px); border-right-width: 1px !important; }
+.boot-tabs { left: var(--boot-sidebar, 300px); right: 0; top: 0; height: 40px; border-bottom-width: 1px !important; }
+.boot-status { left: var(--boot-sidebar, 300px); right: 0; bottom: 0; height: 24px; background: #17659a; }
+.boot-bottom { display: none; }
+@media (max-width: 639.98px) {
+    .boot-layout { padding-left: 1.5rem; }
+    .boot-side, .boot-activity, .boot-status { display: none; }
+    .boot-tabs { left: 0; height: 45px; }
+    .boot-bottom { display: block; left: 0; right: 0; bottom: 0; height: var(--mobile-nav-height); border-top-width: 1px !important; }
+}
 /* 링크 hover 에 맞춰 색이 바뀌는 자식 요소 (링크 자체의 전환은 global.css base 에서 지정) */
 .home-feature-image, .home-feature-caption svg, .home-row > svg, .home-row-title, .project-archive-row :is(strong, svg), .project-pager strong, .uses-item strong, .uses-item > svg:last-child { transition: color 150ms ease, border-color 150ms ease; }
 /* 프로젝트 목록: 대표 / 다른 / 보관 3단 구분 */

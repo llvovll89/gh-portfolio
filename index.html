@@ -49,7 +49,8 @@
 <body>
   <div id="root"></div>
   <!-- 모양은 src/components/loading/RouteLoading.tsx 와 같게 유지 -->
-  <div id="boot-loading" role="status" class="fixed inset-0 z-50 flex flex-col items-center justify-center gap-5 bg-base-navy px-6 text-foreground">
+  <div id="boot-loading" role="status" class="boot-layout fixed inset-0 z-50 flex flex-col items-center justify-center gap-5 bg-base-navy px-6 text-foreground">
+    <div class="boot-chrome" aria-hidden="true"><span class="boot-side"></span><span class="boot-activity"></span><span class="boot-tabs"></span><span class="boot-status"></span><span class="boot-bottom"></span></div>
     <div class="boot-row flex items-center gap-3 text-sm"><span aria-hidden="true" class="boot-spinner h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-primary border-t-transparent"></span><span class="boot-wait"><span class="boot-text" lang="ko">페이지를 불러오고 있습니다.</span><span class="boot-text" lang="en">Loading page.</span><span class="boot-text" lang="ja">ページを読み込んでいます。</span></span><span class="boot-late max-w-sm text-balance break-keep leading-6"><span class="boot-text" lang="ko">페이지를 아직 불러오지 못했습니다. 인터넷 연결을 확인한 후 새로고침해 주세요.</span><span class="boot-text" lang="en">The page hasn't loaded yet. Check your internet connection, then refresh.</span><span class="boot-text" lang="ja">ページをまだ読み込めていません。インターネット接続を確認して、再読み込みしてください。</span></span></div>
     <button type="button" id="boot-reload" class="boot-late workbench-button" style="border-color:currentColor"><span class="boot-text" lang="ko">새로고침</span><span class="boot-text" lang="en">Refresh</span><span class="boot-text" lang="ja">再読み込み</span></button>
   </div>
