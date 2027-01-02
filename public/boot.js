@@ -23,6 +23,9 @@
         if (language === "en" || language === "ja") root.lang = language;
     } catch { /* 저장값을 못 읽으면 한국어 */ }
 
+    // 서비스 워커는 다른 주소에도 홈 HTML 을 내려 주므로, 실제 홈 주소에서만 미리 그린 홈 첫 화면을 보여 줌 (index.html 의 .boot-home)
+    if (location.pathname === "/") root.dataset.home = "";
+
     // 앱 JS 를 받지 못하면(failed) 바로, 응답이 늦으면(late) 15초 뒤에 새로고침 안내로 바꿈. 앱이 뜨면 로딩 표시와 함께 사라짐.
     // 앱 파일은 body 보다 먼저 실패할 수 있으므로 상태를 html 에 표시. 15초는 RouteLoading.tsx 와 같게 유지
     addEventListener("error", function (event) {

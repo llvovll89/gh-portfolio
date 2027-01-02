@@ -76,4 +76,5 @@ export const getBootColors = ({ variables }: ReturnType<typeof getThemePalette>)
     "--text-muted": variables["--text-muted"],
     "--line": variables["--line"],
     "--accent": variables["--accent"],
+    "--on-accent": variables["--on-accent"],
 });

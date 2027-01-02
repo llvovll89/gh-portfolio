@@ -93,7 +93,7 @@ test("boot loading text matches every locale", () => {
     }
 });
 
-function runBoot(root, stored = {}) {
+function runBoot(root, stored = {}, pathname = "/blog") {
     const listeners = {};
     const timers = [];
     const calls = { reload: 0 };
@@ -102,7 +102,7 @@ function runBoot(root, stored = {}) {
         { getItem: key => stored[key] ?? null },
         (type, listener) => { listeners[type] = listener; },
         (callback, delay) => timers.push({ callback, delay }),
-        { reload: () => { calls.reload += 1; } },
+        { pathname, reload: () => { calls.reload += 1; } },
     );
     return { listeners, timers, calls };
 }
@@ -155,4 +155,14 @@ test("boot script sizes the loading skeleton like the sidebar the app will draw"
     assert.deepEqual(sidebar({ "portfolio-selected-nav": "null", "portfolio-layout-state": JSON.stringify({ resizeSidebarWidth: 420 }) }), ["40px", "40px"]);
     assert.deepEqual(sidebar({ "portfolio-layout-state": JSON.stringify({ resizeSidebarWidth: 420, sidebarHidden: true }) }), ["0px", "0px"]);
     assert.deepEqual(sidebar({ "portfolio-layout-state": "{broken" }), [undefined, undefined]);
+});
+
+test("boot script shows the prerendered home only on the home address", () => {
+    const home = (pathname) => {
+        const root = { lang: "ko", dataset: {}, style: { setProperty() {} } };
+        runBoot(root, {}, pathname);
+        return "home" in root.dataset;
+    };
+    assert.equal(home("/"), true);
+    for (const pathname of ["/blog", "/projects/hovie", "/index"]) assert.equal(home(pathname), false);
 });
