@@ -132,6 +132,8 @@ body, #root { background: var(--surface); color: var(--text-primary); }
 .project-case h2 + h3, .project-case h3 + h4 { margin-top: 4px; }
 .project-case-metrics { list-style: none !important; padding-left: 0 !important; display: grid; gap: 8px; }
 .project-case-metrics li { margin: 0 !important; padding: 8px 12px; border-left: 2px solid var(--accent); background: var(--surface-inset); color: var(--text-primary) !important; }
+.project-keyresults { margin-bottom: 24px; }
+.project-keyresults > h2 { margin-bottom: 8px; font-size: 14px; font-weight: 600; color: var(--text-muted); }
 .project-detail-tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .project-detail-tags span { padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; color: var(--text-muted); font-size: 13px; }
 .project-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; padding: 20px 28px; border-top: 1px solid var(--line); }
