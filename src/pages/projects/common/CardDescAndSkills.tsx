@@ -6,7 +6,8 @@ export const CardDescAndSkills = ({ project, headingLevel = 3 }: { project: Proj
     const Heading = headingLevel === 2 ? "h2" : "h3";
     const SubHeading = headingLevel === 2 ? "h3" : "h4";
     const hasSolution = !!project.contributions?.length || !!project.decisions?.length;
-    const hasResult = !!project.outcome || !!project.metrics?.length;
+    // 측정 결과는 상세 상단(핵심 수치)에 먼저 보여 주므로 여기서는 결과 문장만
+    const hasResult = !!project.outcome;
     return (
         <div className="project-detail-sections">
             {project.role && <div className="project-detail-role"><Heading>{t("pages.projects.role")}</Heading><p>{project.role}</p></div>}
@@ -29,8 +30,7 @@ export const CardDescAndSkills = ({ project, headingLevel = 3 }: { project: Proj
                     {hasResult && (
                         <li className="project-case-step">
                             <Heading>{t("pages.projects.outcome")}</Heading>
-                            {project.outcome && <p>{project.outcome}</p>}
-                            {!!project.metrics?.length && <><SubHeading>{t("pages.projects.metrics")}</SubHeading><ul className="project-case-metrics">{project.metrics.map(item => <li key={item}>{item}</li>)}</ul></>}
+                            <p>{project.outcome}</p>
                         </li>
                     )}
                 </ol>

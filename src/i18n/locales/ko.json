@@ -250,6 +250,7 @@
             "loadingPost": "글을 불러오고 있습니다.",
             "loadError": "글을 불러오지 못했습니다. 다시 시도해 주세요.",
             "readingMinutes": "{{count}}분 읽기",
+            "moreTags": "태그 {{count}}개 더",
             "featured": "대표 글",
             "popular": "많이 읽은 글",
             "viewsLabel": "조회수",
@@ -313,7 +314,7 @@
             "paletteDescription": "사이트 변경 기록 페이지로 이동합니다"
         },
         "home": {
-            "badge": "Web Developer",
+            "badge": "Full-stack Web Developer",
             "headlineLine1": "사용 흐름과",
             "headlineLine2": "유지보수성을 설계합니다.",
             "summary": "React와 TypeScript를 중심으로 빠르고 일관된 웹 경험을 만들고, 제품을 안정적으로 운영하는 풀스택 웹 개발자 김건호입니다.",

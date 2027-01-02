@@ -12,7 +12,7 @@ import {isPlainLeftClick} from "../../../utils/isPlainLeftClick";
 import {TableOfContents} from "./TableOfContents";
 import {Minimap} from "./Minimap";
 import {primeListViewCount} from "../../../utils/viewCounts";
-import {LuArrowLeft, LuEye, LuChevronLeft, LuChevronRight} from "react-icons/lu";
+import {LuArrowLeft, LuEye, LuChevronDown, LuChevronLeft, LuChevronRight} from "react-icons/lu";
 import {logger} from "../../../utils/logger";
 import {whenIdle} from "../../../utils/whenIdle";
 // Firestore SDK(~450KB)가 글꼴·이미지와 다운로드를 다투지 않도록, 조회수·댓글은 본문이 뜨고 한가해진 뒤 별도 청크로 로드
@@ -30,6 +30,8 @@ import {projectPath, useProjects} from "../../projects/useProjects";
 
 // 빌드 타임에 결정되는 정적 데이터 — slug가 바뀔 때마다 재호출 방지
 const ALL_POSTS = loadAllPosts();
+
+const MOBILE_TAG_LIMIT = 3;
 
 // Detail 페이지 전용 스크롤 컨테이너 ID
 export const DETAIL_SCROLL_ID = "detail-content";
@@ -282,14 +284,18 @@ export const Detail = () => {
                                 </span>
                             </>
                         )}
-                        {post.tags?.map((t) => (
+                        {/* 모바일에서 태그가 여러 줄을 차지해 본문이 첫 화면 밖으로 밀리지 않도록 3개까지만 표시 */}
+                        {post.tags?.map((tag, index) => (
                             <span
-                                key={t}
-                                className="rounded-md border border-line bg-panel text-foreground px-2 py-0.5 text-xs"
+                                key={tag}
+                                className={`rounded-md border border-line bg-panel text-foreground px-2 py-0.5 text-xs${index >= MOBILE_TAG_LIMIT ? " hidden sm:inline" : ""}`}
                             >
-                                {t}
+                                {tag}
                             </span>
                         ))}
+                        {(post.tags?.length ?? 0) > MOBILE_TAG_LIMIT && (
+                            <span className="text-xs text-muted sm:hidden">{t("pages.blog.moreTags", { count: (post.tags?.length ?? 0) - MOBILE_TAG_LIMIT })}</span>
+                        )}
                     </div>
 
                     {post.summary ? (
@@ -304,12 +310,16 @@ export const Detail = () => {
 
                 {series && (
                     <nav aria-labelledby="series-title" className="mb-6 mx-auto w-full max-w-275">
-                        <div className="max-w-190 rounded-[10px] border border-line bg-panel px-4 py-3">
-                            <h2 id="series-title" className="flex flex-wrap items-baseline gap-x-2 text-sm font-semibold text-foreground">
-                                <span lang="ko">{t("pages.blog.series.title", { name: series.name })}</span>
-                                <span className="font-normal tabular-nums text-muted">{t("pages.blog.series.progress", { current: series.index + 1, total: series.posts.length })}</span>
-                            </h2>
-                            <ol className="mt-1">
+                        {/* 모바일은 본문이 먼저 보이도록 접힌 채 시작 (key 로 화면 크기가 바뀌면 기본 상태를 다시 적용) */}
+                        <details key={String(isMobileSize)} open={!isMobileSize} className="group max-w-190 rounded-[10px] border border-line bg-panel px-4 py-1">
+                            <summary className="flex min-h-11 cursor-pointer select-none list-none items-center justify-between gap-3 marker:content-none [&::-webkit-details-marker]:hidden">
+                                <h2 id="series-title" className="flex flex-wrap items-baseline gap-x-2 text-sm font-semibold text-foreground">
+                                    <span lang="ko">{t("pages.blog.series.title", { name: series.name })}</span>
+                                    <span className="font-normal tabular-nums text-muted">{t("pages.blog.series.progress", { current: series.index + 1, total: series.posts.length })}</span>
+                                </h2>
+                                <LuChevronDown aria-hidden="true" className="h-4 w-4 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180" />
+                            </summary>
+                            <ol className="pb-2">
                                 {series.posts.map((item, index) => (
                                     <li key={item.slug}>
                                         {index === series.index ? (
@@ -326,7 +336,7 @@ export const Detail = () => {
                                     </li>
                                 ))}
                             </ol>
-                        </div>
+                        </details>
                     </nav>
                 )}
 

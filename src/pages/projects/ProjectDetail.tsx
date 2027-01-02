@@ -69,6 +69,13 @@ export const ProjectDetail = () => {
                             ? <span className="workbench-button workbench-button-paused" aria-disabled="true">{t("pages.projects.linkPaused")}</span>
                             : project.link.projectUrl && <a href={project.link.projectUrl} className="workbench-button workbench-button-primary" target="_blank" rel="noreferrer">{t("pages.projects.viewProject")}<LuArrowUpRight aria-hidden="true" /></a>}
                     </div>
+                    {/* 채용 담당자가 스크롤하지 않고도 성과를 보도록 측정 결과를 스크린샷보다 먼저 */}
+                    {!!project.metrics?.length && (
+                        <section className="project-keyresults" aria-labelledby="project-keyresults-title">
+                            <h2 id="project-keyresults-title">{t("pages.projects.metrics")}</h2>
+                            <ul className="project-case-metrics">{project.metrics.map(item => <li key={item}>{item}</li>)}</ul>
+                        </section>
+                    )}
                     {/* 목록 카드와 이어지는 스크린샷을 먼저, 데스크톱 전체 화면이 따로 있으면 함께 보여줌 */}
                     <div className="project-gallery">
                         {gallery.map((shot, index) => (
