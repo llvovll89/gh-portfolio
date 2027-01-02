@@ -44,6 +44,7 @@ const llms = fs.readFileSync("dist/llms.txt", "utf8");
 assert.match(llms, /^# .+\n\n> .+/, "llms.txt header");
 for (const section of ["## 프로젝트", "## 최신 블로그 글"]) assert.ok(llms.includes(section), "llms.txt " + section);
 assert.ok(llms.includes("](" + root + "/blog/"), "llms.txt post links");
+assert.ok(fs.existsSync("dist/pagefind/pagefind.js") && fs.readdirSync("dist/pagefind/index").length > 0, "blog search index (npm run build:search)");
 assert.match(fs.readFileSync("dist/robots.txt", "utf8"), /Sitemap: https:\/\/gh-portfolio\.kimgeonho\.workers\.dev\/sitemap\.xml/);
 assert.ok(fs.readFileSync("dist/404.html", "utf8").includes('content="noindex, follow"'));
 const { assets } = JSON.parse(fs.readFileSync("wrangler.jsonc", "utf8").replace(/^\s*\/\/.*$/gm, ""));
