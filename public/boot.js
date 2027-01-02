@@ -9,6 +9,15 @@
             for (var name in theme.bootColors) root.style.setProperty(name, theme.bootColors[name]);
         }
     } catch { /* 저장값을 못 읽으면 기본 색 */ }
+    // 로딩 화면의 워크벤치 틀을 앱이 그릴 사이드바 너비에 맞춤 (Aside.tsx 의 너비 규칙: 숨김 0, 패널 닫힘 40, 열림 = 사용자가 조절한 너비)
+    try {
+        var layout = JSON.parse(localStorage.getItem("portfolio-layout-state") || "{}") || {};
+        var closed = localStorage.getItem("portfolio-selected-nav") === "null";
+        var expanded = layout.resizeSidebarWidth > 40 ? layout.resizeSidebarWidth : layout.expandedSidebarWidth || 300;
+        var width = layout.sidebarHidden ? 0 : closed ? 40 : expanded;
+        root.style.setProperty("--boot-sidebar", width + "px");
+        root.style.setProperty("--boot-activity", width ? "40px" : "0px");
+    } catch { /* 저장값을 못 읽으면 기본 너비(300px) */ }
     try {
         var language = (JSON.parse(localStorage.getItem("portfolio-settings") || "{}") || {}).language;
         if (language === "en" || language === "ja") root.lang = language;
