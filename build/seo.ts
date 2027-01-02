@@ -7,7 +7,7 @@ import remarkGfm from "remark-gfm";
 import sharp from "sharp";
 import type { Plugin, Rolldown } from "vite";
 import { projects } from "../src/pages/projects/projectData";
-import { previewImage, showcaseImage } from "../src/pages/projects/common/previewImage";
+import { featureImage, showcaseImage } from "../src/pages/projects/common/previewImage";
 import type { IconType } from "react-icons";
 import { LuArrowUpRight, LuFileText, LuMail } from "react-icons/lu";
 import images from "../src/generated/images.json";
@@ -182,7 +182,7 @@ const featuredProjects = projects.filter(project => project.featured).sort((a, b
 
 /** 프로젝트 목록 첫 화면의 대표 이미지 — 글꼴 뒤로 밀리지 않게 HTML 에서 미리 받음 (대표 선정은 ProjectContentsCards 와 같은 규칙) */
 function featuredImagePreload() {
-    const { src, sizes } = previewImage(featuredProjects[0]);
+    const { src, sizes } = featureImage(featuredProjects[0]);
     const asset = images[src as keyof typeof images];
     return '<link rel="preload" as="image" fetchpriority="low" imagesrcset="' + escapeHtml(asset.srcSet) + '" imagesizes="' + escapeHtml(sizes) + '">';
 }

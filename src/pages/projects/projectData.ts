@@ -6,7 +6,7 @@ export interface Project {
     title: string;
     image: string;
     previewImage?: string;
-    previewLayout?: "mobile" | "meal";
+    previewLayout?: "mobile";
     featuredOrder?: number;
     scale: string;
     description: string;
@@ -274,7 +274,6 @@ export const projects = [
         title: "MealLog",
         scale: "개인 프로젝트",
         image: "/assets/images/projects/meallog.png",
-        previewLayout: "meal",
         link: {
             repositoryUrl: "https://github.com/llvovll89/MealLog",
             projectUrl: "https://meallog-dev.vercel.app/",

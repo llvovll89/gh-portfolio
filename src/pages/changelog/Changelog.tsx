@@ -38,7 +38,7 @@ export const Changelog = () => {
                     />
 
                     {status === "ready" && entries.length > 0 && (
-                        <div className="changelog-filters" role="group" aria-label={t("pages.changelog.filterLabel")}>
+                        <div className="filter-chips" role="group" aria-label={t("pages.changelog.filterLabel")}>
                             {(["all", ...CHANGE_TYPES] as const).filter((type) => type === "all" || counts[type] > 0).map((type) => (
                                 <button key={type} type="button" aria-pressed={filter === type} data-type={type} onClick={() => setFilter(type)}>
                                     {t(`pages.changelog.types.${type}`)}

@@ -105,10 +105,10 @@
             "skillEvidence": {
                 "frontend": "ReactとTypeScriptで画面、ナビゲーション、レスポンシブUIを実装します。",
                 "frontendExamples": "実装例: Hovieのコンテンツ検索、このポートフォリオのタブとショートカット、GH ARCADEのゲーム検索。",
-                "backend": "Java、Spring Boot、リレーショナルデータベースを使用技術として紹介しています。",
-                "backendExamples": "Webアプリケーションの開発と保守の経験は履歴書で確認できます。"
+                "backend": "Java、Spring Boot、リレーショナルデータベースを使用技術として紹介しています。"
             },
-            "downloadResume": "履歴書 PDF"
+            "downloadResume": "履歴書 PDF",
+            "about": "仕事の進め方"
         },
         "projects": {
             "title": "プロジェクト",
@@ -118,7 +118,6 @@
             "fewerFilters": "閉じる",
             "incomplete": "制作中",
             "unavailable": "準備中",
-            "sortLabel": "プロジェクトを並べ替え",
             "featuredProjects": "代表プロジェクト",
             "archive": "アーカイブ",
             "role": "担当範囲",
@@ -135,8 +134,6 @@
             "techStack": "技術スタック",
             "team": "チーム構成",
             "filterAll": "すべて",
-            "sortDefault": "デフォルト順",
-            "sortName": "名前順",
             "noProjects": "このスタックのプロジェクトはありません",
             "noProjectsHint": "別のスタックを選択するか、すべて表示してください",
             "viewAll": "すべて表示",

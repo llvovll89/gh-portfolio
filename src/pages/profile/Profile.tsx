@@ -26,8 +26,7 @@ export const Profile = () => {
                     <OptimizedImage src="/assets/images/kimgeonho/증명사진.png" alt={t("pages.profile.photoAlt")} sizes="112px" width={112} height={112} />
                     <div>
                         <h1>김건호 <span>Geonho Kim</span></h1>
-                        <p className="profile-role">Full-stack Web Developer</p>
-                        <p className="profile-summary">{t("pages.home.summary")}</p>
+                        <p className="profile-summary">{t("pages.profile.description.intro")}</p>
                         <div className="profile-links">
                             <a href={CONTACT_GITHUB} target="_blank" rel="noopener noreferrer"><FaGithub aria-hidden="true" /> GitHub</a>
                             <a href={`mailto:${CONTACT_EMAIL}`}><LuMail aria-hidden="true" /> {CONTACT_EMAIL}</a>
@@ -36,7 +35,12 @@ export const Profile = () => {
                         </div>
                     </div>
                 </header>
-                <div className="profile-sections"><PersonalHistory /><Skills /><Education /></div>
+                <div className="profile-sections">
+                    <section className="profile-section" aria-labelledby="profile-about">
+                        <h2 id="profile-about">{t("pages.profile.about")}</h2>
+                        <div className="profile-about">{["frontend", "collaboration", "ux"].map(key => <p key={key}>{t(`pages.profile.description.${key}`)}</p>)}</div>
+                    </section>
+                    <PersonalHistory /><Skills /><Education /></div>
             </section>
         </Contents>
     </>;

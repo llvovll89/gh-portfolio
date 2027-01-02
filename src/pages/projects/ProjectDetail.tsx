@@ -10,6 +10,7 @@ import { Aside } from "../../components/aside/Aside";
 import { Contents } from "../../components/contents/Contents";
 import { useSeoMeta } from "../../hooks/useSeoMeta";
 import { CardDescAndSkills } from "./common/CardDescAndSkills";
+import { HighlightValue } from "./common/HighlightValue";
 import { projectPath, useProjects } from "./useProjects";
 
 export const ProjectDetail = () => {
@@ -52,8 +53,6 @@ export const ProjectDetail = () => {
     if (!project) return <FeedbackPage kind="notFound" backTo="/projects" />;
 
     const { highlight } = project;
-    // "10.3초 → 1.1초" 는 개선 전 값을 흐리게 표시하고, 화살표가 없는 수치는 그대로 강조
-    const [after, before] = highlight?.value.split(" → ").reverse() ?? [];
     const otherMetrics = project.metrics?.slice(highlight ? 1 : 0) ?? [];
 
     return <>
@@ -81,7 +80,7 @@ export const ProjectDetail = () => {
                             <h2 id="project-keyresults-title">{t("pages.projects.metrics")}</h2>
                             {highlight && (
                                 <p className="project-highlight">
-                                    <strong>{before && <><span>{before}</span> <i aria-hidden="true">→</i> </>}{after}</strong>
+                                    <HighlightValue value={highlight.value} />
                                     {highlight.label}
                                 </p>
                             )}
