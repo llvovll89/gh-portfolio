@@ -124,6 +124,8 @@ const ROUTE_MODULES: Record<string, string> = {
     "/resume": "src/pages/resume/Resume.tsx",
     "/contact": "src/pages/contact/Contact.tsx",
     "/uses": "src/pages/uses/Uses.tsx",
+    "/now": "src/pages/now/Now.tsx",
+    "/changelog": "src/pages/changelog/Changelog.tsx",
 };
 const routeModule = (pathname: string) =>
     pathname.startsWith("/blog/") ? "src/pages/blog/contents/Detail.tsx"
@@ -191,6 +193,8 @@ export function seoPages(): Plugin {
                 { pathname: "/resume", title: "이력서 | 김건호", description: "웹 개발자 김건호의 경력, 기술 스택, 학력과 프로젝트 경험을 확인하세요.", content: '<h1>김건호 이력서</h1><p>' + escapeHtml(ko.pages.resume.description) + '</p><p>React, TypeScript, Java, Spring Boot, PostgreSQL</p><a href="/assets/resume/' + encodeURIComponent("김건호_이력서.pdf") + '">PDF 이력서 다운로드</a> · <a href="/assets/resume/GeonhoKim_Resume_EN.pdf">English resume (PDF)</a>' },
                 { pathname: "/contact", title: "연락처 | 김건호", description: ko.pages.contact.subtitle, content: '<h1>연락처</h1><p>' + escapeHtml(ko.pages.contact.subtitle) + '</p><a href="mailto:svvvs5579@naver.com">svvvs5579@naver.com</a>' },
                 { pathname: "/uses", title: "사용 도구 | 김건호", description: ko.pages.uses.description, content: '<h1>사용 도구</h1><p>' + escapeHtml(ko.pages.uses.description) + '</p><p>Visual Studio Code, Git, GitHub, Postman, React, TypeScript, Tailwind CSS, Spring Boot, PostgreSQL, Figma, Jira, Slack</p>' },
+                { pathname: "/now", title: "지금 | 김건호", description: ko.pages.now.description, content: '<h1>' + escapeHtml(ko.pages.now.title) + '</h1><p>' + escapeHtml(ko.pages.now.description) + '</p>' },
+                { pathname: "/changelog", title: "변경 기록 | 김건호", description: ko.pages.changelog.description, content: '<h1>' + escapeHtml(ko.pages.changelog.title) + '</h1><p>' + escapeHtml(ko.pages.changelog.description) + '</p><a href="https://github.com/llvovll89/gh-portfolio/pulls?q=is%3Apr+is%3Amerged">GitHub PR 목록</a>' },
             ];
             for (const project of projects) {
                 pages.push({ pathname: "/projects/" + project.slug, title: project.title + " | 김건호", description: project.description, content: '<h1>' + escapeHtml(project.title) + '</h1><p>' + escapeHtml(project.detailedDescription) + '</p>' + (project.role ? '<h2>담당 범위</h2><p>' + escapeHtml(project.role) + '</p>' : '') + '<h2>기술 스택</h2><p>' + escapeHtml(project.skills.join(", ")) + '</p><a href="' + escapeHtml(project.link.repositoryUrl) + '">GitHub 저장소</a>' + (project.link.projectUrl ? '<a href="' + escapeHtml(project.link.projectUrl) + '">프로젝트 실행</a>' : ''), schema: { "@type": "CreativeWork", name: project.title, description: project.description, url: absolute("/projects/" + project.slug), image: absolute(project.image), creator: author } });

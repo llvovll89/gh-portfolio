@@ -271,6 +271,36 @@
             "title": "Uses",
             "description": "Here are the development tools, tech stacks, and collaboration tools I use daily."
         },
+        "now": {
+            "title": "Now",
+            "description": "What I'm doing these days, in one place. This page updates itself when a new project, post, or site change lands.",
+            "work": "Work",
+            "building": "Recently built",
+            "writing": "Recently written",
+            "site": "Recent site changes",
+            "allChanges": "See the full changelog",
+            "inspiredBy": "This /now page is inspired by",
+            "paletteLabel": "Go to page: Now",
+            "paletteDescription": "Open the page about what I'm doing these days"
+        },
+        "changelog": {
+            "title": "Changelog",
+            "description": "How this site has changed over time, based on merged pull requests.",
+            "viewOnGithub": "View on GitHub",
+            "filterLabel": "Filter by change type",
+            "loading": "Loading the changelog.",
+            "error": "Couldn't load the changelog from GitHub.",
+            "types": {
+                "all": "All",
+                "feat": "Feature",
+                "fix": "Fix",
+                "perf": "Performance",
+                "content": "Content",
+                "other": "Other"
+            },
+            "paletteLabel": "Go to page: Changelog",
+            "paletteDescription": "Open the site changelog"
+        },
         "home": {
             "badge": "Web Developer",
             "headlineLine1": "I design user flows",
@@ -300,7 +330,9 @@
         "contact": "Contact",
         "notFound": "Not Found",
         "home": "Home",
-        "projectDetail": "Project details"
+        "projectDetail": "Project details",
+        "now": "Now",
+        "changelog": "Changelog"
     },
     "common": {
         "add": "Add",
@@ -558,8 +590,8 @@
     },
     "feedback": {
         "loading": "Loading page.",
-    "loadingLate": "The page hasn't loaded yet. Check your internet connection, then refresh.",
-    "refresh": "Refresh",
+        "loadingLate": "The page hasn't loaded yet. Check your internet connection, then refresh.",
+        "refresh": "Refresh",
         "imageUnavailable": "Image unavailable.",
         "overlayLoadError": "Could not load this panel. Check your internet connection and try again.",
         "languageLoadError": "Could not load the language file. Check your internet connection and try again.",

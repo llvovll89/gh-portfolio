@@ -27,6 +27,8 @@ import {
     PROJECTS,
     RESUME,
     USES,
+    NOW,
+    CHANGELOG,
 } from "@/routes/route";
 import { ThemeMode } from "@/context/constants/Theme.type";
 import { useTranslation } from "react-i18next";
@@ -348,6 +350,24 @@ export const CommandPalette = () => {
             category: "Navigation",
             keywords: ["uses", "stack", "tool", "도구"],
             action: () => handlePushPath(USES),
+        },
+        {
+            id: "nav-now",
+            label: t("pages.now.paletteLabel"),
+            description: t("pages.now.paletteDescription"),
+            shortcut: "",
+            category: "Navigation",
+            keywords: ["now", "current", "지금", "요즘", "今"],
+            action: () => handlePushPath(NOW),
+        },
+        {
+            id: "nav-changelog",
+            label: t("pages.changelog.paletteLabel"),
+            description: t("pages.changelog.paletteDescription"),
+            shortcut: "",
+            category: "Navigation",
+            keywords: ["changelog", "history", "release", "pr", "변경", "기록", "変更"],
+            action: () => handlePushPath(CHANGELOG),
         },
         {
             id: "nav-contact",
