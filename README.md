@@ -114,7 +114,7 @@ src/
 
 ## 품질 검증과 최적화
 
-- `npm run verify`: lint, 테스트, 프로덕션 빌드, 검색 노출·이미지·폰트 결과 검증
+- `npm run verify`: lint, 번역 키 검사(`npm run check:i18n`), 테스트, 프로덕션 빌드, 검색 노출·이미지·폰트 결과 검증
 - `npm run optimize:images`: 원본 PNG에서 WebP와 반응형 크기 변형을 만들고 `src/generated/images.json` 갱신
 - `build/seo.ts`: 주요 페이지와 모든 글·프로젝트의 정적 HTML, canonical, JSON-LD, sitemap.xml, robots.txt, RSS, 404.html 생성
 - Pretendard Variable은 npm 패키지의 공식 글자 범위별 서브셋을 Vite로 자체 호스팅합니다. 폰트와 글 본문은 PWA가 전체 사전 다운로드하지 않습니다.
