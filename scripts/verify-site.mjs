@@ -25,10 +25,11 @@ for (const url of urls) {
     assert.ok(!html.includes("__SITE_URL__"), url + ": SITE_URL placeholder");
     const schema = JSON.parse(html.match(/<script id="seo-schema" type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)[1]);
     assert.equal(schema["@context"], "https://schema.org");
-    assert.ok(/<div id="root"><\/div>[\s\S]*id="boot-reload"[\s\S]*<main id="seo-content"[\s\S]*<\/main><\/body>/.test(html), url + ": prerendered content must sit outside #root, after the refresh button");
+    assert.ok(/<div id="root"><\/div>[\s\S]*id="boot-reload"[\s\S]*<main id="seo-content"[\s\S]*<\/main><link [^>]*><\/body>/.test(html), url + ": prerendered content must sit outside #root, after the refresh button");
     if (!pathname.startsWith("/blog/") && !pathname.startsWith("/projects/")) {
         assert.ok(html.includes('property="og:image" content="' + root + '/og/default.png"'), url + ": default OG image");
     }
+    assert.match(html, /<\/main><link rel="stylesheet"[^>]*href="\/static\/font-[^"]+\.css"><\/body>/, url + ": font declarations load after the visible content");
     if (pathname === "/") assert.match(html, /<main id="seo-content" class="boot-page boot-home [\s\S]*<h1[\s\S]*home-window-shot/, "home first screen visible before the app loads");
     if (pathname.startsWith("/blog/")) {
         // 앱 JS 를 받기 전에도 글이 보여야 함 (앱이 iframe 으로 여는 HTML 문서 글은 제외)
@@ -73,6 +74,6 @@ assert.ok(optimizedBytes < originalBytes * .3, "image budget");
 const cssFiles = fs.readdirSync("dist/static").filter(file => file.endsWith(".css"));
 const css = cssFiles.map(file => fs.readFileSync("dist/static/" + file, "utf8")).join("\n");
 const entryCss = fs.readFileSync("dist/index.html", "utf8").match(/rel="stylesheet"[^>]*href="([^"]+)"/)[1];
-assert.ok(!fs.readFileSync("dist" + entryCss, "utf8").includes("@font-face"), "font declarations must not block the first paint");
+assert.ok(!fs.readFileSync("dist" + entryCss, "utf8").includes("PretendardVariable.subset"), "font declarations must not block the first paint");
 assert.ok(css.includes('unicode-range:') && css.includes('Pretendard Variable'), "self-hosted font subsets");
 console.log(JSON.stringify({ pages: urls.length, images: Object.keys(images).length, originalImageBytes: originalBytes, optimizedImageBytes: optimizedBytes, seo: "passed", llms: "passed", fontSubsets: "passed" }));

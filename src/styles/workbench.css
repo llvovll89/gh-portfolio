@@ -13,6 +13,12 @@
 @media (prefers-color-scheme: light) {
     :root { --surface: #f3f6fa; --surface-panel: #edf0f4; --surface-inset: #f3f6fa; --text-primary: #10151d; --text-muted: #595d64; --line: #c1c5c9; --accent: #17659a; --on-accent: #f3f6fa; }
 }
+/* 웹폰트를 받기 전 기기 글꼴의 한글 폭을 Pretendard(글자 크기의 86.4%)에 맞춤 — 글꼴이 바뀔 때 줄 수가 달라져 아래 내용이 밀리지 않게 함.
+   영문·숫자는 폭이 거의 같아 그대로 두고, 이 글꼴들이 없는 기기(macOS·iOS)는 시스템 글꼴을 사용 */
+@font-face { font-family: "Hangul Fallback Malgun"; font-weight: 100 500; src: local("Malgun Gothic"); size-adjust: 86.4%; unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7A3; }
+@font-face { font-family: "Hangul Fallback Malgun"; font-weight: 600 900; src: local("Malgun Gothic Bold"); size-adjust: 86.4%; unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7A3; }
+@font-face { font-family: "Hangul Fallback Noto"; font-weight: 100 500; src: local("Noto Sans KR"), local("Noto Sans CJK KR"), local("NotoSansCJKkr-Regular"); size-adjust: 93.9%; unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7A3; }
+@font-face { font-family: "Hangul Fallback Noto"; font-weight: 600 900; src: local("Noto Sans KR Bold"), local("Noto Sans CJK KR Bold"), local("NotoSansCJKkr-Bold"); size-adjust: 93.9%; unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7A3; }
 body, #root { background: var(--surface); color: var(--text-primary); }
 .workbench-surface { background: var(--surface); color: var(--text-primary); }
 #main-content, .boot-home { padding-top: 32px; font-size: 14px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
@@ -246,9 +252,8 @@ html:is([data-sidebar-dragging], [data-sidebar-instant]) :is(.desktop-sidebar, .
 /* 로딩 화면(index.html #boot-loading, RouteLoading)의 워크벤치 틀 — 앱이 그릴 자리에 같은 선을 미리 그려 화면이 툭 바뀌지 않게 함.
    선 색은 테마 변수 적용 전에도 보이도록 글자색에서 섞고, 사이드바 너비는 boot.js·RouteLoading 이 --boot-sidebar 로 넘김 */
 /* 앱을 받기 전에 보여 주는 글과 홈 첫 화면(build/seo.ts) — 앱의 #detail-content·#main-content 와 같은 자리. 웹폰트를 앞당겨 받지 않도록 기기에 있는 글꼴만 지정 */
-.boot-page { position: fixed; z-index: 51; top: calc(var(--safe-top) + 68px); right: 0; bottom: 24px; left: var(--boot-sidebar, 300px); font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP", sans-serif; }
-/* 기기 글꼴은 웹폰트보다 넓어 줄 수가 늘어나므로 자간을 좁혀, 앱으로 바뀔 때 아래 내용이 밀리는 폭을 줄임 */
-.boot-home { overflow: hidden auto; letter-spacing: -.035em; padding-inline: 16px; background: var(--surface); color: var(--text-primary); }
+.boot-page { position: fixed; z-index: 51; top: calc(var(--safe-top) + 68px); right: 0; bottom: 24px; left: var(--boot-sidebar, 300px); font-family: "Pretendard", "Hangul Fallback Malgun", "Hangul Fallback Noto", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP", sans-serif; }
+.boot-home { overflow: hidden auto; padding-inline: 16px; background: var(--surface); color: var(--text-primary); }
 .boot-home .home-summary { max-width: 438px; }
 .boot-article :is(pre, code) { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .boot-article :is(h2, h3) { scroll-margin-top: 80px; }

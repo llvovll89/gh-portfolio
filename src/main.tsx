@@ -29,5 +29,5 @@ const renderApp = () => createRoot(document.getElementById("root")!, {
 );
 void i18nReady.then(renderApp, renderApp);
 
-// 글꼴 선언 92개는 첫 화면 표시를 막지 않게 따로 받음 (받기 전에는 기기 글꼴로 보임)
+// 글꼴 선언 92개는 첫 화면 표시를 막지 않게 별도 CSS 로 나눔. 배포된 HTML 은 맨 끝에서 이미 받고 있어 여기서 다시 받지 않음 (build/seo.ts)
 void import("./styles/font.css");

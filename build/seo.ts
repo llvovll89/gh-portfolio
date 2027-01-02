@@ -260,6 +260,10 @@ export function seoPages(): Plugin {
             const outDir = path.resolve("dist");
             const template = fs.readFileSync(path.join(outDir, "index.html"), "utf8");
             const { ko } = locales;
+            // 글꼴 선언은 본문 맨 뒤에서 받음 — 미리 그린 첫 화면은 막지 않고, 앱은 이 파일을 기다렸다가 실행돼 글꼴이 늦게 바뀌며 화면이 밀리지 않음
+            const fontCss = Object.keys(bundle).find(file => /^static\/font-[^/]+\.css$/.test(file));
+            if (!fontCss) throw new Error("글꼴 CSS 를 찾을 수 없음");
+            const fontLink = '<link rel="stylesheet" crossorigin fetchpriority="low" href="/' + fontCss + '">';
             const posts: BlogPost[] = [];
             const postSources = new Map<string, string>();
             for (const [dir, extension, parse] of [
@@ -332,7 +336,7 @@ export function seoPages(): Plugin {
                 // #root 밖(형제)에 두어 createRoot가 지우지 않게 함 → 첫 라우트 커밋 시 App에서 제거 (index.html에서 시각적으로 숨김)
                 // 앱을 받지 못했을 때 화면에 안 보이는 링크보다 새로고침 버튼(#boot-reload)에 키보드가 먼저 닿도록 맨 뒤에 둠
                 const visible = page.pathname === "/" ? "boot-page boot-home scrolls" : page.article && page.article.type !== "html" ? "boot-page boot-article " + ARTICLE_CLASS.section : "";
-                html = html.replace('</body>', () => '<main id="seo-content"' + (visible ? ' class="' + visible + '"' : '') + '>' + (visible ? page.content + nav.replace('<nav ', '<nav class="sr-only" ') : nav + page.content) + '</main></body>');
+                html = html.replace('</body>', () => '<main id="seo-content"' + (visible ? ' class="' + visible + '"' : '') + '>' + (visible ? page.content + nav.replace('<nav ', '<nav class="sr-only" ') : nav + page.content) + '</main>' + fontLink + '</body>');
                 const dir = page.pathname === "/" ? outDir : path.join(outDir, decodeURIComponent(page.pathname));
                 fs.mkdirSync(dir, { recursive: true });
                 fs.writeFileSync(path.join(dir, "index.html"), html);
