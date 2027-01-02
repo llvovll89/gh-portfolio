@@ -1,3 +1,5 @@
+import { layOutWholeArticle } from "./scrollToHeading";
+
 const contentElement = () => document.getElementById("seo-content");
 
 /** 앱을 받기 전부터 글을 화면에 보여 주고 있는지 (build/seo.ts 가 글 페이지에만 boot-article 을 붙임) */
@@ -14,6 +16,7 @@ export function removePrerendered() {
 export function replacePrerenderedArticle(container: HTMLElement) {
     const content = contentElement();
     if (content && isShowingPrerenderedArticle() && content.scrollTop > 0) {
+        layOutWholeArticle(container);
         const blocks = (root: HTMLElement) => [...root.querySelectorAll("article > *")];
         const offset = (element: Element, root: HTMLElement) => element.getBoundingClientRect().top - root.getBoundingClientRect().top;
         const top = content.getBoundingClientRect().top;

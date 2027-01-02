@@ -244,6 +244,14 @@ html:is([data-sidebar-dragging], [data-sidebar-instant]) :is(.desktop-sidebar, .
 .boot-home .home-summary { max-width: 438px; }
 .boot-article :is(pre, code) { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .boot-article :is(h2, h3) { scroll-margin-top: 80px; }
+/* 긴 글은 전체를 한 번에 배치하고 글꼴 조각이 올 때마다 다시 배치하느라 휴대폰이 수 초간 멈추므로, 화면 밖 블록의 배치를 미룸.
+   높이는 글 전체에서 잰 블록별 평균값. 정확한 위치가 필요하면 layOutWholeArticle 이 해제 (넓은 화면은 미니맵·옆 목차가 전체 높이를 쓰므로 제외) */
+@media (max-width: 639.98px) {
+    .article-blocks:not([data-laid-out]) > :is(p, ul, ol, blockquote, div) { content-visibility: auto; contain-intrinsic-block-size: auto 60px; }
+    .article-blocks:not([data-laid-out]) > :is(ul, ol) { contain-intrinsic-block-size: auto 170px; }
+    .article-blocks:not([data-laid-out]) > blockquote { contain-intrinsic-block-size: auto 100px; }
+    .article-blocks:not([data-laid-out]) > div { contain-intrinsic-block-size: auto 310px; }
+}
 /* 앱을 못 받았을 때 글은 계속 읽을 수 있게 두고, 안내와 새로고침 버튼만 아래쪽 띠로 보임 */
 :root[data-boot]:is(:has(.boot-article), :lang(ko):has(.boot-main:not(.boot-home)), [data-home]:lang(ko):has(.boot-home)) #boot-loading { inset: auto 0 0; z-index: 52; flex-direction: row; gap: 16px; padding: 12px 16px calc(12px + var(--safe-bottom)); border-top: 1px solid var(--line); }
 :root[data-boot]:is(:has(.boot-article), :lang(ko):has(.boot-main:not(.boot-home)), [data-home]:lang(ko):has(.boot-home)) .boot-chrome { display: none; }

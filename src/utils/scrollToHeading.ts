@@ -15,12 +15,18 @@ export function findHeading(anchor: string): HTMLElement | null {
     return document.getElementById(id) ?? document.getElementById(slugifyHeading(id));
 }
 
+/** 모바일에서 미뤄 둔 화면 밖 블록까지 모두 배치 (workbench.css 의 .article-blocks) — 어림한 높이로 계산하면 이동 위치가 어긋남 */
+export function layOutWholeArticle(container: HTMLElement) {
+    container.querySelector(".article-blocks")?.setAttribute("data-laid-out", "");
+}
+
 // Detail 페이지 스크롤 컨테이너 내에서 특정 헤딩으로 부드럽게 이동. 대상이 없으면 false
 export function scrollToHeading(anchor: string, containerId: string, offset = HEADING_SCROLL_OFFSET): boolean {
     const heading = findHeading(anchor);
     const container = document.getElementById(containerId);
     if (!heading || !container) return false;
 
+    layOutWholeArticle(container);
     const containerRect = container.getBoundingClientRect();
     const headingRect = heading.getBoundingClientRect();
     const top = headingRect.top - containerRect.top + container.scrollTop - offset;
