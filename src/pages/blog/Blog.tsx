@@ -88,8 +88,9 @@ export const Blog = () => {
     const tagCounts = useMemo(() => getTagCounts(allPosts), [allPosts]);
 
     const filteredPosts = useMemo(
-        () => filterPosts(fullText.posts, debouncedQuery, selectedTags, selectedCategory),
-        [fullText.posts, debouncedQuery, selectedTags, selectedCategory],
+        // 색인 검색 결과는 이미 검색어로 걸러지고 정렬돼 있으므로 카테고리·태그만 적용
+        () => filterPosts(fullText.posts, fullText.ranked ? "" : debouncedQuery, selectedTags, selectedCategory),
+        [fullText.posts, fullText.ranked, debouncedQuery, selectedTags, selectedCategory],
     );
 
     const isDefaultView = !debouncedQuery.trim() && !selectedCategory && selectedTags.length === 0;
