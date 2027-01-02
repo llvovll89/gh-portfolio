@@ -260,7 +260,7 @@ export function seoPages(): Plugin {
                 ...pages.filter(page => !page.article && !page.pathname.startsWith("/projects/")).map(page => link(page.title.split(" |")[0], page.pathname, page.description)),
                 '',
                 '## 경력',
-                ...careers.map(career => '- ' + career.period + ' ' + ko.pages.profile.personalHistory[career.company] + ' · ' + career.position + (career.active ? ' (재직 중)' : ' · ' + ko.pages.profile.personalHistory.description)),
+                ...careers.map(career => '- ' + career.period + ' ' + ko.pages.profile.personalHistory[career.company] + ' · ' + career.position + (career.active ? ' (재직 중)' : '') + ' · ' + (career.highlights.length ? career.highlights.map(key => ko.pages.profile.personalHistory.highlights[key]).join('; ') : ko.pages.profile.personalHistory.description)),
                 '',
                 '## 프로젝트',
                 // 대표 프로젝트를 먼저, 아카이브 프로젝트는 마지막에 — 역할·결정·수치까지 포함해 AI 요약의 근거로 사용

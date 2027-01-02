@@ -93,7 +93,11 @@
                 "title": "Work Experience",
                 "company": "IGIS",
                 "description": "Web application development and maintenance",
-                "currentlyEmployed": "Current"
+                "currentlyEmployed": "Current",
+                "highlights": {
+                    "dfosStation": "Built the DFOS-STATION back office",
+                    "dronicop": "Developed the 드로니캅 web admin service"
+                }
             },
             "photoAlt": "Portrait of Geonho Kim",
             "skillEvidence": {
@@ -200,6 +204,7 @@
         "blog": {
             "title": "Blog",
             "posts": "Blog",
+            "intro": "Notes on React, TypeScript, backend, developer tools, and concepts from real work.",
             "postCount_one": "{{count}} post",
             "postCount_other": "{{count}} posts",
             "noPosts": "No posts yet.",
