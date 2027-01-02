@@ -14,6 +14,10 @@ export type BlogPost = {
     featured?: boolean;
     /** 이 글과 연결된 프로젝트 slug — 글 하단에 프로젝트 링크 노출 */
     project?: string;
+    /** 연재 이름 — 같은 값을 가진 글끼리 글 상세에서 순서대로 묶어 보여 줌 */
+    series?: string;
+    /** 같은 날 올린 연재 글의 읽는 순서 (없으면 날짜순) */
+    seriesOrder?: number;
     body: string;
     readingTime: string;
     type?: "md" | "html";
@@ -67,6 +71,8 @@ export function parseMarkdownPost(path: string, raw: string): BlogPost {
         category: frontmatter.category ? String(frontmatter.category) : undefined,
         featured: String(frontmatter.featured).toLowerCase() === "true" || undefined,
         project: frontmatter.project ? String(frontmatter.project) : undefined,
+        series: frontmatter.series ? String(frontmatter.series).trim() : undefined,
+        seriesOrder: Number.isFinite(Number(frontmatter.seriesOrder)) && frontmatter.seriesOrder ? Number(frontmatter.seriesOrder) : undefined,
         body,
         readingTime: calculateReadingTime(body),
         type: "md",

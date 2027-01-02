@@ -246,6 +246,12 @@
             "loadError": "Could not load this article. Please try again.",
             "readingMinutes": "{{count}} min read",
             "featured": "Featured posts",
+            "popular": "Most read",
+            "viewsLabel": "Views",
+            "series": {
+                "title": "Series: {{name}}",
+                "progress": "{{current}} of {{total}}"
+            },
             "seoDescription": "Geonho Kim's tech blog for web development — {{count}} posts in total"
         },
         "resume": {

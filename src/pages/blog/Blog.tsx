@@ -11,6 +11,7 @@ import { PageHeader } from "../../components/pageHeader/PageHeader";
 import { loadAllPosts } from "../../utils/loadAllPosts";
 import { useBlogSearch } from "../../hooks/useBlogSearch";
 import { BlogCard } from "./contents/BlogCard";
+import { PopularPosts } from "./components/PopularPosts";
 import { BlogFilterBar } from "./components/BlogFilterBar";
 import { useTranslation } from "react-i18next";
 import { useThemeStyle } from "../../hooks/useThemeStyle";
@@ -193,6 +194,7 @@ export const Blog = () => {
                                     </ul>
                                 </section>
                             )}
+                            {isDefaultView && viewMode !== "grouped" && <PopularPosts posts={allPosts} />}
                             {viewMode === "list" ? (
                             <ul className="flex flex-col gap-3 pb-4">
                                 {sortedPosts.map((p, i) => <BlogCard key={p.slug} p={p} searchQuery={debouncedQuery} index={i} />)}

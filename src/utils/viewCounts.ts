@@ -75,14 +75,19 @@ async function fetchAllCounts(): Promise<Map<string, number>> {
     return (await fetchKnownCounts().catch(() => null)) ?? fetchListedCounts();
 }
 
-export function getListViewCount(slug: string): Promise<number> {
+/** 모든 글의 조회수 (slug → 수). 카드마다 따로 부르지 않도록 한 번 받은 결과를 TTL 동안 공유 */
+export function getListViewCounts(): Promise<Map<string, number>> {
     if (!cache || Date.now() - cache.fetchedAt >= COUNTS_TTL_MS) {
         const promise = fetchAllCounts();
         cache = { promise, fetchedAt: Date.now() };
         // 실패한 요청은 캐시하지 않음 (그사이 교체된 새 요청의 캐시는 유지)
         promise.catch(() => { if (cache?.promise === promise) cache = null; });
     }
-    return cache.promise.then(counts => counts.get(slug) ?? 0);
+    return cache.promise;
+}
+
+export function getListViewCount(slug: string): Promise<number> {
+    return getListViewCounts().then(counts => counts.get(slug) ?? 0);
 }
 
 /** 글 상세에서 받은 최신 조회수를 목록 캐시에 반영 (상세 2 / 목록 1 처럼 어긋나지 않도록) */

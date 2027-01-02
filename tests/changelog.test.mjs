@@ -9,7 +9,7 @@ function loadTypeScript(file) {
         compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
     }).outputText;
     const exports = {};
-    new Function("exports", source)(exports);
+    new Function("exports", "require", source)(exports, () => ({}));
     return exports;
 }
 
@@ -40,3 +40,4 @@ test("changelog groups consecutive entries by month", () => {
     const groups = groupByMonth(entries, (iso) => iso.slice(0, 7));
     assert.deepEqual(groups.map((g) => [g.month, g.entries.length]), [["2026-12", 2], ["2026-11", 1]]);
 });
+
